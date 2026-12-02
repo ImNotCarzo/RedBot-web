@@ -17,6 +17,8 @@
 - [Dashboard Web](https://redbot.me/dashboard): Acceso autenticado vía Discord OAuth2 para configurar módulos web.
 - [Panel Web de Tickets](https://redbot.me/tickets): Diseñador 1:1 de paneles de tickets (modo demo abierto y publicación en vivo).
 - [Suite de Inteligencia Artificial](https://redbot.me/ia): Documentación de IA multimodal, `/ai search`, `/mod automod-ai`, OCR, transcripción y User App.
+- [Descargador Web sin Anuncios](https://redbot.me/download): Herramienta web directa y sin publicidad para bajar videos públicos de TikTok, YouTube, Instagram, X y Reddit usando el motor de RedBot.
+- [Documentación de Gralonium (v0.5.0)](https://redbot.me/gralonium): Guía oficial y referencia del framework Node.js/discord.js que impulsa RedBot ([llms.txt de Gralonium](https://redbot.me/gralonium/llms.txt)).
 - [Invitación oficial del Bot](https://redbot.me/invite): Enlace OAuth2 para añadir RedBot a un servidor.
 - [Comparativas y Alternativas](https://redbot.me/vs): Índice comparativo frente a bots populares ([MEE6](https://redbot.me/vs/mee6), [Dyno](https://redbot.me/vs/dyno), [Carl-bot](https://redbot.me/vs/carl-bot) y [Clyde AI](https://redbot.me/vs/clyde)).
 - [Equipo](https://redbot.me/staff), [Términos de Servicio](https://redbot.me/tos) y [Política de Privacidad](https://redbot.me/privacy).

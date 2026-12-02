@@ -12,6 +12,7 @@
         '/dashboard': 'Dashboard',
         '/commands': 'Commands',
         '/ia': 'AI',
+        '/download': 'Downloader',
         '/vs': 'Compare',
         'https://redbot.me/invite': 'Invite'
       },
@@ -31,6 +32,8 @@
         'Legal': 'Legal'
       },
       footerLinks: {
+        '/download': 'Web Downloader',
+        '/gralonium': 'Gralonium Docs',
         '/staff': 'Team',
         'https://discord.gg/sYdyS8Ez3s': 'Support Server',
         '/privacy': 'Privacy Policy',

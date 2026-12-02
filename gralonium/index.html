@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gralonium Docs (v0.5.0) - RedBot</title>
+  <meta name="description" content="Documentación oficial de Gralonium v0.5.0: framework modular para bots de Discord con comandos unificados Slash + Prefijo, Plugins, Components V2, V2View, V2Paginator, V2PersistentRouter y V2Adaptive.">
+  <meta name="theme-color" content="#111113">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://redbot.me/gralonium">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:title" content="Gralonium Docs (v0.5.0) - Framework para Discord.js">
+  <meta property="og:description" content="Guía paso a paso, referencia de builders y ejemplos reales de Gralonium v0.5.0 para construir bots de Discord con Components V2.">
+  <meta property="og:image" content="https://redbot.me/og-image.png">
+  <meta property="og:url" content="https://redbot.me/gralonium">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gralonium Docs (v0.5.0)">
+  <meta name="twitter:description" content="Comandos Slash + Prefijo unificados, V2View, V2PersistentRouter y Components V2 para discord.js v14.">
+  <meta name="twitter:image" content="https://redbot.me/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Gralonium",
+    "version": "0.5.0",
+    "programmingLanguage": "JavaScript / TypeScript",
+    "runtimePlatform": "Node.js >= 18",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://redbot.me/gralonium",
+    "description": "Framework modular para bots de Discord.js v14 con comandos unificados Slash + Prefijo, loader automático, Plugins, Cooldowns y suite completa de Components V2."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    main { max-width: 100%; overflow-x: clip; }
+
+    /* HERO DOCS */
+    .docs-hero {
+      position: relative;
+      padding: 64px 48px 52px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 0%, rgba(201, 48, 44, 0.14), transparent 72%),
+        var(--ink);
+    }
+
+    .docs-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 25%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 25%, #000 30%, transparent 100%);
+    }
+
+    .docs-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .docs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .docs-hero h1 {
+      font-size: clamp(2.35rem, 5vw, 3.75rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+    }
+
+    .docs-lead {
+      max-width: 66ch;
+      font-size: 1.04rem;
+      line-height: 1.65;
+      color: var(--text-dim);
+      margin-bottom: 26px;
+    }
+
+    .docs-install-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 6px 6px 6px 16px;
+      min-height: 46px;
+    }
+
+    .install-cmd {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .92rem;
+      color: var(--text);
+      user-select: all;
+    }
+
+    .install-copy {
+      min-height: 34px;
+      padding: 6px 14px;
+      font-size: .82rem;
+    }
+
+    .install-copy.success {
+      background: rgba(46, 204, 113, 0.14);
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+
+    /* WORKSPACE 2 COLUMNAS */
+    .docs-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 48px 100px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 52px;
+      align-items: start;
+    }
+
+    .docs-sidebar-toggle {
+      display: none;
+      width: 100%;
+      margin: 24px 0 0;
+      justify-content: space-between;
+    }
+
+    .docs-sidebar {
+      position: sticky;
+      top: 86px;
+      padding: 28px 0;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      padding-right: 24px;
+    }
+
+    .docs-search-wrap {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .docs-search {
+      width: 100%;
+      height: 42px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      padding: 0 38px 0 12px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: .88rem;
+      border-radius: 0;
+    }
+
+    .docs-search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .75rem;
+      color: var(--text-mute);
+      background: var(--ink);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+
+    .docs-search:focus ~ .docs-search-kbd {
+      display: none;
+    }
+
+    .docs-search-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .76rem;
+      color: var(--text-mute);
+      margin: -14px 0 18px;
+    }
+
+    .toc-group {
+      margin-bottom: 20px;
+    }
+
+    .toc-group-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-mute);
+      margin-bottom: 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 6px 10px;
+      font-size: .87rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color .14s, background .14s, border-color .14s;
+    }
+
+    .toc-link:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .toc-link.active {
+      color: var(--text);
+      background: var(--surface);
+      border-left-color: var(--signal-text);
+      font-weight: 600;
+    }
+
+    .toc-link[hidden] {
+      display: none;
+    }
+
+    /* CONTENIDO DOCS */
+    .docs-main {
+      padding-top: 36px;
+      min-width: 0;
+    }
+
+    .doc-section {
+      padding-bottom: 52px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .doc-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .doc-section[hidden] {
+      display: none;
+    }
+
+    .doc-section h2 {
+      font-size: var(--text-heading);
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .doc-section h3 {
+      font-size: 1.12rem;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+
+    .doc-section p {
+      font-size: var(--text-body);
+      color: var(--text-dim);
+      line-height: 1.72;
+      margin-bottom: 14px;
+      max-width: 72ch;
+    }
+
+    .doc-section ul {
+      list-style: none;
+      margin: 0 0 16px;
+    }
+
+    .doc-section ul li {
+      font-size: var(--text-body);
+      color: var(--text-dim);
+      line-height: 1.7;
+      padding: 5px 0 5px 16px;
+      position: relative;
+      max-width: 72ch;
+    }
+
+    .doc-section ul li::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      color: var(--signal-text);
+      font-weight: 700;
+    }
+
+    .doc-section code:not(pre code) {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .84em;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      padding: 2px 6px;
+    }
+
+    /* BLOQUES DE CODIGO */
+    .code-card {
+      margin: 18px 0 24px;
+      border: 1px solid var(--line-strong);
+      background: #0c0c0e;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .code-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .8rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .code-lang {
+      font-size: .72rem;
+      color: var(--signal-text);
+      background: var(--ink);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+    }
+
+    .code-copy-btn {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--text-dim);
+      min-height: 30px;
+      padding: 4px 10px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .code-copy-btn:hover {
+      background: var(--ink);
+      color: var(--text);
+      border-color: var(--text-dim);
+    }
+
+    .code-copy-btn.success {
+      background: rgba(46, 204, 113, 0.14);
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+
+    .code-card pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .84rem;
+      line-height: 1.62;
+      color: #e4e4e7;
+      tab-size: 2;
+    }
+
+    .tok-kw { color: #ff7b72; }
+    .tok-str { color: #a5d6ff; }
+    .tok-com { color: #7c8490; font-style: italic; }
+    .tok-num { color: #f2cc60; }
+    .tok-cls { color: #d2a8ff; }
+
+    /* ARBOL DE ARCHIVOS */
+    .tree-box {
+      background: #0c0c0e;
+      border: 1px solid var(--line);
+      padding: 16px 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .84rem;
+      line-height: 1.65;
+      color: var(--text-dim);
+      overflow-x: auto;
+      margin: 14px 0 22px;
+      white-space: pre;
+    }
+
+    .docs-empty {
+      padding: 40px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-align: center;
+      color: var(--text-dim);
+    }
+
+    .docs-empty[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .docs-hero { padding: 44px 24px 40px; }
+      .docs-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 24px 80px;
+      }
+      .docs-sidebar-toggle { display: inline-flex; }
+      .docs-sidebar {
+        display: none;
+        position: static;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 20px 0;
+      }
+      .docs-sidebar.is-open { display: block; }
+      .docs-main { padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="/vs">Comparativas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+    <section class="docs-hero">
+      <div class="docs-hero-inner">
+        <div class="docs-badges">
+          <span class="badge-tag badge-free">gralonium v0.5.0</span>
+          <span class="badge-tag badge-neutral">discord.js ^14</span>
+          <span class="badge-tag badge-neutral">Node &gt;=18</span>
+          <span class="badge-tag badge-neutral">MIT</span>
+        </div>
+        <h1>Gralonium Docs</h1>
+        <p class="docs-lead" data-i18n="heroLead">Framework modular sobre discord.js para escribir comandos unificados (Slash + Prefijo), manejar eventos, permisos y construir interfaces modernas con Components V2 sin boilerplate repetitivo.</p>
+        <div class="docs-install-row">
+          <div class="install-box">
+            <code class="install-cmd" id="installCmd">npm install gralonium</code>
+            <button type="button" class="btn btn-secondary install-copy" id="installCopyBtn" data-i18n="copyBtn">Copiar</button>
+          </div>
+          <a href="#primer-bot" class="btn btn-primary" data-i18n="startCta">Empezar guía →</a>
+          <a href="https://www.npmjs.com/package/gralonium" target="_blank" rel="noopener noreferrer" class="text-link">npm</a>
+          <a href="/gralonium/llms.txt" class="text-link">llms.txt</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="docs-shell">
+      <button type="button" class="btn btn-secondary docs-sidebar-toggle" id="docsSidebarToggle" aria-expanded="false" aria-controls="docsSidebar" data-i18n="tocToggle">Índice de documentación ▾</button>
+
+      <aside class="docs-sidebar" id="docsSidebar" aria-label="Navegación de documentación">
+        <div class="docs-search-wrap">
+          <input type="search" id="docsSearch" class="docs-search" placeholder="Filtrar docs (ej. V2View, params)..." aria-label="Buscar en documentación" data-i18n-placeholder="searchPh" data-i18n-aria="searchAria" autocomplete="off" spellcheck="false">
+          <kbd class="docs-search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="docs-search-count" id="docsSearchCount" hidden></div>
+
+        <div class="toc-group">
+          <div class="toc-group-title" data-i18n="tocStart">Primeros pasos</div>
+          <ul class="toc-list">
+            <li><a class="toc-link" href="#instalacion" data-i18n="linkInstall">Instalación y requisitos</a></li>
+            <li><a class="toc-link" href="#estructura" data-i18n="linkStructure">Estructura y Loader</a></li>
+            <li><a class="toc-link" href="#primer-bot" data-i18n="linkFirstBot">Tu primer bot completo</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title" data-i18n="tocCore">Núcleo</div>
+          <ul class="toc-list">
+            <li><a class="toc-link" href="#cliente" data-i18n="linkClient">Cliente Gralonium</a></li>
+            <li><a class="toc-link" href="#contexto" data-i18n="linkContext">Context (ctx unificado)</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title" data-i18n="tocCmds">Comandos</div>
+          <ul class="toc-list">
+            <li><a class="toc-link" href="#command-builder">CommandBuilder</a></li>
+            <li><a class="toc-link" href="#group-builder">GroupBuilder</a></li>
+            <li><a class="toc-link" href="#params-builder">ParamsBuilder</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title" data-i18n="tocEvents">Eventos e Interacciones</div>
+          <ul class="toc-list">
+            <li><a class="toc-link" href="#event-builder">EventBuilder</a></li>
+            <li><a class="toc-link" href="#interaction-builder">InteractionBuilder</a></li>
+            <li><a class="toc-link" href="#plugins-cooldowns" data-i18n="linkPlugins">Plugins y Cooldowns</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title">Components V2</div>
+          <ul class="toc-list">
+            <li><a class="toc-link" href="#v2-builder">ComponentsV2Builder &amp; V2Text</a></li>
+            <li><a class="toc-link" href="#v2-overflow" data-i18n="linkOverflow">OverflowMenu &amp; V2Adaptive</a></li>
+            <li><a class="toc-link" href="#v2-view">V2View &amp; V2Paginator</a></li>
+            <li><a class="toc-link" href="#v2-router">V2PersistentRouter &amp; Linter</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <div class="toc-group-title" data-i18n="tocRef">Referencia</div>
+          <ul class="toc-list">
+            <li><a class="toc-link" href="#exports" data-i18n="linkExports">Exports y Migración</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="docs-main" id="docsContent">
+        <div class="docs-empty" id="docsEmpty" hidden>
+          <p data-i18n="noMatch">No hay secciones que coincidan con tu búsqueda.</p>
+          <button type="button" class="btn btn-secondary" id="docsClearSearchBtn" data-i18n="resetSearch">Ver toda la documentación</button>
+        </div>
+
+        <!-- 1. INSTALACION -->
+        <section class="doc-section" id="instalacion" data-keywords="install npm node discord.js requirements setup">
+          <h2 data-i18n="hInstall">Instalación y requisitos</h2>
+          <p data-i18n="pInstall">Gralonium funciona con CommonJS y TypeScript/ESM en Node.js 18 o superior, usando <code>discord.js ^14.0.0</code> como peer dependency.</p>
+
+          <div class="code-card" data-lang="bash" data-title="Terminal">
+            <pre><code>npm install gralonium discord.js</code></pre>
+          </div>
+
+          <div class="box highlight">
+            <p data-i18n-html="noteRequired"><strong>Importante desde v0.4+:</strong> El constructor <code>new Gralonium(options)</code> exige que pases siempre <code>intents</code> y <code>prefix</code>. Si usas comandos por prefijo en servidores, recuerda habilitar el intent <code>GatewayIntentBits.MessageContent</code> tanto en el código como en el Discord Developer Portal.</p>
+          </div>
+        </section>
+
+        <!-- 2. ESTRUCTURA -->
+        <section class="doc-section" id="estructura" data-keywords="folder estructura loader archivos commands events interactions">
+          <h2 data-i18n="hStructure">Estructura de carpetas y Loader</h2>
+          <p data-i18n="pStructure">El método <code>await client.load(dir)</code> recorre recursivamente cualquier carpeta y detecta automáticamente comandos (<code>CommandBuilder</code>), grupos de subcomandos (<code>GroupBuilder</code>), eventos (<code>EventBuilder</code>), manejadores de interacciones (<code>InteractionBuilder</code>) y routers persistentes (<code>V2PersistentRouter</code>).</p>
+
+          <div class="tree-box">mi-bot/
+├── index.js
+├── commands/
+│   ├── util/
+│   │   └── ping.js        # CommandBuilder (slash + prefijo)
+│   └── mod/
+│       └── mod.js         # GroupBuilder (/mod ban, /mod kick...)
+├── interactions/
+│   └── tickets.js         # InteractionBuilder o V2PersistentRouter
+└── events/
+    └── ready.js           # EventBuilder</div>
+
+          <p data-i18n="pStructureTip">Los archivos pueden exportar un único objeto <code>{ data, params, plugins, code }</code> o bien agrupar varios usando <code>data: [ ... ]</code> (útil para catálogos grandes de comandos con prefijo o listeners de eventos).</p>
+        </section>
+
+        <!-- 3. PRIMER BOT -->
+        <section class="doc-section" id="primer-bot" data-keywords="quickstart ejemplo index.js ping frameworkError sync">
+          <h2 data-i18n="hFirstBot">Tu primer bot completo</h2>
+          <p data-i18n="pFirstBot">Con solo dos archivos ya tienes un bot escuchando comandos Slash y comandos por prefijo al mismo tiempo, con manejo centralizado de errores.</p>
+
+          <div class="code-card" data-lang="js" data-title="index.js">
+            <pre><code>const path = require("node:path");
+const { Gralonium, GatewayIntentBits, Partials } = require("gralonium");
+
+const client = new Gralonium({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent,
+  ],
+  partials: [Partials.Channel],
+  prefix: (ctx) =&gt; ".", // También puedes leer el prefijo por servidor desde tu DB
+  autoSync: true,
+  replyOnPrefix: true,
+  bindProcessHandlers: true,
+  retryOnRateLimit: true,
+});
+
+client.on("frameworkError", (err, ctx) =&gt; {
+  console.error("[Gralonium Error]", ctx?.command?.data?.name, err);
+});
+
+(async () =&gt; {
+  await client.load(path.join(__dirname, "commands"));
+  await client.load(path.join(__dirname, "events"));
+  await client.login(process.env.TOKEN);
+})();</code></pre>
+          </div>
+
+          <div class="code-card" data-lang="js" data-title="commands/ping.js">
+            <pre><code>const { CommandBuilder, ComponentsV2Builder, V2Text } = require("gralonium");
+
+module.exports = {
+  data: new CommandBuilder({
+    name: "ping",
+    description: "Muestra la latencia del bot",
+    aliases: ["latencia", "ms"],
+    as_slash: true,
+    as_prefix: true,
+  }),
+
+  async code(ctx) {
+    const card = new ComponentsV2Builder({ color: "#c9302c" })
+      .addText(`${V2Text.heading("Pong", 3)}\nLatencia WS: ${V2Text.code(`${ctx.bot.ws.ping}ms`)}`);
+
+    await ctx.send(card);
+  },
+};</code></pre>
+          </div>
+        </section>
+
+        <!-- 4. CLIENTE GRALONIUM -->
+        <section class="doc-section" id="cliente" data-keywords="Gralonium client options autoSync prefix localizeCommand v2Adaptive beforeExecute afterExecute">
+          <h2 data-i18n="hClient">Cliente Gralonium</h2>
+          <p data-i18n="pClient"><code>Gralonium</code> hereda directamente de <code>discord.js</code> <code>Client</code>, así que conservas toda la API estándar de Discord.js más las opciones y métodos del framework.</p>
+
+          <div class="table-responsive">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thOpt">Opción</th>
+                  <th data-i18n="thType">Tipo</th>
+                  <th data-i18n="thDesc">Descripción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>intents</code> *</td>
+                  <td><code>GatewayIntentBits[]</code></td>
+                  <td data-i18n="optIntents">Obligatorio. Intents requeridos por tu bot.</td>
+                </tr>
+                <tr>
+                  <td><code>prefix</code> *</td>
+                  <td><code>string | string[] | fn</code></td>
+                  <td data-i18n="optPrefix">Obligatorio. Prefijo fijo, lista o función async <code>(ctx) =&gt; string</code> para prefijos por servidor.</td>
+                </tr>
+                <tr>
+                  <td><code>autoSync</code></td>
+                  <td><code>boolean</code></td>
+                  <td data-i18n="optSync">Sincroniza automáticamente Slash Commands y Context Menus con Discord al iniciar.</td>
+                </tr>
+                <tr>
+                  <td><code>replyOnPrefix</code></td>
+                  <td><code>boolean</code></td>
+                  <td data-i18n="optReply">Hace que <code>ctx.send()</code> responda citando el mensaje cuando viene de prefijo.</td>
+                </tr>
+                <tr>
+                  <td><code>retryOnRateLimit</code></td>
+                  <td><code>boolean</code></td>
+                  <td data-i18n="optRetry">Activa reintentos acotados ante respuestas HTTP 429 al enviar mensajes.</td>
+                </tr>
+                <tr>
+                  <td><code>bindProcessHandlers</code></td>
+                  <td><code>boolean</code></td>
+                  <td data-i18n="optBind">Captura <code>unhandledRejection</code> y <code>uncaughtException</code> hacia <code>frameworkError</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>localizeCommand</code></td>
+                  <td><code>(json) =&gt; json</code></td>
+                  <td data-i18n="optLoc">Hook para inyectar localizaciones al vuelo al construir los comandos Slash.</td>
+                </tr>
+                <tr>
+                  <td><code>beforeExecute</code> / <code>afterExecute</code></td>
+                  <td><code>(ctx, cmd, opts) =&gt; ...</code></td>
+                  <td data-i18n="optHooks">Middleware global antes (retorna <code>false</code> para abortar) y después de cada comando.</td>
+                </tr>
+                <tr>
+                  <td><code>v2Adaptive</code></td>
+                  <td><code>{ forceMode, ttlMs }</code></td>
+                  <td data-i18n="optV2A">Configura fallback global de Overflow Menu (<code>"native" | "fallback" | null</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. CONTEXTO -->
+        <section class="doc-section" id="contexto" data-keywords="Context ctx defer send reply ephemeral get react">
+          <h2 data-i18n="hContext">Context (<code>ctx</code> unificado)</h2>
+          <p data-i18n="pContext">No importa si el usuario ejecutó <code>/ban</code> o <code>.ban</code>: tu handler recibe siempre un objeto <code>Context</code> con la misma interfaz para leer parámetros y responder.</p>
+
+          <div class="table-responsive">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thMember">Miembro / Método</th>
+                  <th data-i18n="thReturn">Detalle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ctx.get(name)</code></td>
+                  <td data-i18n="ctxGet">Obtiene el parámetro resuelto (Member, User, Channel, Role, Attachment, string, number, boolean).</td>
+                </tr>
+                <tr>
+                  <td><code>ctx.defer(options?)</code></td>
+                  <td data-i18n="ctxDefer">Difiere la respuesta en Slash o activa typing / mensaje de espera en prefijo (<code>ephemeral</code>, <code>thinkingText</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>ctx.send(payload, opts?)</code></td>
+                  <td data-i18n="ctxSend">Acepta texto plano, objeto Discord.js o directamente un <code>ComponentsV2Builder</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>ctx.ephemeral(payload, opts?)</code></td>
+                  <td data-i18n="ctxEphem">Envía mensaje efímero en Slash; en prefijo hace fallback seguro a envío normal.</td>
+                </tr>
+                <tr>
+                  <td><code>ctx.react(...emojis)</code></td>
+                  <td data-i18n="ctxReact">Reacciona al mensaje original cuando proviene de prefijo.</td>
+                </tr>
+                <tr>
+                  <td><code>ctx.isSlash</code> / <code>ctx.isPrefix</code></td>
+                  <td data-i18n="ctxFlags">Booleanos para detectar rápidamente el origen de la invocación.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. COMMAND BUILDER -->
+        <section class="doc-section" id="command-builder" data-keywords="CommandBuilder integrationTypes contexts cooldown aliases user app">
+          <h2>CommandBuilder</h2>
+          <p data-i18n="pCmdBuilder">Define comandos individuales, sus permisos predeterminados, cooldowns, alias de prefijo y si pueden usarse como <strong>User App</strong> (en DMs o servidores externos mediante <code>integrationTypes</code> y <code>contexts</code>).</p>
+
+          <div class="code-card" data-lang="js" data-title="commands/user-app-translate.js">
+            <pre><code>const {
+  CommandBuilder,
+  ParamsBuilder,
+  ApplicationIntegrationType,
+  InteractionContextType,
+} = require("gralonium");
+
+module.exports = {
+  data: new CommandBuilder({
+    name: "traducir",
+    description: "Traduce cualquier frase al vuelo",
+    aliases: ["trans", "tr"],
+    as_slash: true,
+    as_prefix: true,
+    cooldown: { seconds: 5, bucket: "USER" },
+    integrationTypes: [
+      ApplicationIntegrationType.GuildInstall,
+      ApplicationIntegrationType.UserInstall,
+    ],
+    contexts: [
+      InteractionContextType.Guild,
+      InteractionContextType.BotDM,
+      InteractionContextType.PrivateChannel,
+    ],
+  }),
+
+  params: new ParamsBuilder()
+    .addString({ name: "idioma", description: "Código destino (es, en)", required: true })
+    .addString({ name: "texto", description: "Texto a traducir", required: true, ellipsis: true }),
+
+  async code(ctx) {
+    const idioma = ctx.get("idioma");
+    const texto = ctx.get("texto");
+    await ctx.send(`Traduciendo a **${idioma}**: ${texto}`);
+  },
+};</code></pre>
+          </div>
+        </section>
+
+        <!-- 7. GROUP BUILDER -->
+        <section class="doc-section" id="group-builder" data-keywords="GroupBuilder subcomandos slash group">
+          <h2>GroupBuilder</h2>
+          <p data-i18n="pGroup">Agrupa varios subcomandos bajo una sola raíz Slash (ej. <code>/mod warn</code>, <code>/mod mute</code>). Gralonium permite heredar permisos o <code>guildOnly</code> desde el grupo hacia sus subcomandos.</p>
+
+          <div class="code-card" data-lang="js" data-title="commands/mod.js">
+            <pre><code>const { GroupBuilder, CommandBuilder, ParamsBuilder, PermissionFlagsBits } = require("gralonium");
+
+module.exports = {
+  data: new GroupBuilder({
+    name: "mod",
+    description: "Comandos de moderación",
+    guildOnly: true,
+    as_slash: true,
+    as_prefix: false,
+    defaultMemberPermissions: PermissionFlagsBits.ModerateMembers,
+  })
+    .addCommand({
+      data: new CommandBuilder({ name: "warn", description: "Advierte a un miembro" }),
+      params: new ParamsBuilder()
+        .addMember({ name: "usuario", description: "Miembro", required: true })
+        .addString({ name: "razon", description: "Motivo", required: false }),
+      async code(ctx) {
+        const target = ctx.get("usuario");
+        const reason = ctx.get("razon") || "Sin motivo";
+        await ctx.send(`Advertencia registrada para ${target} (${reason}).`);
+      },
+    }),
+};</code></pre>
+          </div>
+        </section>
+
+        <!-- 8. PARAMS BUILDER -->
+        <section class="doc-section" id="params-builder" data-keywords="ParamsBuilder addString addMember addRole addChannel ellipsis quoted autocomplete choices">
+          <h2>ParamsBuilder</h2>
+          <p data-i18n="pParams">Convierte automáticamente tus opciones en argumentos Slash y en un parser inteligente para comandos por prefijo (soporta comillas con <code>.setQuoted(true)</code> y texto libre al final con <code>ellipsis: true</code>).</p>
+
+          <div class="table-responsive">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thMethod">Método</th>
+                  <th data-i18n="thParamType">Tipo / Opciones clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.addString(param)</code></td>
+                  <td><code>choices</code>, <code>autocomplete</code>, <code>minLength</code>/<code>maxLength</code>, <code>ellipsis</code></td>
+                </tr>
+                <tr>
+                  <td><code>.addInteger(param)</code> / <code>.addNumber(param)</code></td>
+                  <td><code>minValue</code>, <code>maxValue</code>, <code>choices</code>, <code>autocomplete</code></td>
+                </tr>
+                <tr>
+                  <td><code>.addBoolean(param)</code></td>
+                  <td data-i18n="paramBool">Acepta <code>true/false</code>, <code>sí/no</code>, <code>1/0</code> en prefijo.</td>
+                </tr>
+                <tr>
+                  <td><code>.addMember(param)</code> / <code>.addUser(param)</code></td>
+                  <td data-i18n="paramMember">Resuelve mención o ID de Discord automáticamente.</td>
+                </tr>
+                <tr>
+                  <td><code>.addChannel(param)</code></td>
+                  <td><code>channelTypes: [ChannelType.GuildText, ...]</code></td>
+                </tr>
+                <tr>
+                  <td><code>.addRole(param)</code> / <code>.addAttachment(param)</code></td>
+                  <td data-i18n="paramRoleAtt">Resuelve roles por mención/ID y archivos adjuntos del mensaje o slash.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 9. EVENT BUILDER -->
+        <section class="doc-section" id="event-builder" data-keywords="EventBuilder guildMemberAdd messageCreate ready once">
+          <h2>EventBuilder</h2>
+          <p data-i18n="pEvent">Registra listeners de Discord.js de forma declarativa. El primer argumento de <code>code</code> siempre es la instancia <code>bot</code> seguido de los argumentos originales del evento.</p>
+
+          <div class="code-card" data-lang="js" data-title="events/ready.js">
+            <pre><code>const { EventBuilder } = require("gralonium");
+
+module.exports = {
+  data: new EventBuilder({
+    name: "clientReady",
+    once: true,
+    description: "Inicialización al conectar con Discord",
+  }),
+
+  async code(bot) {
+    console.log(`Conectado como ${bot.user.tag} en ${bot.guilds.cache.size} servidores`);
+  },
+};</code></pre>
+          </div>
+        </section>
+
+        <!-- 10. INTERACTION BUILDER -->
+        <section class="doc-section" id="interaction-builder" data-keywords="InteractionBuilder Interactions Button Modal StringSelectMenu OverflowMenu ContextMenu matcher">
+          <h2>InteractionBuilder</h2>
+          <p data-i18n="pInteraction">Centraliza botones, modales, select menus, autocompletados, menús contextuales y <strong>Overflow Menus</strong> usando coincidencia exacta por <code>name</code>, por <code>prefix</code> o con expresiones regulares en <code>match</code>.</p>
+
+          <div class="code-card" data-lang="js" data-title="interactions/ticket-modal.js">
+            <pre><code>const { InteractionBuilder, Interactions, MessageFlags } = require("gralonium");
+
+module.exports = {
+  data: new InteractionBuilder({
+    type: Interactions.Modal,
+    prefix: "ticket_create:", // Coincide con "ticket_create:soporte", "ticket_create:vip", etc.
+  }),
+
+  async code(interaction) {
+    const [, category] = interaction.customId.split(":");
+    const subject = interaction.fields.getTextInputValue("subject");
+    await interaction.reply({
+      content: `Ticket en **${category}** creado: ${subject}`,
+      flags: MessageFlags.Ephemeral,
+    });
+  },
+};</code></pre>
+          </div>
+
+          <p data-i18n-html="pCtxMenu"><strong>Menús contextuales:</strong> Usa <code>type: Interactions.UserContextMenu</code> o <code>Interactions.MessageContextMenu</code> y fija <code>name</code>; <code>Loader</code> los sincroniza automáticamente como Application Commands tipo 2 o 3.</p>
+        </section>
+
+        <!-- 11. PLUGINS Y COOLDOWNS -->
+        <section class="doc-section" id="plugins-cooldowns" data-keywords="Plugins Cooldowns Bucket isGuild isOwner hasPerms hasBotPerms check">
+          <h2 data-i18n="hPlugins">Plugins y Cooldowns</h2>
+          <p data-i18n="pPlugins">Añade guardias reutilizables en el arreglo <code>plugins: [...]</code> de cualquier comando o de manera global con <code>client.addGlobalPlugins([...])</code>.</p>
+
+          <div class="code-card" data-lang="js" data-title="commands/admin/clean.js">
+            <pre><code>const { CommandBuilder, Plugins, Bucket } = require("gralonium");
+
+module.exports = {
+  data: new CommandBuilder({ name: "clean", description: "Solo para mods en servidor" }),
+  plugins: [
+    Plugins.isGuild,
+    Plugins.hasPerms("ManageMessages"),
+    Plugins.hasBotPerms("ManageMessages"),
+    Plugins.cooldown(10, Bucket.Member),
+  ],
+  async code(ctx) {
+    await ctx.send("Permisos y cooldown verificados.");
+  },
+};</code></pre>
+          </div>
+        </section>
+
+        <!-- 12. COMPONENTS V2 BUILDER -->
+        <section class="doc-section" id="v2-builder" data-keywords="ComponentsV2Builder V2Text addSection addFields card imageView list confirm outside">
+          <h2>ComponentsV2Builder &amp; V2Text</h2>
+          <p data-i18n="pV2">Construye contenedores de Discord Components V2 (con bandera <code>IsComponentsV2</code> automática, truncado seguro con <code>V2Text</code>, adjuntos en galería, filas de botones y plantillas rápidas como <code>card</code>, <code>imageView</code>, <code>list</code> y <code>confirm</code>).</p>
+
+          <div class="code-card" data-lang="js" data-title="Tarjeta estructurada con ComponentsV2Builder">
+            <pre><code>const { ComponentsV2Builder, V2Text } = require("gralonium");
+
+const card = new ComponentsV2Builder({ color: "#c9302c" })
+  .addSection(
+    [
+      V2Text.heading("Perfil del Servidor", 2),
+      V2Text.subtext("Resumen actualizado en tiempo real"),
+    ],
+    { thumbnail: guild.iconURL({ size: 256 }), fallbackToText: true }
+  )
+  .addSeparator("small")
+  .addFields([
+    ["Miembros", V2Text.code(guild.memberCount)],
+    ["Dueño", `&lt;@${guild.ownerId}&gt;`],
+    ["Boosts", V2Text.code(guild.premiumSubscriptionCount || 0)],
+  ])
+  .addSpacer("small")
+  .addButtonsRow([
+    { customId: "srv:refresh", label: "Actualizar", style: "secondary" },
+    { label: "Documentación", style: "link", url: "https://redbot.me/gralonium" },
+  ]);
+
+await ctx.send(card);</code></pre>
+          </div>
+
+          <div class="box">
+            <p data-i18n-html="v2Rule"><strong>Regla de Discord en Sections:</strong> Una <code>Section</code> solo puede llevar <strong>un</strong> accesorio (<code>thumbnail</code>, <code>button</code> o <code>overflow</code>). Si quieres una cabecera con logo y también un menú <code>⋯</code>, coloca el <code>overflow</code> en una segunda sección debajo usando <code>.addOverflowSection(...)</code>.</p>
+          </div>
+        </section>
+
+        <!-- 13. OVERFLOW MENU & V2ADAPTIVE -->
+        <section class="doc-section" id="v2-overflow" data-keywords="OverflowMenuBuilder MenuActionItemStyle V2Adaptive type 25 26 fallback __ovf_sel">
+          <h2 data-i18n="hOverflow">OverflowMenuBuilder &amp; V2Adaptive</h2>
+          <p data-i18n="pOverflow">Gralonium <code>v0.5.0</code> incluye soporte completo para <strong>Overflow Menu</strong> (componentes tipo <code>25</code> y <code>26</code> con grupos, descripciones, estilo <code>danger</code> y enlaces URL) más <code>V2Adaptive</code>, que degrada automáticamente a un <code>StringSelectMenu</code> si Discord aún no habilita el tipo <code>25</code> en tu aplicación.</p>
+
+          <div class="code-card" data-lang="js" data-title="Overflow Menu con fallback automático">
+            <pre><code>const { ComponentsV2Builder, V2Adaptive } = require("gralonium");
+
+const builder = new ComponentsV2Builder({ color: "#c9302c" })
+  .addOverflowSection(
+    ["**Configuración rápida**", "Elige qué módulo deseas ajustar."],
+    {
+      customId: "setup:menu",
+      placeholder: "Más acciones...",
+    }
+  )
+  .addGroup("Módulos", [
+    { customId: "setup:logs", label: "Canal de logs", description: "Define dónde registrar eventos" },
+    { customId: "setup:lang", label: "Cambiar idioma", emoji: "🌐" },
+  ])
+  .addGroup("Peligro", [
+    { customId: "setup:reset", label: "Restablecer todo", style: "danger" },
+  ])
+  .end();
+
+// Envía nativo type 25 o hace fallback transparente a __ovf_sel: si Discord devuelve error 50035
+await V2Adaptive.send(ctx, builder);</code></pre>
+          </div>
+        </section>
+
+        <!-- 14. V2VIEW & V2PAGINATOR -->
+        <section class="doc-section" id="v2-view" data-keywords="V2View V2Paginator state paginacion botones collector thirdPartyMode">
+          <h2>V2View &amp; V2Paginator</h2>
+          <p data-i18n="pViews">Olvídate de crear collectors manuales, proteger quién puede pulsar los botones y deshabilitar componentes al expirar: <code>V2View</code> maneja estado reactivo y <code>V2Paginator</code> pagina listas largas en cinco líneas.</p>
+
+          <div class="code-card" data-lang="js" data-title="V2View con estado reactivo">
+            <pre><code>const { V2View, ComponentsV2Builder } = require("gralonium");
+
+const view = new V2View({
+  authorId: ctx.user.id,
+  timeout: 60_000,
+  thirdPartyMode: "ephemeral-view",
+  onEnd: "static",
+  state: { count: 0 },
+  render: ({ state, id, isEnded }) =&gt; {
+    const b = new ComponentsV2Builder({ color: "#c9302c" })
+      .addText(`Contador actual: **${state.count}**`);
+    if (!isEnded) {
+      b.addSpacer("small").addButtonsRow([
+        { customId: id("inc"), label: "+1", style: "primary" },
+        { customId: id("close"), label: "Cerrar", style: "danger" },
+      ]);
+    }
+    return b;
+  },
+  actions: {
+    inc: ({ state, setState }) =&gt; setState({ count: state.count + 1 }),
+    close: ({ view }) =&gt; view.stop("closed"),
+  },
+});
+
+await view.send(ctx);</code></pre>
+          </div>
+
+          <div class="code-card" data-lang="js" data-title="V2Paginator en 1 bloque">
+            <pre><code>const { V2Paginator } = require("gralonium");
+
+const paginator = new V2Paginator({
+  title: "Lista de advertencias",
+  items: warnings, // Array de cualquier tipo
+  perPage: 10,
+  numbered: true,
+  authorId: ctx.user.id,
+  renderItem: (w) =&gt; `\`${w.caseId}\` — ${w.reason}`,
+  closeButton: true,
+});
+
+await paginator.send(ctx);</code></pre>
+          </div>
+        </section>
+
+        <!-- 15. V2PERSISTENTROUTER & LINTER -->
+        <section class="doc-section" id="v2-router" data-keywords="V2PersistentRouter lintComponents customId schema hierarchy inFlight router">
+          <h2>V2PersistentRouter &amp; lintComponents</h2>
+          <p data-i18n="pRouter">Para paneles que deben seguir funcionando aunque reinicies el bot (tickets, roles por menú, alertas), usa <code>V2PersistentRouter</code> con parseo tipado de argumentos, validación declarativa de permisos/jerarquía y bloqueo anti doble-clic (<code>inFlight</code>).</p>
+
+          <div class="code-card" data-lang="js" data-title="interactions/modActions.js">
+            <pre><code>const { V2PersistentRouter } = require("gralonium");
+
+const router = new V2PersistentRouter("modact", {
+  separator: ":",
+  guildOnly: true,
+  inFlight: "message", // Evita ejecuciones duplicadas simultáneas en el mismo panel
+});
+
+router.on(
+  "ban",
+  {
+    schema: [{ name: "userId", type: "snowflake" }],
+    userPermissions: ["BanMembers"],
+    botPermissions: ["BanMembers"],
+    hierarchy: (ctx) =&gt; ctx.args.userId,
+    checkBotHierarchy: true,
+  },
+  async (ctx) =&gt; {
+    await ctx.targetMember.ban({ reason: "Sanción desde panel V2" });
+    await ctx.replyEphemeral(`Usuario &lt;@${ctx.args.userId}&gt; baneado.`);
+  }
+);
+
+// Al exportar el router en tu carpeta de interacciones, client.load() lo adjunta automáticamente
+module.exports = router;</code></pre>
+          </div>
+
+          <h3>lintComponents</h3>
+          <p data-i18n="pLint">Antes de enviar payloads complejos en producción o tests, ejecuta <code>card.lint()</code> o <code>lintComponents(payload)</code> para detectar exceso de componentes, textos mayores a 4000 caracteres, <code>customId</code> duplicados o menús overflow vacíos.</p>
+        </section>
+
+        <!-- 16. EXPORTS Y MIGRACION -->
+        <section class="doc-section" id="exports" data-keywords="exports migration v0.5.0 changelog experiments">
+          <h2 data-i18n="hExports">Referencia de exports y migración</h2>
+          <p data-i18n="pExports">Resumen de los módulos exportados en <code>gralonium@0.5.0</code> y cambios importantes respecto a versiones 0.3/0.4:</p>
+
+          <div class="table-responsive">
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thModule">Import / Export</th>
+                  <th data-i18n="thPurpose">Propósito</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>Gralonium</code>, <code>Loader</code>, <code>Context</code></td>
+                  <td data-i18n="expCore">Cliente principal, cargador de módulos y contexto unificado.</td>
+                </tr>
+                <tr>
+                  <td><code>CommandBuilder</code>, <code>GroupBuilder</code>, <code>ParamsBuilder</code></td>
+                  <td data-i18n="expCmds">Definición de comandos Slash + Prefijo, subcomandos y opciones.</td>
+                </tr>
+                <tr>
+                  <td><code>EventBuilder</code>, <code>InteractionBuilder</code>, <code>Interactions</code></td>
+                  <td data-i18n="expEv">Listeners y enrutado por tipo/patrón de interacciones.</td>
+                </tr>
+                <tr>
+                  <td><code>Plugins</code>, <code>Cooldowns</code>, <code>Bucket</code>, <code>Errors</code></td>
+                  <td data-i18n="expSec">Permisos, cooldowns por usuario/miembro/canal/servidor y errores.</td>
+                </tr>
+                <tr>
+                  <td><code>ComponentsV2Builder</code>, <code>V2Text</code>, <code>OverflowMenuBuilder</code></td>
+                  <td data-i18n="expV2">Constructores fluídos de Discord Components V2 y plantillas.</td>
+                </tr>
+                <tr>
+                  <td><code>V2View</code>, <code>V2Paginator</code>, <code>V2PersistentRouter</code>, <code>V2Adaptive</code>, <code>lintComponents</code></td>
+                  <td data-i18n="expViews">Vistas interactivas con estado, paginador, router persistente, fallback adaptativo y linter.</td>
+                </tr>
+                <tr>
+                  <td><code>gralonium/experiments</code></td>
+                  <td data-i18n="expSub">Subruta con <code>Paginator</code>, <code>Confirmator</code> y utilidades V2 experimentales.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul>
+            <li data-i18n-html="mig1"><strong>Prefijo requerido:</strong> Siempre pasa <code>intents</code> y <code>prefix</code> en <code>new Gralonium({ ... })</code>.</li>
+            <li data-i18n-html="mig2"><strong>Utilidades legacy (<code>Paginator</code>, <code>Confirmator</code>):</strong> Llama a <code>.setMessage(sentMessage)</code> antes de <code>.start()</code>, o migra a <code>V2Paginator</code> / <code>ComponentsV2Builder.confirm()</code>.</li>
+            <li data-i18n-html="mig3"><strong>Overflow Menu (<code>type: 25/26</code>):</strong> Envuelve envíos en <code>V2Adaptive.send(ctx, builder)</code> para garantizar compatibilidad antes y después de que Discord active el componente de forma pública.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><img src="/android-chrome-192x192.png" alt="RedBot" width="44" height="44"></div>
+          <p class="footer-desc">© 2026 RedBot.</p>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Proyecto</div>
+          <a href="/download">Descargador web</a>
+          <a href="/gralonium">Gralonium Docs</a>
+          <a href="/staff">Equipo</a>
+          <a href="https://github.com/ImNotCarzo/RedBot" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Soporte</div>
+          <a href="https://discord.gg/sYdyS8Ez3s">Servidor de soporte</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Legal</div>
+          <a href="/tos">Términos de Servicio</a>
+          <a href="/privacy">Política de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "Gralonium Docs (v0.5.0) - RedBot",
+      en: {
+        heroLead: "Modular framework built on discord.js for unified Slash + Prefix commands, events, permission plugins, and modern Components V2 UIs without boilerplate.",
+        copyBtn: "Copy",
+        startCta: "Quickstart guide →",
+        tocToggle: "Documentation menu ▾",
+        searchPh: "Filter docs (e.g. V2View, params)...",
+        searchAria: "Filter documentation",
+        tocStart: "Getting started",
+        linkInstall: "Install & requirements",
+        linkStructure: "Folder structure & Loader",
+        linkFirstBot: "Your first complete bot",
+        tocCore: "Core",
+        linkClient: "Gralonium Client",
+        linkContext: "Context (unified ctx)",
+        tocCmds: "Commands",
+        tocEvents: "Events & Interactions",
+        linkPlugins: "Plugins & Cooldowns",
+        linkOverflow: "OverflowMenu & V2Adaptive",
+        tocRef: "Reference",
+        linkExports: "Exports & Migration",
+        noMatch: "No documentation sections match your search.",
+        resetSearch: "Show all documentation",
+        hInstall: "Installation & requirements",
+        pInstall: "Gralonium supports CommonJS and TypeScript/ESM on Node.js 18 or higher, using discord.js ^14.0.0 as a peer dependency.",
+        noteRequired: "<strong>Important since v0.4+:</strong> <code>new Gralonium(options)</code> always requires <code>intents</code> and <code>prefix</code>. For guild prefix commands, enable <code>GatewayIntentBits.MessageContent</code> both in code and in the Discord Developer Portal.",
+        hStructure: "Folder structure & Loader",
+        pStructure: "Calling await client.load(dir) recursively discovers commands (CommandBuilder), subcommand groups (GroupBuilder), events (EventBuilder), interaction handlers (InteractionBuilder), and persistent routers (V2PersistentRouter).",
+        pStructureTip: "Files may export a single { data, params, plugins, code } object or group multiple definitions with data: [ ... ] where supported.",
+        hFirstBot: "Your first complete bot",
+        pFirstBot: "With just two files you get a bot listening to both Slash and Prefix commands simultaneously with centralized error reporting.",
+        hClient: "Gralonium Client",
+        pClient: "Gralonium extends discord.js Client directly, keeping the entire Discord.js API while adding framework options and helpers.",
+        thOpt: "Option",
+        thType: "Type",
+        thDesc: "Description",
+        optIntents: "Required. Gateway intents for your bot.",
+        optPrefix: "Required. Static prefix, array, or async function (ctx) => string for per-guild prefixes.",
+        optSync: "Automatically syncs Slash Commands and Context Menus on startup.",
+        optReply: "Makes ctx.send() reply to the triggering message on prefix commands.",
+        optRetry: "Enables bounded retries on HTTP 429 rate limits when sending messages.",
+        optBind: "Forwards unhandledRejection and uncaughtException to frameworkError.",
+        optLoc: "Hook to inject command name/description localizations while building Slash payloads.",
+        optHooks: "Global middleware running before (return false to abort) and after each command.",
+        optV2A: "Configures global Overflow Menu fallback behavior (\"native\" | \"fallback\" | null).",
+        hContext: "Context (unified ctx)",
+        pContext: "Whether a user ran /ban or .ban, your handler receives the exact same Context API to read options and send replies.",
+        thMember: "Member / Method",
+        thReturn: "Details",
+        ctxGet: "Reads a resolved parameter (Member, User, Channel, Role, Attachment, string, number, boolean).",
+        ctxDefer: "Defers the interaction in Slash mode or shows typing / waiting message in prefix mode.",
+        ctxSend: "Accepts plain strings, Discord.js payloads, or a ComponentsV2Builder instance directly.",
+        ctxEphem: "Sends an ephemeral reply in Slash mode; safely falls back to regular send in prefix mode.",
+        ctxReact: "Reacts to the original message in prefix mode.",
+        ctxFlags: "Booleans to quickly inspect how the command was invoked.",
+        pCmdBuilder: "Define standalone commands, default permissions, cooldowns, prefix aliases, and User App installation targets via integrationTypes and contexts.",
+        pGroup: "Group multiple subcommands under one Slash root (e.g. /mod warn, /mod mute). Child commands inherit permissions and guildOnly from the group.",
+        pParams: "Automatically converts options into Slash parameters and a smart prefix argument parser supporting .setQuoted(true) and trailing ellipsis: true.",
+        thMethod: "Method",
+        thParamType: "Type / Key options",
+        paramBool: "Accepts true/false, yes/no, 1/0 in prefix mode.",
+        paramMember: "Automatically resolves mentions or user IDs.",
+        paramRoleAtt: "Resolves roles by mention/ID and attachments from the interaction or message.",
+        pEvent: "Register Discord.js listeners declaratively. Your code function always receives bot first followed by the Discord.js event arguments.",
+        pInteraction: "Route buttons, modals, select menus, autocomplete, context menus, and Overflow Menus by exact name, prefix, or RegExp/function match.",
+        pCtxMenu: "<strong>Context menus:</strong> Use <code>type: Interactions.UserContextMenu</code> or <code>Interactions.MessageContextMenu</code> and set <code>name</code>; <code>Loader</code> syncs them as type 2 or 3 commands.",
+        hPlugins: "Plugins & Cooldowns",
+        pPlugins: "Attach reusable guards in plugins: [...] per command or globally with client.addGlobalPlugins([...]).",
+        pV2: "Build Discord Components V2 containers with automatic IsComponentsV2 flag, safe V2Text clipping, media galleries, button rows, and static presets (card, imageView, list, confirm).",
+        v2Rule: "<strong>Discord Section rule:</strong> Each <code>Section</code> supports only <strong>one</strong> accessory (<code>thumbnail</code>, <code>button</code>, or <code>overflow</code>). If you already have a thumbnail header, place the overflow menu in a separate section with <code>.addOverflowSection(...)</code>.",
+        hOverflow: "OverflowMenuBuilder & V2Adaptive",
+        pOverflow: "Gralonium v0.5.0 adds full support for Overflow Menus (types 25 & 26 with groups, descriptions, danger style, and URL links) plus V2Adaptive, which falls back cleanly to a StringSelectMenu if Discord has not enabled type 25 yet.",
+        pViews: "Skip manual collectors, third-party click guards, and timeout cleanup: V2View manages reactive state and V2Paginator paginates lists in five lines.",
+        pRouter: "For panels that survive bot restarts (tickets, role menus, mod alerts), use V2PersistentRouter with typed argument schemas, declarative permissions/hierarchy checks, and inFlight double-click locking.",
+        pLint: "Run card.lint() or lintComponents(payload) before shipping complex cards to catch component limits, >4000-char text, duplicate customIds, or empty overflow menus.",
+        hExports: "Exports reference & migration",
+        pExports: "Overview of gralonium@0.5.0 exports and key migration notes from v0.3/v0.4:",
+        thModule: "Import / Export",
+        thPurpose: "Purpose",
+        expCore: "Main client, module loader, and unified command context.",
+        expCmds: "Unified Slash + Prefix commands, groups, and parameters.",
+        expEv: "Event listeners and interaction pattern routing.",
+        expSec: "Permission guards, scoped cooldowns, and typed framework errors.",
+        expV2: "Fluent Discord Components V2 builders and templates.",
+        expViews: "Stateful views, paginator, persistent router, adaptive fallback, and linter.",
+        expSub: "Subpath export with legacy Paginator, Confirmator, and V2 helpers.",
+        mig1: "<strong>Required prefix:</strong> Always pass both <code>intents</code> and <code>prefix</code> in <code>new Gralonium({ ... })</code>.",
+        mig2: "<strong>Legacy utilities (<code>Paginator</code>, <code>Confirmator</code>):</strong> Call <code>.setMessage(sentMessage)</code> before <code>.start()</code>, or upgrade to <code>V2Paginator</code> / <code>ComponentsV2Builder.confirm()</code>.",
+        mig3: "<strong>Overflow Menu (<code>type: 25/26</code>):</strong> Send cards through <code>V2Adaptive.send(ctx, builder)</code> so they work automatically both before and after Discord enables type 25 globally."
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script>
+    (function () {
+      const { escapeHtml, copyText } = window.RedBotUtils;
+
+      const COPY_TEXT = {
+        es: { copy: "Copiar", copied: "Copiado ✓" },
+        en: { copy: "Copy", copied: "Copied ✓" }
+      };
+
+      const labelFor = (key) => {
+        const lang = window.RedBotI18n && window.RedBotI18n.getLang() === "en" ? "en" : "es";
+        return COPY_TEXT[lang][key];
+      };
+
+      function highlightCode(raw, lang) {
+        const escaped = escapeHtml(raw);
+        if (lang === "bash") {
+          return escaped.replace(/^(\s*)(npm|node|git|npx)\b/gm, '$1<span class="tok-kw">$2</span>');
+        }
+        const placeholders = [];
+        const save = (cls, match) => {
+          const id = `\x00TOK${placeholders.length}\x00`;
+          placeholders.push(`<span class="${cls}">${match}</span>`);
+          return id;
+        };
+
+        let out = escaped
+          .replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)/g, (m) => save("tok-com", m))
+          .replace(/(&quot;(?:\\.|(?!&quot;).)*&quot;|&#39;(?:\\.|(?!&#39;).)*&#39;|`(?:\\.|[^`])*`)/g, (m) => save("tok-str", m));
+
+        out = out
+          .replace(/\b(const|let|var|async|await|return|new|require|module|exports|if|else|for|of|in|import|from|export|true|false|null|undefined)\b/g, '<span class="tok-kw">$1</span>')
+          .replace(/\b(Gralonium|CommandBuilder|GroupBuilder|ParamsBuilder|EventBuilder|InteractionBuilder|Interactions|ComponentsV2Builder|V2Text|V2Adaptive|V2View|V2Paginator|V2PersistentRouter|OverflowMenuBuilder|Plugins|Bucket|GatewayIntentBits|Partials|PermissionFlagsBits|MessageFlags|ApplicationIntegrationType|InteractionContextType|ChannelType)\b/g, '<span class="tok-cls">$1</span>')
+          .replace(/\b(\d+(?:_\d+)*)\b/g, '<span class="tok-num">$1</span>');
+
+        return out.replace(/\x00TOK(\d+)\x00/g, (_, idx) => placeholders[Number(idx)] || "");
+      }
+
+      function enhanceCodeCards() {
+        document.querySelectorAll(".code-card").forEach((card) => {
+          const title = card.getAttribute("data-title") || "Ejemplo";
+          const lang = card.getAttribute("data-lang") || "js";
+          const codeEl = card.querySelector("pre > code");
+          if (!codeEl) return;
+
+          const rawText = codeEl.textContent || "";
+          codeEl.innerHTML = highlightCode(rawText, lang);
+
+          const head = document.createElement("div");
+          head.className = "code-head";
+
+          const titleWrap = document.createElement("span");
+          titleWrap.className = "code-title";
+          titleWrap.innerHTML = `<span class="code-lang">${escapeHtml(lang)}</span><span>${escapeHtml(title)}</span>`;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "code-copy-btn";
+          btn.textContent = labelFor("copy");
+          btn.addEventListener("click", async () => {
+            const ok = await copyText(rawText);
+            if (ok) {
+              btn.classList.add("success");
+              btn.textContent = labelFor("copied");
+              setTimeout(() => {
+                btn.classList.remove("success");
+                btn.textContent = labelFor("copy");
+              }, 1600);
+            }
+          });
+
+          head.appendChild(titleWrap);
+          head.appendChild(btn);
+          card.insertBefore(head, card.firstChild);
+        });
+      }
+
+      const installCopyBtn = document.getElementById("installCopyBtn");
+      const installCmd = document.getElementById("installCmd");
+      if (installCopyBtn && installCmd) {
+        installCopyBtn.addEventListener("click", async () => {
+          const ok = await copyText(installCmd.textContent.trim());
+          if (ok) {
+            installCopyBtn.classList.add("success");
+            installCopyBtn.textContent = labelFor("copied");
+            setTimeout(() => {
+              installCopyBtn.classList.remove("success");
+              installCopyBtn.textContent = labelFor("copy");
+            }, 1600);
+          }
+        });
+      }
+
+      const sidebar = document.getElementById("docsSidebar");
+      const sidebarToggle = document.getElementById("docsSidebarToggle");
+      if (sidebar && sidebarToggle) {
+        sidebarToggle.addEventListener("click", () => {
+          const open = sidebar.classList.toggle("is-open");
+          sidebarToggle.setAttribute("aria-expanded", String(open));
+        });
+        sidebar.querySelectorAll(".toc-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 980) {
+              sidebar.classList.remove("is-open");
+              sidebarToggle.setAttribute("aria-expanded", "false");
+            }
+          });
+        });
+      }
+
+      const searchInput = document.getElementById("docsSearch");
+      const searchCount = document.getElementById("docsSearchCount");
+      const clearSearchBtn = document.getElementById("docsClearSearchBtn");
+      const emptyBox = document.getElementById("docsEmpty");
+      const sections = Array.from(document.querySelectorAll(".doc-section"));
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+
+      function applySearch() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        let visibleCount = 0;
+
+        sections.forEach((sec) => {
+          const text = ((sec.getAttribute("data-keywords") || "") + " " + sec.textContent).toLowerCase();
+          const show = !q || text.includes(q);
+          sec.hidden = !show;
+          if (show) visibleCount += 1;
+
+          const link = tocLinks.find((a) => a.getAttribute("href") === `#${sec.id}`);
+          if (link) link.hidden = !show;
+        });
+
+        emptyBox.hidden = visibleCount > 0;
+        if (q) {
+          const lang = window.RedBotI18n && window.RedBotI18n.getLang() === "en" ? "en" : "es";
+          searchCount.hidden = false;
+          searchCount.textContent = lang === "en" ? `${visibleCount} matching sections` : `${visibleCount} secciones encontradas`;
+        } else {
+          searchCount.hidden = true;
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applySearch);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+            e.preventDefault();
+            if (sidebar && window.innerWidth <= 980) {
+              sidebar.classList.add("is-open");
+              if (sidebarToggle) sidebarToggle.setAttribute("aria-expanded", "true");
+            }
+            searchInput.focus();
+          }
+        });
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          applySearch();
+          searchInput.focus();
+        });
+      }
+
+      function initScrollSpy() {
+        if (!("IntersectionObserver" in window) || !sections.length) return;
+        const setActive = (id) => {
+          tocLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+        };
+        setActive(sections[0].id);
+
+        const obs = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length) setActive(visible[0].target.id);
+          },
+          { rootMargin: "-90px 0px -65% 0px", threshold: 0 }
+        );
+        sections.forEach((sec) => obs.observe(sec));
+      }
+
+      document.addEventListener("redbot:langchange", () => {
+        document.querySelectorAll(".code-copy-btn").forEach((btn) => {
+          if (!btn.classList.contains("success")) btn.textContent = labelFor("copy");
+        });
+        if (searchInput && searchInput.value.trim()) applySearch();
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        enhanceCodeCards();
+        initScrollSpy();
+      });
+    })();
+  </script>
+</body>
+</html>
