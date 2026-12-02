@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gralonium Docs (v0.5.0) - RedBot</title>
-  <meta name="description" content="Documentación oficial de Gralonium v0.5.0: framework modular para bots de Discord con comandos unificados Slash + Prefijo, Plugins, Components V2, V2View, V2Paginator, V2PersistentRouter y V2Adaptive.">
-  <meta name="theme-color" content="#0d0e11">
+  <meta name="description" content="Imagina un bot simple e intuitivo. Sin configuraciones complejas y operativo desde la primera instalación.">
+  <meta name="theme-color" content="#ff383d">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/gralonium">
 
@@ -15,17 +15,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <meta property="og:title" content="Gralonium Docs (v0.5.0) - Framework para Discord.js">
-  <meta property="og:description" content="Guía paso a paso, referencia de builders y ejemplos reales de Gralonium v0.5.0 para construir bots de Discord con Components V2.">
-  <meta property="og:image" content="https://redbot.me/og-image.png">
+  <meta property="og:title" content="RedBot">
+  <meta property="og:description" content="Imagina un bot simple e intuitivo. Sin configuraciones complejas y operativo desde la primera instalación.">
+  <meta property="og:image" content="https://redbot.me/android-chrome-512x512.png">
   <meta property="og:url" content="https://redbot.me/gralonium">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gralonium Docs (v0.5.0)">
-  <meta name="twitter:description" content="Comandos Slash + Prefijo unificados, V2View, V2PersistentRouter y Components V2 para discord.js v14.">
-  <meta name="twitter:image" content="https://redbot.me/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RedBot">
+  <meta name="twitter:description" content="Imagina un bot simple e intuitivo. Sin configuraciones complejas y operativo desde la primera instalación.">
+  <meta name="twitter:image" content="https://redbot.me/android-chrome-512x512.png">
 
   <script type="application/ld+json">
   {
@@ -144,8 +144,27 @@
       padding: 28px 0;
       max-height: calc(100vh - 96px);
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
       border-right: 1px solid var(--line);
       padding-right: 24px;
+    }
+
+    .docs-sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .docs-sidebar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .docs-sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
+    }
+
+    .docs-sidebar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
     }
 
     .docs-search-wrap {
@@ -400,7 +419,7 @@
 
     .tok-kw { color: #ff7b72; }
     .tok-str { color: #a5d6ff; }
-    .tok-com { color: #7c8490; font-style: italic; }
+    .tok-com { color: #8b93a5; font-style: italic; }
     .tok-num { color: #f2cc60; }
     .tok-cls { color: #d2a8ff; }
 
@@ -451,6 +470,11 @@
       .docs-sidebar.is-open { display: block; }
       .docs-main { padding-top: 12px; }
     }
+
+    @media (max-width: 680px) {
+      .comp-table { min-width: 440px; }
+      .comp-table code { white-space: normal; word-break: break-word; }
+    }
   </style>
 </head>
 <body>
@@ -479,7 +503,7 @@
         <p class="docs-lead" data-i18n="heroLead">Framework modular sobre discord.js para escribir comandos unificados (Slash + Prefijo), manejar eventos, permisos y construir interfaces Components V2.</p>
         <div class="docs-install-row">
           <div class="install-box">
-            <code class="install-cmd" id="installCmd">npm install gralonium</code>
+            <code class="install-cmd" id="installCmd">npm install gralonium discord.js</code>
             <button type="button" class="btn btn-secondary install-copy" id="installCopyBtn" data-i18n="copyBtn">Copiar</button>
           </div>
           <span class="docs-meta-version">v0.5.0</span>
