@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Comandos - RedBot</title>
   <meta name="description" content="Lista completa de comandos, sintaxis, ejemplos y herramientas de administración de RedBot.">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0d0e11">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/commands">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -25,77 +25,75 @@
   <meta name="twitter:image" content="https://redbot.me/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     main { max-width: 1180px; margin: 0 auto; padding: 48px 48px 120px; }
 
-    .page-header { margin-bottom: 48px; }
-    .page-header h1 { font-size: clamp(2.5rem, 4vw, 3.2rem); letter-spacing: -1px; margin-bottom: 14px; color: var(--text); }
-    .page-header p { color: var(--text-dim); font-size: 1.05rem; line-height: 1.6; max-width: 600px; }
+    .page-header { max-width: none; margin: 0 0 36px; padding: 0 0 28px; border-bottom: 1px solid var(--line); }
+    .page-header h1 { font-size: clamp(2.1rem, 4vw, 2.9rem); letter-spacing: -0.035em; margin-bottom: 10px; color: var(--text); }
+    .page-header p { color: var(--text-dim); font-size: var(--text-body); line-height: 1.65; max-width: 58ch; }
 
-    .controls { background: var(--surface); border: 1px solid var(--line); padding: 24px; margin-bottom: 32px; display: flex; flex-direction: column; gap: 20px; }
-    .search-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
+    .controls { background: transparent; border: none; padding: 0; margin-bottom: 28px; display: flex; flex-direction: column; gap: 16px; }
+    .search-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: stretch; }
 
     .search-box { position: relative; flex: 1 1 260px; min-width: 0; }
     .search-box svg.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: var(--text-mute); pointer-events: none; }
-    .search-input { width: 100%; height: 46px; box-sizing: border-box; background: var(--ink); border: 1px solid var(--line-strong); color: var(--text); padding: 0 46px 0 42px; font-family: 'IBM Plex Sans', sans-serif; font-size: .95rem; border-radius: 0; appearance: none; -webkit-appearance: none; }
+    .search-input { width: 100%; height: 46px; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text); padding: 0 46px 0 42px; font-family: var(--font-sans); font-size: var(--text-body); appearance: none; -webkit-appearance: none; }
     .search-input:focus { border-color: var(--signal-text); }
-    .search-kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-family: 'IBM Plex Mono', monospace; font-size: .8125rem; color: var(--text-mute); background: var(--surface); border: 1px solid var(--line); padding: 2px 7px; pointer-events: none; }
+    .search-kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-mute); background: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; pointer-events: none; }
     .search-input:focus ~ .search-kbd,
     .search-clear.visible ~ .search-kbd { display: none; }
-    .search-clear { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: transparent; border: none; color: var(--text-mute); font-size: 1.2rem; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; border-radius: 0; touch-action: manipulation; }
+    .search-clear { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: transparent; border: none; color: var(--text-mute); font-size: 1.2rem; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; border-radius: var(--radius-sm); touch-action: manipulation; }
     .search-clear:hover { color: var(--text); }
     .search-clear:focus-visible { color: var(--text); outline: 2px solid var(--signal-text); outline-offset: -2px; }
     .search-clear.visible { display: flex; }
 
-    .type-filter { height: 46px; box-sizing: border-box; background: var(--ink); border: 1px solid var(--line-strong); color: var(--text); padding: 0 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: .95rem; border-radius: 0; cursor: pointer; min-width: 180px; }
+    .type-filter { height: 46px; line-height: 1.2; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text); padding: 10px 14px; font-family: var(--font-sans); font-size: var(--text-body); cursor: pointer; min-width: 180px; }
     .type-filter:focus { border-color: var(--signal-text); }
 
     .category-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-btn { background: var(--ink); border: 1px solid var(--line); color: var(--text-dim); padding: 8px 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: .88rem; cursor: pointer; touch-action: manipulation; border-radius: 0; display: flex; align-items: center; gap: 8px; transition: background .15s, color .15s, border-color .15s; }
+    .cat-btn { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--text-dim); padding: 8px 14px; font-family: var(--font-sans); font-size: var(--text-sm); cursor: pointer; touch-action: manipulation; display: flex; align-items: center; gap: 8px; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
     .cat-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--line-strong); }
     .cat-btn.active { background: var(--text); color: var(--ink); border-color: var(--text); font-weight: 600; }
-    .cat-count { color: var(--text-mute); font-size: .8125rem; font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
-    .cat-btn.active .cat-count { color: var(--ink); opacity: .78; }
+    .cat-count { color: var(--text-mute); font-size: var(--text-sm); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+    .cat-btn.active .cat-count { color: var(--ink); opacity: 0.72; }
 
-    .cmd-list { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .cmd-list { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
     .cmd-item { background: var(--surface); }
 
     .cmd-header { display: flex; align-items: center; justify-content: space-between; }
-    .cmd-toggle { background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; margin: 0; touch-action: manipulation; transition: background .15s; }
+    .cmd-toggle { background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 22px; margin: 0; touch-action: manipulation; transition: background-color 150ms var(--ease-out); }
     .cmd-toggle:hover { background: var(--surface-2); }
     .cmd-toggle:focus-visible { outline: 2px solid var(--signal-text); outline-offset: -2px; }
-    .cmd-title-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .cmd-name { font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; font-weight: 600; color: var(--text); }
-    .cmd-cat-tag { font-size: .8125rem; color: var(--text-mute); font-weight: 500; }
-    .cmd-chevron { color: var(--text-mute); flex-shrink: 0; transition: transform .2s var(--ease-out), color .15s; }
+    .cmd-title-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cmd-name { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 500; color: var(--text); }
+    .cmd-cat-tag { font-size: var(--text-sm); color: var(--text-mute); font-weight: 500; }
+    .cmd-chevron { color: var(--text-mute); flex-shrink: 0; transition: transform 180ms var(--ease-out), color 150ms var(--ease-out); }
 
-    .cmd-copy { background: transparent; border: 1px solid var(--line-strong); color: var(--text-dim); min-height: 36px; padding: 6px 12px; margin-right: 24px; font-family: 'IBM Plex Sans', sans-serif; font-size: .84rem; cursor: pointer; touch-action: manipulation; border-radius: 0; display: flex; align-items: center; gap: 6px; flex-shrink: 0; transition: background .15s, border-color .15s, color .15s; }
-    .cmd-copy:hover { background: var(--ink); color: var(--text); border-color: var(--text-dim); }
+    .cmd-copy { background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text-dim); min-height: 36px; padding: 6px 12px; margin-right: 22px; font-family: var(--font-sans); font-size: var(--text-sm); cursor: pointer; touch-action: manipulation; display: flex; align-items: center; gap: 6px; flex-shrink: 0; transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+    .cmd-copy:hover { background: var(--ink); color: var(--text); border-color: rgba(255, 255, 255, 0.24); }
     .cmd-copy:focus-visible { outline: 2px solid var(--signal-text); outline-offset: 2px; }
-    .cmd-copy.success { background: rgba(46, 204, 113, 0.14); color: #4ade80; border-color: rgba(74, 222, 128, 0.45); }
+    .cmd-copy.success { background: rgba(46, 204, 113, 0.14); color: #5ec286; border-color: rgba(94, 194, 134, 0.4); }
 
-    .cmd-details { padding: 0 24px 24px; border-top: 1px solid var(--line); background: var(--ink); }
+    .cmd-details { padding: 0 22px 22px; border-top: 1px solid var(--line); background: var(--ink); }
     .cmd-details[hidden] { display: none; }
-    .cmd-item.expanded { box-shadow: inset 3px 0 0 var(--signal-text); }
     .cmd-item.expanded .cmd-header { background: var(--surface-2); border-bottom: 1px solid var(--line); }
     .cmd-item.expanded .cmd-chevron { transform: rotate(180deg); color: var(--signal-text); }
 
-    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
-    .detail-block h4 { font-size: .8125rem; font-weight: 600; color: var(--text-mute); margin-bottom: 8px; }
-    .detail-block p { font-size: .95rem; color: var(--text-dim); line-height: 1.6; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 20px; }
+    .detail-block h4 { font-size: var(--text-sm); font-weight: 600; color: var(--text-mute); margin-bottom: 6px; }
+    .detail-block p { font-size: var(--text-body); color: var(--text-dim); line-height: 1.6; }
 
-    .code-block { background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; font-family: 'IBM Plex Mono', monospace; font-size: .85rem; color: var(--text); display: inline-block; margin-top: 4px; word-break: break-all; }
+    .code-block { background: var(--surface-2); border: none; border-radius: 4px; padding: 8px 12px; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text); display: inline-block; margin-top: 2px; word-break: break-all; }
 
-    .opt-tag { display: inline-block; background: var(--surface); border: 1px solid var(--line); padding: 4px 8px; font-family: 'IBM Plex Mono', monospace; font-size: .8125rem; color: var(--text-dim); margin: 0 6px 6px 0; }
-    .opt-req { border-left: 2px solid var(--signal-text); color: var(--text); }
+    .opt-tag { display: inline-block; background: var(--surface-2); border: none; border-radius: 4px; padding: 4px 8px; font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-dim); margin: 0 6px 6px 0; }
+    .opt-req { color: var(--text); font-weight: 500; }
 
-    .no-results { padding: 48px 24px; text-align: center; background: var(--surface); border: 1px solid var(--line); color: var(--text-dim); font-size: 1rem; display: none; }
+    .no-results { padding: 44px 24px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--text-dim); font-size: var(--text-body); display: none; }
     .no-results p { margin-bottom: 16px; }
-    .no-results button { font-size: .85rem; padding: 10px 18px; }
+    .no-results button { font-size: var(--text-sm); padding: 10px 18px; }
     .no-results-reset { display: none; }
-    .commands-tickets-link { margin-top: 12px; }
 
     @media (max-width: 768px) {
       main { padding: 32px 24px 80px; }
@@ -138,11 +136,7 @@
   <main id="contenido">
     <div class="page-header">
       <h1 data-i18n="title">Comandos</h1>
-      <p data-i18n="subtitle">Encuentra toda la lista de comandos disponibles de RedBot. Explora las utilidades, herramientas de administración y opciones de IA.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;">
-        <a href="/tickets" class="text-link commands-tickets-link" data-i18n="ticketsPanelBtn">Abrir panel web de Tickets →</a>
-        <a href="/download" class="text-link commands-tickets-link" data-i18n="downloadToolBtn">Abrir descargador web sin anuncios →</a>
-      </div>
+      <p data-i18n="subtitle">Explora los 128 comandos disponibles por categoría, sintaxis o alias.</p>
     </div>
 
     <div class="controls">
@@ -204,9 +198,7 @@
       titleEn: "Commands - RedBot",
       en: {
         title: "Commands",
-        subtitle: "Browse the full list of RedBot commands. Explore utilities, moderation tools, and AI features.",
-        ticketsPanelBtn: "Open Tickets Web Dashboard →",
-        downloadToolBtn: "Open ad-free web downloader →",
+        subtitle: "Browse all 128 commands by category, syntax, or alias.",
         searchPh: "Search by command, name, alias, feature (e.g. .ban, /ping)...",
         searchAria: "Search commands",
         clearSearchAria: "Clear search",

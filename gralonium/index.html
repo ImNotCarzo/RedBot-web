@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gralonium Docs (v0.5.0) - RedBot</title>
   <meta name="description" content="Documentación oficial de Gralonium v0.5.0: framework modular para bots de Discord con comandos unificados Slash + Prefijo, Plugins, Components V2, V2View, V2Paginator, V2PersistentRouter y V2Adaptive.">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0d0e11">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/gralonium">
 
@@ -43,7 +43,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     main { max-width: 100%; overflow-x: clip; }
@@ -51,60 +51,37 @@
     /* HERO DOCS */
     .docs-hero {
       position: relative;
-      padding: 64px 48px 52px;
+      padding: 48px 48px 40px;
       border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse 68% 58% at 50% 0%, rgba(201, 48, 44, 0.14), transparent 72%),
-        var(--ink);
-    }
-
-    .docs-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 80% 75% at 50% 25%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 25%, #000 30%, transparent 100%);
+      background: var(--ink);
     }
 
     .docs-hero-inner {
       position: relative;
-      z-index: 1;
       max-width: 1260px;
       margin: 0 auto;
     }
 
-    .docs-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
     .docs-hero h1 {
-      font-size: clamp(2.35rem, 5vw, 3.75rem);
-      line-height: 1.02;
+      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+      line-height: 1.04;
       letter-spacing: -0.035em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .docs-lead {
-      max-width: 66ch;
-      font-size: 1.04rem;
+      max-width: 62ch;
+      font-size: var(--text-body);
       line-height: 1.65;
       color: var(--text-dim);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .docs-install-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     .install-box {
@@ -113,13 +90,14 @@
       gap: 12px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      padding: 6px 6px 6px 16px;
-      min-height: 46px;
+      border-radius: var(--radius-sm);
+      padding: 5px 5px 5px 14px;
+      min-height: 44px;
     }
 
     .install-cmd {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .92rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
       color: var(--text);
       user-select: all;
     }
@@ -127,13 +105,19 @@
     .install-copy {
       min-height: 34px;
       padding: 6px 14px;
-      font-size: .82rem;
+      font-size: var(--text-sm);
     }
 
     .install-copy.success {
       background: rgba(46, 204, 113, 0.14);
-      color: #4ade80;
-      border-color: rgba(74, 222, 128, 0.45);
+      color: #5ec286;
+      border-color: rgba(94, 194, 134, 0.4);
+    }
+
+    .docs-meta-version {
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+      font-variant-numeric: tabular-nums;
     }
 
     /* WORKSPACE 2 COLUMNAS */
@@ -174,11 +158,11 @@
       height: 42px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
       color: var(--text);
       padding: 0 38px 0 12px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: .88rem;
-      border-radius: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
     }
 
     .docs-search-kbd {
@@ -186,11 +170,12 @@
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--text-mute);
       background: var(--ink);
       border: 1px solid var(--line);
+      border-radius: 4px;
       padding: 2px 6px;
       pointer-events: none;
     }
@@ -200,8 +185,8 @@
     }
 
     .docs-search-count {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .76rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
       color: var(--text-mute);
       margin: -14px 0 18px;
     }
@@ -211,12 +196,12 @@
     }
 
     .toc-group-title {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .74rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-mute);
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
       margin-bottom: 8px;
     }
 
@@ -230,11 +215,12 @@
     .toc-link {
       display: block;
       padding: 6px 10px;
-      font-size: .87rem;
+      font-size: var(--text-sm);
       color: var(--text-dim);
       text-decoration: none;
       border-left: 2px solid transparent;
-      transition: color .14s, background .14s, border-color .14s;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      transition: color 140ms var(--ease-out), background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
     }
 
     .toc-link:hover {
@@ -287,7 +273,8 @@
     }
 
     .doc-section h3 {
-      font-size: 1.12rem;
+      font-size: var(--text-body);
+      font-weight: 700;
       margin: 28px 0 10px;
       color: var(--text);
     }
@@ -295,9 +282,9 @@
     .doc-section p {
       font-size: var(--text-body);
       color: var(--text-dim);
-      line-height: 1.72;
+      line-height: 1.7;
       margin-bottom: 14px;
-      max-width: 72ch;
+      max-width: 65ch;
     }
 
     .doc-section ul {
@@ -311,7 +298,7 @@
       line-height: 1.7;
       padding: 5px 0 5px 16px;
       position: relative;
-      max-width: 72ch;
+      max-width: 65ch;
     }
 
     .doc-section ul li::before {
@@ -324,19 +311,22 @@
     }
 
     .doc-section code:not(pre code) {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .84em;
-      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-2);
       color: var(--text);
-      border: 1px solid var(--line-strong);
+      border: none;
+      border-radius: 4px;
       padding: 2px 6px;
     }
 
     /* BLOQUES DE CODIGO */
     .code-card {
       margin: 18px 0 24px;
-      border: 1px solid var(--line-strong);
-      background: #0c0c0e;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #0a0b0e;
     }
 
     .code-head {
@@ -350,8 +340,8 @@
     }
 
     .code-title {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .8rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
       color: var(--text-dim);
       display: flex;
       align-items: center;
@@ -363,45 +353,46 @@
     }
 
     .code-lang {
-      font-size: .72rem;
-      color: var(--signal-text);
-      background: var(--ink);
-      border: 1px solid var(--line);
-      padding: 1px 6px;
+      font-size: 0.78rem;
+      color: var(--text-mute);
+      background: transparent;
+      border: none;
+      padding: 0;
     }
 
     .code-copy-btn {
       background: transparent;
       border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
       color: var(--text-dim);
       min-height: 30px;
       padding: 4px 10px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: .78rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background .15s, color .15s, border-color .15s;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
     }
 
     .code-copy-btn:hover {
       background: var(--ink);
       color: var(--text);
-      border-color: var(--text-dim);
+      border-color: rgba(255, 255, 255, 0.24);
     }
 
     .code-copy-btn.success {
       background: rgba(46, 204, 113, 0.14);
-      color: #4ade80;
-      border-color: rgba(74, 222, 128, 0.45);
+      color: #5ec286;
+      border-color: rgba(94, 194, 134, 0.4);
     }
 
     .code-card pre {
       margin: 0;
       padding: 16px 18px;
       overflow-x: auto;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .84rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
       line-height: 1.62;
       color: #e4e4e7;
       tab-size: 2;
@@ -415,11 +406,12 @@
 
     /* ARBOL DE ARCHIVOS */
     .tree-box {
-      background: #0c0c0e;
+      background: #0a0b0e;
       border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
       padding: 16px 20px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .84rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
       line-height: 1.65;
       color: var(--text-dim);
       overflow-x: auto;
@@ -431,6 +423,7 @@
       padding: 40px 24px;
       background: var(--surface);
       border: 1px solid var(--line);
+      border-radius: var(--radius-md);
       text-align: center;
       color: var(--text-dim);
     }
@@ -482,20 +475,14 @@
   <main id="contenido">
     <section class="docs-hero">
       <div class="docs-hero-inner">
-        <div class="docs-badges">
-          <span class="badge-tag badge-free">gralonium v0.5.0</span>
-          <span class="badge-tag badge-neutral">discord.js ^14</span>
-          <span class="badge-tag badge-neutral">Node &gt;=18</span>
-          <span class="badge-tag badge-neutral">MIT</span>
-        </div>
-        <h1>Gralonium Docs</h1>
-        <p class="docs-lead" data-i18n="heroLead">Framework modular sobre discord.js para escribir comandos unificados (Slash + Prefijo), manejar eventos, permisos y construir interfaces modernas con Components V2 sin boilerplate repetitivo.</p>
+        <h1>Gralonium</h1>
+        <p class="docs-lead" data-i18n="heroLead">Framework modular sobre discord.js para escribir comandos unificados (Slash + Prefijo), manejar eventos, permisos y construir interfaces Components V2.</p>
         <div class="docs-install-row">
           <div class="install-box">
             <code class="install-cmd" id="installCmd">npm install gralonium</code>
             <button type="button" class="btn btn-secondary install-copy" id="installCopyBtn" data-i18n="copyBtn">Copiar</button>
           </div>
-          <a href="#primer-bot" class="btn btn-primary" data-i18n="startCta">Empezar guía →</a>
+          <span class="docs-meta-version">v0.5.0</span>
           <a href="https://www.npmjs.com/package/gralonium" target="_blank" rel="noopener noreferrer" class="text-link">npm</a>
           <a href="/gralonium/llms.txt" class="text-link">llms.txt</a>
         </div>
@@ -507,7 +494,7 @@
 
       <aside class="docs-sidebar" id="docsSidebar" aria-label="Navegación de documentación">
         <div class="docs-search-wrap">
-          <input type="search" id="docsSearch" class="docs-search" placeholder="Filtrar docs (ej. V2View, params)..." aria-label="Buscar en documentación" data-i18n-placeholder="searchPh" data-i18n-aria="searchAria" autocomplete="off" spellcheck="false">
+          <input type="search" id="docsSearch" class="docs-search" placeholder="Filtrar docs..." aria-label="Buscar en documentación" data-i18n-placeholder="searchPh" data-i18n-aria="searchAria" autocomplete="off" spellcheck="false">
           <kbd class="docs-search-kbd" aria-hidden="true">/</kbd>
         </div>
         <div class="docs-search-count" id="docsSearchCount" hidden></div>
@@ -580,7 +567,7 @@
             <pre><code>npm install gralonium discord.js</code></pre>
           </div>
 
-          <div class="box highlight">
+          <div class="box">
             <p data-i18n-html="noteRequired"><strong>Importante desde v0.4+:</strong> El constructor <code>new Gralonium(options)</code> exige que pases siempre <code>intents</code> y <code>prefix</code>. Si usas comandos por prefijo en servidores, recuerda habilitar el intent <code>GatewayIntentBits.MessageContent</code> tanto en el código como en el Discord Developer Portal.</p>
           </div>
         </section>
@@ -1071,7 +1058,7 @@ const paginator = new V2Paginator({
   perPage: 10,
   numbered: true,
   authorId: ctx.user.id,
-  renderItem: (w) =&gt; `\`${w.caseId}\` — ${w.reason}`,
+  renderItem: (w) =&gt; `\`${w.caseId}\` - ${w.reason}`,
   closeButton: true,
 });
 
@@ -1203,11 +1190,10 @@ module.exports = router;</code></pre>
     window.REDBOT_I18N = {
       titleEn: "Gralonium Docs (v0.5.0) - RedBot",
       en: {
-        heroLead: "Modular framework built on discord.js for unified Slash + Prefix commands, events, permission plugins, and modern Components V2 UIs without boilerplate.",
+        heroLead: "Modular framework built on discord.js for unified Slash + Prefix commands, events, permission plugins, and Components V2 UIs.",
         copyBtn: "Copy",
-        startCta: "Quickstart guide →",
         tocToggle: "Documentation menu ▾",
-        searchPh: "Filter docs (e.g. V2View, params)...",
+        searchPh: "Filter docs...",
         searchAria: "Filter documentation",
         tocStart: "Getting started",
         linkInstall: "Install & requirements",

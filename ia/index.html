@@ -6,7 +6,7 @@
   <title>Bot de Inteligencia Artificial para Discord - RedBot</title>
   <meta name="description" content="IA multimodal gratis en Discord sin API Keys: chat con memoria (/ai ask), búsqueda semántica (/ai search), AutoMod nativo con IA (/mod automod-ai), OCR (/ai ocr), transcripción de voz y video (/ai transcribe) y resúmenes de canal (/channel recap).">
   <meta name="keywords" content="bot de inteligencia artificial discord, chatgpt discord bot gratis, transcribir audios discord bot, ocr discord bot, automod ia discord, buscar mensajes ia discord, redbot ia">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0d0e11">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/ia">
 
@@ -46,7 +46,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -71,51 +71,50 @@
   <main id="contenido">
     <header class="page-header">
       <h1 class="page-title" data-i18n="title">Inteligencia Artificial integrada en todo tu servidor</h1>
-      <p class="page-subtitle" data-i18n="subtitle">Chat con memoria, búsqueda semántica de mensajes, AutoMod nativo por lenguaje natural, OCR, transcripción de voz y resúmenes de canal. Funciona en servidores y como User App.</p>
+      <p class="page-subtitle" data-i18n="subtitle">Chat con memoria, búsqueda semántica, AutoMod en lenguaje natural, OCR y transcripción de voz en servidores o DMs.</p>
     </header>
 
     <div class="content">
     <div class="cl">
-      <h2 data-i18n="s1Title">¿Qué puede hacer la IA de RedBot?</h2>
-      <p data-i18n="s1Desc">Más allá de responder mensajes sueltos, RedBot integra modelos de Google Gemini y Groq directamente en la administración, moderación y herramientas diarias de tu comunidad:</p>
+      <h2 data-i18n="s1Title">Qué incluye la IA de RedBot</h2>
 
       <div class="alt-grid">
         <div class="alt-card">
           <div>
-            <h3 data-i18n="c1Title">Chat contextual (/ai ask)</h3>
-            <p data-i18n="c1Desc">Pregunta con texto o imágenes y continúa respondiendo directo al mensaje del bot. Recuerda hasta 10 turnos en base de datos (TTL de 10 min) y usa el contexto FAQ que configures en /server setup.</p>
+            <h3 data-i18n="c1Title">Chat contextual</h3>
+            <p data-i18n="c1Desc">Responde texto o imágenes manteniendo hasta 10 turnos por hilo y usa las preguntas frecuentes de tu servidor.</p>
           </div>
           <code data-i18n="c1Code">/ai ask · .ask &lt;pregunta&gt;</code>
         </div>
 
         <div class="alt-card">
           <div>
-            <h3 data-i18n="c2Title">Buscador del servidor (/ai search)</h3>
-            <p data-i18n="c2Desc">Combina la búsqueda nativa de mensajes de Discord con IA para encontrar decisiones viejas, enlaces o discusiones pasadas por su significado y reenviar el mensaje original intacto.</p>
+            <h3 data-i18n="c2Title">Buscador del servidor</h3>
+            <p data-i18n="c2Desc">Encuentra decisiones pasadas o mensajes antiguos por su significado y reenvía el mensaje original intacto.</p>
           </div>
           <code data-i18n="c2Code">/ai search · .aisearch &lt;consulta&gt;</code>
         </div>
 
         <div class="alt-card">
           <div>
-            <h3 data-i18n="c3Title">AutoMod en lenguaje natural (/mod automod-ai)</h3>
-            <p data-i18n="c3Desc">Describe qué quieres bloquear en español o inglés y RedBot traduce tu instrucción en reglas nativas reales de Discord AutoMod listas para previsualizar y activar con 0 ms de latencia.</p>
+            <h3 data-i18n="c3Title">AutoMod en lenguaje natural</h3>
+            <p data-i18n="c3Desc">Describe qué deseas bloquear y RedBot genera reglas nativas de Discord AutoMod listas para activar.</p>
           </div>
           <code data-i18n="c3Code">/mod automod-ai · .automodai &lt;regla&gt;</code>
         </div>
 
         <div class="alt-card">
           <div>
-            <h3 data-i18n="c4Title">Transcripción de voz y video (/ai transcribe)</h3>
-            <p data-i18n="c4Desc">Convierte notas de voz de Discord, audios o videos a texto legible al instante mediante Groq Whisper (con respaldo de Google Gemini). También disponible con clic derecho sobre cualquier mensaje.</p>
+            <h3 data-i18n="c4Title">Transcripción de voz y video</h3>
+            <p data-i18n="c4Desc">Convierte notas de voz, audios o clips a texto al instante con Groq Whisper y respaldo de Gemini.</p>
           </div>
           <code data-i18n="c4Code">/ai transcribe · .transcribe &lt;url | adjunto&gt;</code>
         </div>
 
         <div class="alt-card">
           <div>
-            <h3 data-i18n="c5Title">Análisis visual y OCR (/ai describe · /ai ocr)</h3>
-            <p data-i18n="c5Desc">Detalla qué ocurre en una imagen o meme y extrae texto exacto desde capturas de pantalla, errores o documentos adjuntos para copiarlo al instante.</p>
+            <h3 data-i18n="c5Title">Análisis visual y OCR</h3>
+            <p data-i18n="c5Desc">Describe imágenes o memes y extrae texto exacto de capturas de pantalla y documentos adjuntos.</p>
           </div>
           <code data-i18n="c5Code">/ai describe · /ai ocr</code>
         </div>
@@ -123,15 +122,15 @@
         <div class="alt-card">
           <div>
             <h3 data-i18n="c6Title">Resúmenes de canal y traducción</h3>
-            <p data-i18n="c6Desc">Ponte al día tras cientos de mensajes con /channel recap, sintetiza textos largos con /ai resume o traduce conversaciones al vuelo con /util translate y respuestas directas.</p>
+            <p data-i18n="c6Desc">Resume cientos de mensajes recientes, condensa textos largos o traduce conversaciones al vuelo.</p>
           </div>
           <code data-i18n="c6Code">/channel recap · /ai resume · /util translate</code>
         </div>
 
         <div class="alt-card">
           <div>
-            <h3 data-i18n="c7Title">Modos creativos con personalidad</h3>
-            <p data-i18n="c7Desc">Genera opiniones sin filtro, críticas despiadadas, excusas creativas, teorías conspirativas y roasts a usuarios manteniendo el estilo ingenioso de RedBot.</p>
+            <h3 data-i18n="c7Title">Modos creativos</h3>
+            <p data-i18n="c7Desc">Genera opiniones directas, críticas, excusas, teorías conspirativas y roasts manteniendo el tono de RedBot.</p>
           </div>
           <code data-i18n="c7Code">/ai opinion · critica · excusa · teoria · roast</code>
         </div>
@@ -139,7 +138,7 @@
         <div class="alt-card">
           <div>
             <h3 data-i18n="c8Title">User App y menús contextuales</h3>
-            <p data-i18n="c8Desc">Instala RedBot en tu cuenta para usar su IA en DMs, grupos o cualquier servidor, y ejecuta acciones con clic derecho → Apps: Traducir, Extraer texto (OCR), Transcribir audio o Resumir mensaje.</p>
+            <p data-i18n="c8Desc">Úsalo en DMs o cualquier servidor e invoca traducir, OCR, transcribir o resumir con clic derecho.</p>
           </div>
           <code data-i18n="c8Code">Clic derecho → Apps · User App</code>
         </div>
@@ -162,7 +161,7 @@
             <tr>
               <td><strong data-i18n="r1Name">Costo mensual</strong></td>
               <td class="highlight-col"><span class="badge-tag badge-free" data-i18n="r1Red">Gratis ($0)</span></td>
-              <td data-i18n="r1Other">Desde $3.49–$14.99 / mes (ej. MEE6 AI)</td>
+              <td data-i18n="r1Other">Desde $3.49 a $14.99 / mes (ej. MEE6 AI)</td>
             </tr>
             <tr>
               <td><strong data-i18n="r2Name">Requiere API Key externa</strong></td>
@@ -226,14 +225,9 @@
       </div>
     </div>
 
-    <div class="box highlight">
-      <p data-i18n-html="ctaBox"><strong>Dale vida a tu comunidad con IA útil y gratuita.</strong> Chat multimodal, búsqueda en historial, AutoMod por lenguaje natural, OCR y transcripción en un solo bot.</p>
-    </div>
-
     <div class="cta-actions">
-      <a class="btn btn-primary" href="https://redbot.me/invite" data-i18n="btnInvite">Añadir RedBot con IA al Servidor</a>
+      <a class="btn btn-primary" href="https://redbot.me/invite" data-i18n="btnInvite">Autorizar en servidor</a>
       <a class="text-link" href="/commands?cat=ai" data-i18n="btnAiCommands">Ver comandos de IA →</a>
-      <a class="text-link" href="/commands" data-i18n="btnCommands">Ver todos los comandos →</a>
     </div>
     </div>
   </main>
@@ -270,39 +264,38 @@
       titleEn: "AI Discord Bot - RedBot",
       en: {
         title: "Artificial Intelligence built into your entire server",
-        subtitle: "Chat with memory, semantic message search, natural-language native AutoMod, OCR, voice transcription, and channel recaps. Works in servers and as a User App.",
-        s1Title: "What can RedBot's AI do?",
-        s1Desc: "Beyond answering isolated prompts, RedBot integrates Google Gemini and Groq directly into your server's moderation, lookup, and daily productivity tools:",
-        c1Title: "Contextual chat (/ai ask)",
-        c1Desc: "Ask with text or images and keep replying directly to the bot's message. Keeps up to 10 turns in database (10-min TTL) and uses the server FAQ context configured in /server setup.",
+        subtitle: "Thread-memory chat, semantic search, natural-language AutoMod, OCR, and voice transcription across servers and DMs.",
+        s1Title: "What RedBot AI includes",
+        c1Title: "Contextual chat",
+        c1Desc: "Answer text or images with 10-turn thread memory and your server FAQ context.",
         c1Code: "/ai ask · .ask <question>",
-        c2Title: "Server search (/ai search)",
-        c2Desc: "Combines Discord's native message search with AI to locate old decisions, links, or past threads by meaning and forward the original message intact.",
+        c2Title: "Server search",
+        c2Desc: "Locate past decisions or messages by meaning and forward the original message intact.",
         c2Code: "/ai search · .aisearch <query>",
-        c3Title: "Natural-language AutoMod (/mod automod-ai)",
-        c3Desc: "Describe what you want blocked in plain Spanish or English and RedBot turns your prompt into real native Discord AutoMod rules ready to preview and enable at 0 ms latency.",
+        c3Title: "Natural-language AutoMod",
+        c3Desc: "Describe what to block in plain language and generate native Discord AutoMod rules.",
         c3Code: "/mod automod-ai · .automodai <rule>",
-        c4Title: "Voice & video transcription (/ai transcribe)",
-        c4Desc: "Turn Discord voice notes, audio clips, or videos into accurate text instantly via Groq Whisper (with Google Gemini fallback). Also available from any message's right-click menu.",
+        c4Title: "Voice & video transcription",
+        c4Desc: "Convert Discord voice notes, audio, or video clips into text via Groq Whisper and Gemini.",
         c4Code: "/ai transcribe · .transcribe <url | attachment>",
-        c5Title: "Image description & OCR (/ai describe · /ai ocr)",
-        c5Desc: "Break down what is inside any image or meme, or extract exact text from screenshots, error logs, and attachments for instant copying.",
+        c5Title: "Image analysis & OCR",
+        c5Desc: "Describe images or memes and extract exact text from screenshots and attachments.",
         c5Code: "/ai describe · /ai ocr",
         c6Title: "Channel recaps & translation",
-        c6Desc: "Catch up after hundreds of messages with /channel recap, condense long text with /ai resume, or translate messages on the fly via /util translate and direct replies.",
+        c6Desc: "Summarize hundreds of recent messages, condense long texts, or translate conversations.",
         c6Code: "/channel recap · /ai resume · /util translate",
-        c7Title: "Personality-driven creative modes",
-        c7Desc: "Generate unfiltered opinions, ruthless critiques, creative excuses, conspiracy theories, and user roasts in RedBot's signature witty tone.",
+        c7Title: "Creative modes",
+        c7Desc: "Generate unfiltered opinions, critiques, excuses, conspiracy theories, and user roasts.",
         c7Code: "/ai opinion · critica · excusa · teoria · roast",
         c8Title: "User App & context menus",
-        c8Desc: "Install RedBot on your personal account to use AI in DMs, group chats, or any server, plus right-click → Apps actions: Translate, Extract text (OCR), Transcribe audio, or Summarize message.",
+        c8Desc: "Use it in DMs or any server and run translate, OCR, transcribe, or summarize via right-click.",
         c8Code: "Right-click → Apps · User App",
         s2Title: "Why RedBot over other AI bots?",
         thFeat: "Feature",
         thOther: "Other AI Bots",
         r1Name: "Monthly cost",
         r1Red: "Free ($0)",
-        r1Other: "From $3.49–$14.99 / mo (e.g. MEE6 AI)",
+        r1Other: "From $3.49 to $14.99 / mo (e.g. MEE6 AI)",
         r2Name: "Requires external API Key",
         r2Red: '<span class="check-icon">✔</span> No (Gemini & Groq built in)',
         r2Other: '<span class="cross-icon">✗</span> Often yes',
@@ -333,10 +326,8 @@
         a3: 'Yes. Install RedBot as a <strong>User App</strong> on your Discord account to run <code>/ai</code> and <code>/util</code> commands in DMs, group chats, or any server, plus right-click → <strong>Apps</strong> context menus (Translate, Extract text (OCR), Transcribe audio, and Summarize message).',
         q4: "Are my data and conversations private?",
         a4: 'Yes. Conversational sessions expire after 10 minutes, temporary media files uploaded for transcription are deleted right after processing, and RedBot never sells your content or trains its own models. See our <a href="/privacy">privacy policy</a> for full details.',
-        ctaBox: "<strong>Bring your community to life with genuinely useful free AI.</strong> Multimodal chat, history search, natural-language AutoMod, OCR, and transcription in one bot.",
-        btnInvite: "Add RedBot AI to Server",
-        btnAiCommands: "View AI commands →",
-        btnCommands: "View all commands →"
+        btnInvite: "Add to server",
+        btnAiCommands: "View AI commands →"
       }
     };
   </script>

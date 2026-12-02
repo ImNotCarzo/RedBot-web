@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel de Tickets - RedBot</title>
   <meta name="description" content="Diseña paneles y menús desplegables de tickets para Discord con vista previa en vivo y publica directamente en tu servidor con RedBot.">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0d0e11">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/tickets">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -25,96 +25,97 @@
   <meta name="twitter:image" content="https://redbot.me/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     main { max-width: 1280px; margin: 0 auto; padding: 42px 32px 110px; }
 
     .tickets-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-    .tickets-head-copy h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -1px; margin-bottom: 10px; }
-    .tickets-head-copy p { color: var(--text-dim); font-size: 1rem; line-height: 1.6; max-width: 660px; }
+    .tickets-head-copy h1 { font-size: clamp(2rem, 3.6vw, 2.8rem); letter-spacing: -0.035em; margin-bottom: 10px; }
+    .tickets-head-copy p { color: var(--text-dim); font-size: var(--text-body); line-height: 1.6; max-width: 62ch; }
     .tickets-head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .demo-mode-badge { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; background: var(--signal-wash); border: 1px solid var(--signal-border); color: var(--signal-text); font-family: 'IBM Plex Mono', monospace; font-size: .72rem; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+    .demo-mode-badge { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text-dim); font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 500; }
     .demo-mode-badge[hidden] { display: none; }
 
-    .auth-bar { background: var(--surface); border: 1px solid var(--line); padding: 20px 24px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .auth-bar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .auth-left { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .auth-avatar { width: 44px; height: 44px; border: 1px solid var(--line-strong); object-fit: cover; background: var(--ink); }
-    .auth-user-name { font-weight: 700; font-size: 1rem; color: var(--text); }
-    .auth-user-sub { font-size: .85rem; color: var(--text-dim); margin-top: 2px; }
+    .auth-avatar { width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); object-fit: cover; background: var(--ink); }
+    .auth-user-name { font-weight: 700; font-size: var(--text-body); color: var(--text); }
+    .auth-user-sub { font-size: var(--text-sm); color: var(--text-dim); margin-top: 2px; }
     .auth-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     .guild-select-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .guild-controls-hidden { display: none; }
     .guild-select-field { min-width: 220px; }
     .is-hidden-field { display: none; }
-    .cat-count-wrap { font-size: .85rem; color: var(--text-dim); }
-    .dc-select-empty { padding: 10px 12px; font-size: .82rem; color: #949ba4; }
-    .stats-strip { display: inline-flex; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .stat-mini { background: var(--ink); padding: 8px 14px; display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; }
-    .stat-mini strong { color: var(--text); font-size: .95rem; font-variant-numeric: tabular-nums; }
+    .cat-count-wrap { font-size: var(--text-sm); color: var(--text-dim); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+    .dc-select-empty { padding: 10px 12px; font-size: var(--text-sm); color: #949ba4; }
+    .stats-strip { display: inline-flex; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; }
+    .stat-mini { background: var(--ink); padding: 8px 14px; display: flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: var(--text-sm); }
+    .stat-mini strong { color: var(--text); font-size: var(--text-body); font-variant-numeric: tabular-nums; }
     .stat-mini span { color: var(--text-mute); }
 
-    .invite-banner { background: rgba(201, 48, 44, 0.12); border: 1px solid var(--signal); padding: 16px 20px; margin-bottom: 24px; display: none; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .invite-banner { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 24px; display: none; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .invite-banner.visible { display: flex; }
-    .invite-banner p { font-size: .92rem; color: var(--text); }
+    .invite-banner p { font-size: var(--text-body); color: var(--text); }
 
     .split-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.92fr); gap: 28px; align-items: start; }
 
-    .panel-card { background: var(--surface); border: 1px solid var(--line); padding: 24px; margin-bottom: 24px; }
+    .panel-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 24px; margin-bottom: 24px; }
     .panel-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
     .panel-card-head h2 { font-size: 1.15rem; margin-bottom: 4px; }
-    .panel-card-head p { font-size: .88rem; color: var(--text-dim); }
+    .panel-card-head p { font-size: var(--text-sm); color: var(--text-dim); }
     .panel-head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .unsaved-badge { display: inline-flex; align-items: center; padding: 5px 9px; background: rgba(240, 177, 50, 0.14); border: 1px solid rgba(240, 177, 50, 0.45); color: #f6c453; font-family: 'IBM Plex Mono', monospace; font-size: .72rem; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; }
+    .unsaved-badge { display: inline-flex; align-items: center; padding: 5px 10px; background: rgba(240, 177, 50, 0.12); border: 1px solid rgba(240, 177, 50, 0.35); border-radius: var(--radius-sm); color: #f6c453; font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 500; }
     .unsaved-badge[hidden] { display: none; }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
     .field:last-child { margin-bottom: 0; }
     .field.full { grid-column: 1 / -1; }
-    .field label { font-size: .84rem; font-weight: 500; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .field-hint { font-size: .78rem; color: var(--text-mute); line-height: 1.45; }
+    .field label { font-size: var(--text-sm); font-weight: 500; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .field-hint { font-size: var(--text-sm); color: var(--text-mute); line-height: 1.45; }
     #welcomeCounter, #catCountNum { font-variant-numeric: tabular-nums; }
 
     .ctrl-input, .ctrl-select, .ctrl-textarea {
       width: 100%;
       background: var(--ink);
       border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
       color: var(--text);
       padding: 10px 12px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: .92rem;
-      border-radius: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
     }
     .ctrl-input:focus, .ctrl-select:focus, .ctrl-textarea:focus { border-color: var(--signal-text); }
     .ctrl-textarea { min-height: 88px; resize: vertical; line-height: 1.5; }
-    .ctrl-mono { font-family: 'IBM Plex Mono', monospace; font-size: .85rem; }
-    .preview-cat-select { width: auto; min-width: 170px; padding: 7px 10px; font-size: .85rem; }
+    .ctrl-mono { font-family: var(--font-mono); font-size: var(--text-sm); }
+    .preview-cat-select { width: auto; min-width: 170px; padding: 7px 10px; font-size: var(--text-sm); }
 
-    .mode-tabs { display: inline-flex; border: 1px solid var(--line-strong); background: var(--ink); margin-bottom: 18px; }
-    .mode-tab { background: transparent; border: none; color: var(--text-dim); min-height: 44px; padding: 9px 16px; display: inline-flex; align-items: center; font-family: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; touch-action: manipulation; border-right: 1px solid var(--line-strong); }
+    .mode-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); overflow: hidden; background: var(--ink); margin-bottom: 18px; }
+    .mode-tab { background: transparent; border: none; color: var(--text-dim); min-height: 44px; padding: 9px 16px; display: inline-flex; align-items: center; font-family: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; touch-action: manipulation; border-right: 1px solid var(--line-strong); }
     .mode-tab:last-child { border-right: none; }
     .mode-tab.active { background: var(--text); color: var(--ink); }
+    .mode-tab:focus-visible, .preview-tab:focus-visible { outline-offset: -2px; }
 
     .cat-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); }
     .cat-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-sm { padding: 8px 12px; font-size: .82rem; }
+    .btn-sm { padding: 8px 12px; font-size: var(--text-sm); }
 
-    .import-box { background: var(--ink); border: 1px solid var(--line-strong); padding: 14px; margin-bottom: 16px; display: none; }
+    .import-box { background: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 16px; display: none; }
     .import-box.open { display: block; }
     .import-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 
-    .cat-undo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--ink); border: 1px solid var(--line-strong); border-left: 3px solid var(--signal-text); padding: 10px 14px; margin-bottom: 12px; font-size: .86rem; color: var(--text-dim); }
+    .cat-undo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--ink); border: 1px solid var(--line-strong); border-left: 2px solid var(--signal-text); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 12px; font-size: var(--text-sm); color: var(--text-dim); }
     .cat-undo-bar[hidden] { display: none; }
     .cat-undo-bar strong { color: var(--text); }
 
     .cat-items { display: flex; flex-direction: column; gap: 12px; }
-    .cat-editor-card { background: var(--ink); border: 1px solid var(--line-strong); padding: 16px; }
+    .cat-editor-card { background: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 16px; }
     .cat-editor-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-    .cat-editor-badge { font-family: 'IBM Plex Mono', monospace; font-size: .78rem; color: var(--text-dim); }
+    .cat-editor-badge { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--text-dim); font-variant-numeric: tabular-nums; }
     .cat-editor-btns { display: flex; gap: 8px; align-items: center; }
-    .icon-btn { background: var(--surface); border: 1px solid var(--line-strong); color: var(--text-dim); width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; font-family: 'IBM Plex Mono', monospace; font-size: .85rem; transition: background .15s, border-color .15s, color .15s; }
+    .icon-btn { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text-dim); width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; font-family: var(--font-sans); font-size: var(--text-sm); transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
     .icon-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
     .icon-btn.danger { margin-left: 4px; }
     .icon-btn.danger:hover:not(:disabled) { border-color: var(--signal-text); color: var(--signal-text); }
@@ -125,22 +126,22 @@
     .emoji-row .ctrl-select { flex: 1; min-width: 0; }
 
     .actions-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
-    .status-msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--text-dim); }
-    .status-msg.ok { color: #4ade80; }
+    .status-msg { font-size: var(--text-sm); min-height: 20px; margin-top: 10px; color: var(--text-dim); }
+    .status-msg.ok { color: #5ec286; }
     .status-msg.err { color: var(--signal-text); }
 
     /* PREVIEW COLUMNA DERECHA */
     .preview-sticky { position: sticky; top: 88px; }
-    .preview-shell { background: var(--surface); border: 1px solid var(--line); padding: 20px; }
+    .preview-shell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
     .preview-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .preview-label { font-family: 'IBM Plex Mono', monospace; font-size: .8125rem; color: var(--text-mute); font-weight: 500; }
-    .preview-tabs { display: inline-flex; border: 1px solid var(--line-strong); background: var(--ink); }
-    .preview-tab { background: transparent; border: none; color: var(--text-dim); min-height: 38px; padding: 6px 12px; display: inline-flex; align-items: center; font-family: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; touch-action: manipulation; border-right: 1px solid var(--line-strong); }
+    .preview-label { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--text-mute); font-weight: 500; }
+    .preview-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); overflow: hidden; background: var(--ink); }
+    .preview-tab { background: transparent; border: none; color: var(--text-dim); min-height: 38px; padding: 6px 12px; display: inline-flex; align-items: center; font-family: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; touch-action: manipulation; border-right: 1px solid var(--line-strong); }
     .preview-tab:last-child { border-right: none; }
     .preview-tab.active { background: var(--surface-2); color: var(--text); }
 
     /* ESTILO DISCORD V2 AUTÉNTICO */
-    .dc-canvas { background: #1a1b1e; border: 1px solid #2b2d31; padding: 18px; font-family: 'gg sans', 'IBM Plex Sans', sans-serif; color: #dbdee1; }
+    .dc-canvas { background: #16181d; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px; font-family: var(--font-sans); color: #dbdee1; }
     .dc-msg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .dc-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
     .dc-author-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -182,7 +183,7 @@
     .dc-field-name { font-size: .75rem; font-weight: 700; color: #f2f3f5; margin-bottom: 3px; }
     .dc-field-val { font-size: .82rem; color: #dbdee1; }
     .dc-mention { background: rgba(88, 101, 242, .28); color: #c9cdfb; padding: 1px 4px; border-radius: 3px; font-weight: 500; }
-    .dc-code { background: #1a1b1e; border: 1px solid #2b2d31; padding: 1px 5px; border-radius: 3px; font-family: 'IBM Plex Mono', monospace; font-size: .78rem; }
+    .dc-code { background: #1a1b1e; border: 1px solid #2b2d31; padding: 1px 5px; border-radius: 3px; font-family: var(--font-mono); font-size: .78rem; }
 
     .ticket-sim-bar { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ticket-sim-note { font-size: .78rem; color: var(--text-mute); }
@@ -210,7 +211,7 @@
         border-top: 1px solid var(--line-strong);
         box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
       }
-      .mobile-preview-meta { font-family: 'IBM Plex Mono', monospace; font-size: .8125rem; color: var(--text-dim); }
+      .mobile-preview-meta { font-family: var(--font-sans); font-size: var(--text-sm); color: var(--text-dim); }
     }
     @media (max-width: 1024px), (pointer: coarse) {
       .ctrl-input, .ctrl-select, .ctrl-textarea, .preview-cat-select { font-size: 1rem; }
@@ -251,10 +252,10 @@
     <header class="tickets-head">
       <div class="tickets-head-copy">
         <h1 data-i18n="title">Panel Web de Tickets</h1>
-        <p data-i18n="subtitle">Configura el sistema de soporte de tu servidor, diseña paneles con botón o menú desplegable (hasta 25 categorías) y publícalos en Discord con vista previa 1:1.</p>
+        <p data-i18n="subtitle">Diseña paneles con botón o menú desplegable y publícalos en Discord con vista previa en vivo.</p>
       </div>
       <div class="tickets-head-actions">
-        <span class="demo-mode-badge" id="demoModeBadge" data-i18n="demoBadge">MODO DEMO</span>
+        <span class="demo-mode-badge" id="demoModeBadge" data-i18n="demoBadge">Modo demo</span>
         <a class="btn btn-secondary btn-sm" href="/commands?cat=tickets" data-i18n="backCommands">Ver comandos de tickets</a>
       </div>
     </header>
@@ -264,7 +265,7 @@
         <img src="/android-chrome-192x192.png" alt="Discord" class="auth-avatar" id="userAvatar">
         <div>
           <div class="auth-user-name" id="userName" data-i18n="guestTitle">Conecta tu cuenta de Discord</div>
-          <div class="auth-user-sub" id="userSub" data-i18n="guestSub">Inicia sesión para cargar tus servidores con permiso ManageGuild o prueba el diseñador en modo demo.</div>
+          <div class="auth-user-sub" id="userSub" data-i18n="guestSub">Inicia sesión para cargar tus servidores o prueba el diseñador en modo demo.</div>
         </div>
       </div>
       <div class="auth-right">
@@ -292,7 +293,7 @@
           <div class="panel-card-head">
             <div>
               <h2 data-i18n="cfgTitle">Configuración general</h2>
-              <p data-i18n="cfgSub">Valores base usados por defecto cuando se abre cualquier ticket en el servidor.</p>
+              <p data-i18n="cfgSub">Valores por defecto al abrir un ticket.</p>
             </div>
             <div class="panel-head-actions">
               <span class="unsaved-badge" id="unsavedBadge" hidden data-i18n="unsavedBadge">Sin guardar</span>
@@ -336,7 +337,7 @@
           <div class="panel-card-head">
             <div>
               <h2 data-i18n="builderTitle">Constructor del panel de apertura</h2>
-              <p data-i18n="builderSub">Elige entre un botón rojo simple o un menú desplegable con categorías personalizadas.</p>
+              <p data-i18n="builderSub">Botón simple o menú desplegable con categorías personalizadas.</p>
             </div>
           </div>
 
@@ -490,10 +491,10 @@
       titleEn: "Tickets Web Dashboard - RedBot",
       en: {
         title: "Tickets Web Dashboard",
-        subtitle: "Configure your server's support system, design button or dropdown menu panels (up to 25 categories), and publish straight to Discord with 1:1 live preview.",
+        subtitle: "Design button or dropdown ticket panels and publish straight to Discord with live preview.",
         backCommands: "View ticket commands",
         guestTitle: "Connect your Discord account",
-        guestSub: "Sign in to load servers where you have ManageGuild permission or test the builder in demo mode.",
+        guestSub: "Sign in to load your servers or test the builder in demo mode.",
         guildSelectAria: "Select server",
         statOpen: "open",
         statClosed: "closed",
@@ -502,7 +503,7 @@
         botMissing: "RedBot is not in this server yet. Invite it so you can load channels/roles and publish panels.",
         inviteGuildBtn: "Invite RedBot to this server",
         cfgTitle: "General configuration",
-        cfgSub: "Default server settings used whenever any ticket is opened.",
+        cfgSub: "Default settings used when a ticket is opened.",
         saveCfgBtn: "Save configuration",
         lblEnabled: "System status",
         optEnabled: "Enabled",
@@ -512,7 +513,7 @@
         lblSupportRole: "Support team role",
         lblWelcome: "Welcome message inside each ticket",
         builderTitle: "Opening panel designer",
-        builderSub: "Choose between a single red button or a dropdown menu with custom categories.",
+        builderSub: "Single button or dropdown menu with custom categories.",
         modeMenu: "Dropdown menu",
         modeButton: "Single button",
         lblTargetChannel: "Target channel",
@@ -541,7 +542,7 @@
         previewAsideAria: "Live Discord preview",
         previewTabsAria: "Preview view",
         previewCatAria: "Simulated category",
-        demoBadge: "DEMO MODE",
+        demoBadge: "Demo mode",
         unsavedBadge: "Unsaved",
         undoBtn: "Undo",
         mobilePreviewRegionAria: "Preview quick jump",
@@ -972,7 +973,7 @@
         } else {
           el.userAvatar.src = '/android-chrome-192x192.png';
           el.userName.textContent = t('Conecta tu cuenta de Discord', 'Connect your Discord account');
-          el.userSub.textContent = t('Inicia sesión para cargar tus servidores con permiso ManageGuild o prueba el diseñador en modo demo.', 'Sign in to load servers where you have ManageGuild permission or test the builder in demo mode.');
+          el.userSub.textContent = t('Inicia sesión para cargar tus servidores o prueba el diseñador en modo demo.', 'Sign in to load your servers or test the builder in demo mode.');
           el.loginBtn.style.display = 'inline-flex';
           el.guildControls.style.display = 'none';
           el.inviteBanner.classList.remove('visible');

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RedBot</title>
   <meta name="description" content="Agrégalo al servidor y pruébalo con tu propia comunidad.">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0d0e11">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/invite">
 
@@ -38,7 +38,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 
   <style>
@@ -52,27 +52,29 @@
     }
     .redirect-card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 48px 36px;
-      max-width: 480px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 44px 36px;
+      max-width: 460px;
       width: 100%;
     }
     .redirect-logo {
       width: 64px;
       height: 64px;
+      border-radius: 14px;
       margin: 0 auto 24px;
       display: block;
     }
     h1 {
       font-size: 1.4rem;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 700;
     }
     p {
       color: var(--text-dim);
-      font-size: 0.95rem;
+      font-size: var(--text-body);
       line-height: 1.6;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
   </style>
 </head>
@@ -80,9 +82,9 @@
   <main class="redirect-card">
     <img src="/android-chrome-192x192.png" alt="RedBot" class="redirect-logo" width="64" height="64">
     <h1 id="invite-title">Redirigiendo a Discord...</h1>
-    <p id="invite-desc">Si la ventana de autorización no se abre automáticamente en unos segundos, puedes continuar pulsando el botón a continuación:</p>
+    <p id="invite-desc">Si la ventana de autorización no se abre automáticamente, continúa con el botón:</p>
     <a id="invite-btn" class="btn btn-primary" href="/api/invite">
-      Autorizar en Servidor
+      Autorizar en servidor
     </a>
   </main>
   <script>
@@ -97,8 +99,8 @@
           document.documentElement.lang = 'en';
           document.title = 'RedBot - Invite to Discord';
           document.getElementById('invite-title').textContent = 'Redirecting to Discord...';
-          document.getElementById('invite-desc').textContent = 'If the authorization window does not open automatically in a few seconds, you can continue by clicking the button below:';
-          document.getElementById('invite-btn').textContent = 'Add to Server';
+          document.getElementById('invite-desc').textContent = 'If the authorization window does not open automatically, continue below:';
+          document.getElementById('invite-btn').textContent = 'Add to server';
         }
       } catch (e) {}
     })();

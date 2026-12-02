@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Equipo - RedBot</title>
   <meta name="description" content="El equipo que trabaja para mantener la infraestructura y el código de RedBot.">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0d0e11">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/staff">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://redbot.me/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     .team-grid {
@@ -36,12 +36,12 @@
     .team-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 0;
-      padding: 24px 22px;
+      border-radius: var(--radius-md);
+      padding: 22px;
       display: flex;
       align-items: center;
       gap: 15px;
-      transition: border-color .15s, background .15s;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
     }
     .team-card:hover {
       border-color: var(--line-strong);
@@ -54,6 +54,7 @@
     .team-skeleton-avatar {
       width: 52px;
       height: 52px;
+      border-radius: var(--radius-sm);
       flex-shrink: 0;
       background: var(--surface-2);
       animation: rb-pulse 1.6s ease-in-out infinite;
@@ -68,6 +69,7 @@
     .team-skeleton-line {
       height: 14px;
       width: 72%;
+      border-radius: 4px;
       background: var(--surface-2);
       animation: rb-pulse 1.6s ease-in-out infinite;
     }
@@ -86,18 +88,18 @@
     .team-avatar {
       width: 52px;
       height: 52px;
-      border-radius: 0;
+      border-radius: var(--radius-sm);
       object-fit: cover;
       background: var(--surface-2);
       display: block;
     }
     .team-status {
       position: absolute;
-      bottom: -4px;
-      right: -4px;
+      bottom: -3px;
+      right: -3px;
       width: 12px;
       height: 12px;
-      border-radius: 0;
+      border-radius: 50%;
       border: 2px solid var(--surface);
     }
     .team-status.online { background: #3ba55d; }
@@ -110,16 +112,16 @@
     }
     .team-name {
       font-weight: 600;
-      font-size: .98rem;
+      font-size: var(--text-body);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .team-role {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .75rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
       color: var(--text-dim);
-      margin-top: 6px;
+      margin-top: 4px;
     }
     @media (max-width: 680px) {
       .team-grid { grid-template-columns: 1fr; }

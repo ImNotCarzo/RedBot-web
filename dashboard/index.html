@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RedBot - Dashboard</title>
   <meta name="description" content="Panel de control de RedBot. Accede a los módulos web disponibles para administrar tu servidor de Discord.">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0d0e11">
   <link rel="canonical" href="https://redbot.me/dashboard">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -25,7 +25,7 @@
   <meta name="robots" content="index, follow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     .dash-wrap {
@@ -46,7 +46,7 @@
     }
 
     .dash-head .dash-subtitle {
-      font-size: .98rem;
+      font-size: var(--text-body);
       color: var(--text-dim);
       line-height: 1.65;
       max-width: 580px;
@@ -58,8 +58,8 @@
       gap: 32px;
       align-items: stretch;
       background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: inset 3px 0 0 var(--signal);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
       padding: 32px;
       margin-bottom: 52px;
     }
@@ -159,6 +159,7 @@
     .dash-quick-card {
       background: var(--surface);
       border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
       padding: 22px;
       text-decoration: none;
       color: inherit;
@@ -166,13 +167,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: background .15s var(--ease-out), border-color .15s var(--ease-out);
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
     }
 
     .dash-quick-card:hover,
     .dash-quick-card:focus-visible {
       background: var(--surface-2);
-      border-color: var(--signal-text);
+      border-color: var(--line-strong);
     }
 
     .dash-quick-top {
@@ -186,7 +187,7 @@
     .dash-card-cta-arrow {
       color: var(--text-mute);
       flex-shrink: 0;
-      transition: transform .15s var(--ease-out), color .15s var(--ease-out);
+      transition: transform 150ms var(--ease-out), color 150ms var(--ease-out);
     }
 
     .dash-quick-card:hover .dash-card-cta-arrow,
@@ -201,18 +202,18 @@
     }
 
     .dash-quick-card p {
-      font-size: .88rem;
+      font-size: var(--text-body);
       color: var(--text-dim);
       line-height: 1.55;
     }
 
     .dash-quick-code {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .8125rem;
-      color: var(--text);
-      background: var(--ink);
-      border: 1px solid var(--line-strong);
-      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+      background: transparent;
+      border: none;
+      padding: 0;
       align-self: flex-start;
     }
 
@@ -275,7 +276,6 @@
         </div>
         <div class="dash-featured-actions">
           <a href="/tickets" class="btn btn-primary" data-i18n-html="ticketsBtn">Abrir panel de Tickets <span aria-hidden="true">→</span></a>
-          <a href="/commands?cat=tickets" class="text-link" data-i18n="ticketsCmdBtn">Ver comandos de tickets</a>
         </div>
       </div>
 
@@ -283,22 +283,22 @@
         <div class="dash-spec-item">
           <svg class="dash-spec-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
           <div>
-            <div class="dash-spec-title" data-i18n="spec1Title">Discord Components V2</div>
-            <div class="dash-spec-desc" data-i18n="spec1Desc">Panel con botón rojo o menú desplegable de hasta 25 categorías y roles por sección.</div>
+            <div class="dash-spec-title" data-i18n="spec1Title">Components V2</div>
+            <div class="dash-spec-desc" data-i18n="spec1Desc">Botón o menú desplegable con hasta 25 categorías y roles propios.</div>
           </div>
         </div>
         <div class="dash-spec-item">
           <svg class="dash-spec-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           <div>
-            <div class="dash-spec-title" data-i18n="spec2Title">Vista previa 1:1 en vivo</div>
-            <div class="dash-spec-desc" data-i18n="spec2Desc">Simula el panel de apertura y el interior del ticket en tiempo real antes de publicar.</div>
+            <div class="dash-spec-title" data-i18n="spec2Title">Vista previa en vivo</div>
+            <div class="dash-spec-desc" data-i18n="spec2Desc">Simula el panel de apertura y el ticket antes de publicarlo.</div>
           </div>
         </div>
         <div class="dash-spec-item">
           <svg class="dash-spec-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
           <div>
-            <div class="dash-spec-title" data-i18n="spec3Title">Logs y transcripciones .html/.txt</div>
-            <div class="dash-spec-desc" data-i18n="spec3Desc">Exportación automática del historial completo directo al canal de registros del servidor.</div>
+            <div class="dash-spec-title" data-i18n="spec3Title">Transcripciones .html y .txt</div>
+            <div class="dash-spec-desc" data-i18n="spec3Desc">Exportación automática al canal de registros del servidor.</div>
           </div>
         </div>
       </div>
@@ -307,7 +307,7 @@
     <section aria-labelledby="dash-discord-heading">
       <div class="dash-discord-head">
         <h2 id="dash-discord-heading" data-i18n="discordTag">Configuración directa en Discord</h2>
-        <p class="dash-discord-sub" data-i18n="discordSub">El resto de sistemas del servidor se configuran directo en Discord con menús nativos y comandos sin fricción.</p>
+        <p class="dash-discord-sub" data-i18n="discordSub">Estos módulos se ajustan directamente desde el chat con comandos nativos.</p>
       </div>
 
       <div class="dash-quick-grid">
@@ -394,15 +394,14 @@
         ticketsTitle: "Tickets web panel",
         ticketsDesc: "Configure categories, log channels, support role, and design button or dropdown opening panels to publish in your server.",
         ticketsBtn: 'Open Tickets Panel <span aria-hidden="true">→</span>',
-        ticketsCmdBtn: "View ticket commands",
-        spec1Title: "Discord Components V2",
-        spec1Desc: "Red button or dropdown menu panel supporting up to 25 categories and per-section roles.",
-        spec2Title: "1:1 Live Preview",
-        spec2Desc: "Simulate both the opening panel and inside-ticket view in real time before publishing.",
-        spec3Title: "Logs & .html/.txt Transcripts",
-        spec3Desc: "Automatic export of complete conversation history straight to your server's log channel.",
+        spec1Title: "Components V2",
+        spec1Desc: "Button or dropdown panel with up to 25 categories and per-section roles.",
+        spec2Title: "Live preview",
+        spec2Desc: "Simulate the opening panel and ticket view before publishing.",
+        spec3Title: ".html & .txt transcripts",
+        spec3Desc: "Automatic export straight to your server's log channel.",
         discordTag: "Direct in-Discord setup",
-        discordSub: "All remaining server systems are configured right inside Discord with native menus and zero friction.",
+        discordSub: "Configure these modules directly in chat with native commands.",
         q1Title: "Server",
         q1Desc: "Prefix, language, AI server FAQ context, and per-guild bot profile.",
         q2Title: "AI AutoMod",

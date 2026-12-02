@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Descargas sin anuncios - RedBot</title>
-  <meta name="description" content="Descarga videos de TikTok, YouTube, Instagram, X y Reddit directo a tu dispositivo, gratis y 100% sin anuncios ni ventanas emergentes.">
-  <meta name="theme-color" content="#111113">
+  <title>Descargas - RedBot</title>
+  <meta name="description" content="Descarga videos de TikTok, YouTube, Instagram, X y Reddit directo a tu dispositivo, gratis y sin anuncios.">
+  <meta name="theme-color" content="#0d0e11">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/download">
 
@@ -15,16 +15,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/download/manifest.webmanifest">
 
-  <meta property="og:title" content="Descargas sin anuncios - RedBot">
-  <meta property="og:description" content="Descarga videos de TikTok, YouTube, Instagram, X y Reddit directo a tu celular o PC sin anuncios, popups ni esperas.">
+  <meta property="og:title" content="Descargas - RedBot">
+  <meta property="og:description" content="Descarga videos de TikTok, YouTube, Instagram, X y Reddit directo a tu celular o PC sin anuncios.">
   <meta property="og:image" content="https://redbot.me/og-image.png">
   <meta property="og:url" content="https://redbot.me/download">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Descargas sin anuncios - RedBot">
-  <meta name="twitter:description" content="Pega el enlace y descarga el video directo sin anuncios ni redirecciones.">
+  <meta name="twitter:title" content="Descargas - RedBot">
+  <meta name="twitter:description" content="Pega el enlace y descarga el video directo en MP4.">
   <meta name="twitter:image" content="https://redbot.me/og-image.png">
 
   <script type="application/ld+json">
@@ -46,76 +46,38 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     main { max-width: 100%; overflow-x: clip; }
 
-    .dl-hero {
-      position: relative;
-      padding: 64px 48px 72px;
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse 68% 55% at 50% 0%, rgba(201, 48, 44, 0.16), transparent 72%),
-        var(--ink);
-    }
-
-    .dl-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 75% 75% at 50% 20%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 20%, #000 30%, transparent 100%);
-    }
-
-    .dl-hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 860px;
+    .dl-workspace {
+      max-width: 780px;
       margin: 0 auto;
+      padding: 56px 24px 48px;
     }
 
-    .dl-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
-      margin-bottom: 16px;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .78rem;
-      font-weight: 600;
-      color: var(--signal-text);
-    }
-
-    .dl-hero h1 {
-      font-size: clamp(2.15rem, 4.8vw, 3.5rem);
-      line-height: 1.04;
+    .dl-workspace h1 {
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
+      line-height: 1.06;
       letter-spacing: -0.035em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: var(--text);
     }
 
     .dl-lead {
-      font-size: 1.02rem;
+      font-size: var(--text-body);
       line-height: 1.65;
       color: var(--text-dim);
       max-width: 58ch;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
-    /* TOOL PANEL */
     .dl-panel {
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      padding: 26px;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+      border-radius: var(--radius-md);
+      padding: 20px;
     }
 
     .dl-form {
@@ -127,21 +89,21 @@
 
     .dl-input-wrap {
       position: relative;
-      flex: 1 1 320px;
+      flex: 1 1 300px;
       min-width: 0;
     }
 
     .dl-input {
       width: 100%;
-      height: 54px;
+      height: 50px;
       box-sizing: border-box;
       background: var(--ink);
       border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
       color: var(--text);
-      padding: 0 46px 0 16px;
-      font-family: 'IBM Plex Sans', sans-serif;
+      padding: 0 46px 0 14px;
+      font-family: var(--font-sans);
       font-size: 1rem;
-      border-radius: 0;
       appearance: none;
       -webkit-appearance: none;
     }
@@ -155,12 +117,12 @@
       right: 4px;
       top: 50%;
       transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       background: transparent;
       border: none;
       color: var(--text-mute);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       line-height: 1;
       cursor: pointer;
       display: none;
@@ -185,9 +147,9 @@
 
     .dl-btn-paste,
     .dl-btn-submit {
-      min-height: 54px;
-      padding: 0 22px;
-      font-size: .96rem;
+      min-height: 50px;
+      padding: 0 20px;
+      font-size: var(--text-body);
       white-space: nowrap;
     }
 
@@ -196,37 +158,13 @@
       cursor: wait;
     }
 
-    .dl-platforms {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .dl-platforms-label {
-      font-size: var(--text-sm);
-      color: var(--text-mute);
-      margin-right: 4px;
-    }
-
-    .dl-plat-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      background: var(--ink);
-      border: 1px solid var(--line);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: .78rem;
-      color: var(--text-dim);
-    }
-
     .dl-status {
-      margin-top: 16px;
-      padding: 13px 16px;
+      margin-top: 14px;
+      padding: 12px 14px;
       background: var(--ink);
       border: 1px solid var(--line);
-      font-size: .92rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
       line-height: 1.5;
       color: var(--text-dim);
       display: flex;
@@ -245,7 +183,7 @@
     }
 
     .dl-status.is-loading {
-      border-left: 3px solid var(--signal-text);
+      border-left: 2px solid var(--signal-text);
       color: var(--text);
     }
 
@@ -265,11 +203,11 @@
 
     /* RESULT CARD */
     .dl-result {
-      margin-top: 22px;
+      margin-top: 20px;
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      box-shadow: inset 3px 0 0 var(--signal-text);
-      padding: 24px;
+      border-radius: var(--radius-md);
+      padding: 22px;
     }
 
     .dl-result[hidden] {
@@ -279,7 +217,7 @@
     .dl-result-grid {
       display: grid;
       grid-template-columns: 196px 1fr;
-      gap: 22px;
+      gap: 20px;
       align-items: start;
     }
 
@@ -290,6 +228,7 @@
     .dl-thumb-wrap {
       background: var(--ink);
       border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
       aspect-ratio: 16 / 10;
       overflow: hidden;
       display: flex;
@@ -311,23 +250,32 @@
     .dl-meta-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dl-meta-badges .badge-tag {
+      color: inherit;
+      font-weight: 500;
     }
 
     .dl-result-title {
-      font-size: 1.15rem;
+      font-size: 1.125rem;
       line-height: 1.35;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       word-break: break-word;
     }
 
     .dl-result-author {
       font-size: var(--text-sm);
       color: var(--text-dim);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .dl-download-btns {
@@ -338,16 +286,16 @@
     }
 
     .dl-main-btn {
-      min-height: 50px;
-      padding: 12px 24px;
-      font-size: 1rem;
+      min-height: 46px;
+      padding: 10px 22px;
+      font-size: var(--text-body);
     }
 
     .dl-note {
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
-      font-size: .82rem;
+      font-size: var(--text-sm);
       color: var(--text-mute);
       display: flex;
       justify-content: space-between;
@@ -356,12 +304,19 @@
       flex-wrap: wrap;
     }
 
+    .dl-another-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: var(--text-sm);
+    }
+
     /* RECENT HISTORY */
     .dl-history {
-      margin-top: 22px;
+      margin-top: 20px;
       background: var(--surface);
       border: 1px solid var(--line);
-      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
     }
 
     .dl-history[hidden] {
@@ -377,19 +332,20 @@
     }
 
     .dl-history-title {
-      font-size: .9rem;
-      font-weight: 700;
+      font-size: var(--text-sm);
+      font-weight: 600;
       color: var(--text);
     }
 
     .dl-history-clear {
       background: transparent;
       border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
       color: var(--text-dim);
       padding: 5px 11px;
       min-height: 34px;
       font-family: inherit;
-      font-size: .8rem;
+      font-size: var(--text-sm);
       cursor: pointer;
     }
 
@@ -412,6 +368,7 @@
       padding: 10px 12px;
       background: var(--ink);
       border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
     }
 
     .dl-history-info {
@@ -420,7 +377,7 @@
     }
 
     .dl-history-name {
-      font-size: .9rem;
+      font-size: var(--text-sm);
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -429,9 +386,9 @@
     }
 
     .dl-history-meta {
-      font-size: .78rem;
+      font-size: var(--text-sm);
       color: var(--text-mute);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: var(--font-sans);
       margin-top: 2px;
     }
 
@@ -439,12 +396,25 @@
       flex-shrink: 0;
       min-height: 36px;
       padding: 6px 12px;
-      font-size: .82rem;
+      font-size: var(--text-sm);
+    }
+
+    .dl-faq {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 24px 88px;
+    }
+
+    .dl-faq h2 {
+      font-size: var(--text-heading);
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      color: var(--text);
     }
 
     @media (max-width: 768px) {
-      .dl-hero { padding: 40px 20px 48px; }
-      .dl-panel { padding: 18px; }
+      .dl-workspace { padding: 40px 20px 36px; }
+      .dl-panel { padding: 16px; }
       .dl-form { flex-direction: column; }
       .dl-input-wrap { flex: none; width: 100%; }
       .dl-actions-row { width: 100%; }
@@ -455,6 +425,7 @@
       .dl-main-btn { width: 100%; }
       .dl-history-item { flex-direction: column; align-items: stretch; }
       .dl-history-use { width: 100%; }
+      .dl-faq { padding: 12px 20px 72px; }
     }
   </style>
 </head>
@@ -478,134 +449,84 @@
   </nav>
 
   <main id="contenido">
-    <section class="dl-hero">
-      <div class="dl-hero-inner">
-        <div class="dl-eyebrow" data-i18n="eyebrow">0 anuncios · 0 ventanas emergentes · Descarga directa</div>
-        <h1 data-i18n="heroTitle">Descarga videos sin anuncios.</h1>
-        <p class="dl-lead" data-i18n="heroDesc">Pega el enlace de TikTok, YouTube, Instagram, X o Reddit y guarda el archivo directo en tu teléfono o computadora. Sin botones falsos, cuentas regresivas ni rastreadores.</p>
+    <section class="dl-workspace">
+      <h1 data-i18n="heroTitle">Descarga videos al instante</h1>
+      <p class="dl-lead" data-i18n="heroDesc">Pega un enlace de TikTok, YouTube, Instagram, X o Reddit para guardar el archivo en MP4.</p>
 
-        <div class="dl-panel">
-          <form class="dl-form" id="dlForm" novalidate>
-            <div class="dl-input-wrap">
-              <input
-                type="url"
-                id="dlUrlInput"
-                class="dl-input"
-                inputmode="url"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="Pega aquí el enlace del video (ej. https://www.tiktok.com/...)"
-                aria-label="Enlace del video a descargar"
-                data-i18n-placeholder="inputPh"
-                data-i18n-aria="inputAria"
-                required
-              >
-              <button type="button" id="dlClearBtn" class="dl-clear" aria-label="Limpiar enlace" data-i18n-aria="clearAria">&times;</button>
-            </div>
-            <div class="dl-actions-row">
-              <button type="button" id="dlPasteBtn" class="btn btn-secondary dl-btn-paste" data-i18n="pasteBtn">Pegar</button>
-              <button type="submit" id="dlSubmitBtn" class="btn btn-primary dl-btn-submit" data-i18n="submitBtn">Buscar video</button>
-            </div>
-          </form>
-
-          <div class="dl-platforms" aria-label="Plataformas compatibles" data-i18n-aria="platAria">
-            <span class="dl-platforms-label" data-i18n="platLabel">Compatible con:</span>
-            <span class="dl-plat-tag">TikTok</span>
-            <span class="dl-plat-tag">YouTube / Shorts</span>
-            <span class="dl-plat-tag">Instagram</span>
-            <span class="dl-plat-tag">X / Twitter</span>
-            <span class="dl-plat-tag">Reddit</span>
-            <span class="dl-plat-tag">MP4 / Web</span>
+      <div class="dl-panel">
+        <form class="dl-form" id="dlForm" novalidate>
+          <div class="dl-input-wrap">
+            <input
+              type="url"
+              id="dlUrlInput"
+              class="dl-input"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Pega aquí el enlace del video (ej. https://www.tiktok.com/...)"
+              aria-label="Enlace del video a descargar"
+              data-i18n-placeholder="inputPh"
+              data-i18n-aria="inputAria"
+              required
+            >
+            <button type="button" id="dlClearBtn" class="dl-clear" aria-label="Limpiar enlace" data-i18n-aria="clearAria">&times;</button>
           </div>
-
-          <div id="dlStatus" class="dl-status" role="status" aria-live="polite" hidden></div>
-        </div>
-
-        <article id="dlResult" class="dl-result" hidden aria-live="polite">
-          <div id="dlResultGrid" class="dl-result-grid">
-            <div id="dlThumbWrap" class="dl-thumb-wrap">
-              <img id="dlThumb" class="dl-thumb" alt="" referrerpolicy="no-referrer">
-            </div>
-            <div>
-              <div class="dl-meta-badges">
-                <span id="dlPlatformBadge" class="badge-tag badge-free"></span>
-                <span id="dlDurationBadge" class="badge-tag badge-neutral" hidden></span>
-              </div>
-              <h2 id="dlTitle" class="dl-result-title"></h2>
-              <p id="dlAuthor" class="dl-result-author" hidden></p>
-              <div id="dlButtons" class="dl-download-btns"></div>
-            </div>
+          <div class="dl-actions-row">
+            <button type="button" id="dlPasteBtn" class="btn btn-secondary dl-btn-paste" data-i18n="pasteBtn">Pegar</button>
+            <button type="submit" id="dlSubmitBtn" class="btn btn-primary dl-btn-submit" data-i18n="submitBtn">Buscar video</button>
           </div>
-          <div class="dl-note">
-            <span id="dlExpiryNote" data-i18n="expiryNote">Enlace directo válido por 5 minutos. Toca para guardar en Descargas.</span>
-            <button type="button" id="dlAnotherBtn" class="btn btn-secondary" style="min-height: 36px; padding: 6px 14px; font-size: .84rem;" data-i18n="anotherBtn">Descargar otro</button>
-          </div>
-        </article>
+        </form>
 
-        <section id="dlHistory" class="dl-history" hidden>
-          <div class="dl-history-head">
-            <span class="dl-history-title" data-i18n="historyTitle">Descargas recientes en este dispositivo</span>
-            <button type="button" id="dlHistoryClear" class="dl-history-clear" data-i18n="historyClear">Limpiar</button>
-          </div>
-          <div id="dlHistoryList" class="dl-history-list"></div>
-        </section>
+        <div id="dlStatus" class="dl-status" role="status" aria-live="polite" hidden></div>
       </div>
+
+      <article id="dlResult" class="dl-result" hidden aria-live="polite">
+        <div id="dlResultGrid" class="dl-result-grid">
+          <div id="dlThumbWrap" class="dl-thumb-wrap">
+            <img id="dlThumb" class="dl-thumb" alt="" referrerpolicy="no-referrer">
+          </div>
+          <div>
+            <div class="dl-meta-badges">
+              <span id="dlPlatformBadge" class="badge-tag"></span>
+              <span id="dlDurationBadge" class="badge-tag" hidden></span>
+            </div>
+            <h2 id="dlTitle" class="dl-result-title"></h2>
+            <p id="dlAuthor" class="dl-result-author" hidden></p>
+            <div id="dlButtons" class="dl-download-btns"></div>
+          </div>
+        </div>
+        <div class="dl-note">
+          <span id="dlExpiryNote" data-i18n="expiryNote">Enlace válido por 5 minutos.</span>
+          <button type="button" id="dlAnotherBtn" class="btn btn-secondary dl-another-btn" data-i18n="anotherBtn">Descargar otro</button>
+        </div>
+      </article>
+
+      <section id="dlHistory" class="dl-history" hidden>
+        <div class="dl-history-head">
+          <span class="dl-history-title" data-i18n="historyTitle">Descargas recientes en este dispositivo</span>
+          <button type="button" id="dlHistoryClear" class="dl-history-clear" data-i18n="historyClear">Limpiar</button>
+        </div>
+        <div id="dlHistoryList" class="dl-history-list"></div>
+      </section>
     </section>
 
-    <div class="content">
-      <div class="cl">
-        <h2 data-i18n="howTitle">Cómo descargar en 3 pasos</h2>
-        <div class="steps-list">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <div class="step-content">
-              <h4 data-i18n="step1Title">Copia el enlace del video</h4>
-              <p data-i18n="step1Desc">En TikTok, YouTube, Instagram, X o Reddit toca Compartir → Copiar enlace. Incluso si copias texto con un mensaje de WhatsApp, RedBot extrae la URL automáticamente.</p>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <div class="step-content">
-              <h4 data-i18n="step2Title">Pégalo y pulsa "Buscar video"</h4>
-              <p data-i18n="step2Desc">Usa el botón Pegar para rellenar la casilla en un toque. En segundos verás la vista previa real del video y el botón rojo para guardarlo.</p>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <div class="step-content">
-              <h4 data-i18n="step3Title">Guárdalo directo en tu dispositivo</h4>
-              <p data-i18n="step3Desc">Al pulsar Descargar video (MP4), el archivo se transmite directo como descarga real a tu carpeta de Descargas o Galería, sin abrir pestañas extra ni publicidad.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="box highlight">
-          <p data-i18n-html="pwaTip"><strong>Tip para celular:</strong> Abre el menú de Chrome o Safari y toca <strong>Añadir a pantalla de inicio</strong>. Tendrás <code>RedBot Descargas</code> como un icono limpio igual que una app, sin anuncios para ti o tu familia.</p>
-        </div>
+    <section class="dl-faq">
+      <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
+      <div class="faq-grid">
+        <details class="faq-item">
+          <summary class="faq-question"><span class="faq-q-text" data-i18n="q2">¿Qué plataformas soporta y cuál es el límite?</span></summary>
+          <div class="faq-answer" data-i18n="a2">Funciona con videos públicos de TikTok (incluye HD y audio MP3 cuando está disponible), YouTube y Shorts, Instagram, X, Reddit y enlaces directos .mp4 o .webm de hasta 100 MB.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question"><span class="faq-q-text" data-i18n="q3">¿Se guardan mis videos o enlaces en el servidor?</span></summary>
+          <div class="faq-answer" data-i18n="a3">No. El archivo se transmite directo hacia tu navegador sin guardarse en disco. Los enlaces caducan en 5 minutos y el historial reciente permanece solo en tu navegador.</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-question"><span class="faq-q-text" data-i18n="q4">¿También puedo usarlo dentro de Discord?</span></summary>
+          <div class="faq-answer" data-i18n-html="a4">Sí. Ejecuta <code>/util download</code> o <code>.dl &lt;url&gt;</code> en cualquier servidor con RedBot o úsalo como User App en mensajes privados.</div>
+        </details>
       </div>
-
-      <div class="cl">
-        <h2 data-i18n="faqTitle">Preguntas frecuentes</h2>
-        <div class="faq-grid">
-          <details class="faq-item" open>
-            <summary class="faq-question"><span class="faq-q-text" data-i18n="q1">¿Por qué no hay anuncios ni botones falsos de "Download"?</span></summary>
-            <div class="faq-answer" data-i18n="a1">Este descargador usa exactamente el mismo motor gratuito de RedBot en Discord (/util download). Se mantiene junto al bot sin redes publicitarias, popups ni redirecciones sospechosas.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question"><span class="faq-q-text" data-i18n="q2">¿Qué plataformas soporta y cuál es el límite?</span></summary>
-            <div class="faq-answer" data-i18n="a2">Funciona con videos públicos de TikTok (incluye opción HD y solo audio MP3 cuando está disponible), YouTube y Shorts, Instagram Reels/Posts, X (Twitter), Reddit y enlaces directos .mp4/.webm. El límite por archivo es de 100 MB.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question"><span class="faq-q-text" data-i18n="q3">¿Se guardan mis videos o enlaces en el servidor?</span></summary>
-            <div class="faq-answer" data-i18n="a3">No. El archivo se transmite en tiempo real hacia tu navegador sin almacenarse en disco. Los enlaces temporales caducan automáticamente en 5 minutos y el historial reciente vive únicamente en el localStorage de tu propio navegador.</div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question"><span class="faq-q-text" data-i18n="q4">¿También puedo usarlo dentro de Discord?</span></summary>
-            <div class="faq-answer" data-i18n-html="a4">Sí. Usa <code>/util download</code> o <code>.dl &lt;url&gt;</code> en cualquier servidor con RedBot, o instálalo en tu cuenta como User App para usarlo en mensajes privados.</div>
-          </details>
-        </div>
-      </div>
-    </div>
+    </section>
   </main>
 
   <footer>
@@ -637,79 +558,66 @@
 
   <script>
     window.REDBOT_I18N = {
-      titleEn: "Ad-free Video Downloader - RedBot",
+      titleEn: "Downloader - RedBot",
       en: {
-        eyebrow: "0 ads · 0 popups · Direct file save",
-        heroTitle: "Download videos without ads.",
-        heroDesc: "Paste any link from TikTok, YouTube, Instagram, X, or Reddit and save the file straight to your phone or PC. No fake buttons, timers, or trackers.",
+        heroTitle: "Download videos instantly",
+        heroDesc: "Paste a link from TikTok, YouTube, Instagram, X, or Reddit to save the MP4 file.",
         inputPh: "Paste video link here (e.g. https://www.tiktok.com/...)",
         inputAria: "Video link to download",
         clearAria: "Clear link",
         pasteBtn: "Paste",
         submitBtn: "Find video",
-        platAria: "Supported platforms",
-        platLabel: "Works with:",
-        expiryNote: "Direct link valid for 5 minutes. Tap to save to Downloads.",
+        expiryNote: "Link valid for 5 minutes.",
         anotherBtn: "Download another",
         historyTitle: "Recent downloads on this device",
         historyClear: "Clear",
-        howTitle: "How to download in 3 steps",
-        step1Title: "Copy the video link",
-        step1Desc: "In TikTok, YouTube, Instagram, X, or Reddit tap Share -> Copy link. Even if you paste text from a WhatsApp message, RedBot extracts the URL automatically.",
-        step2Title: "Paste it and tap \"Find video\"",
-        step2Desc: "Use the Paste button to fill the box in one tap. Within seconds you'll see the video preview and a direct red download button.",
-        step3Title: "Save straight to your device",
-        step3Desc: "Tap Download video (MP4) and the file streams directly into your Downloads folder or Gallery without opening extra tabs or ads.",
-        pwaTip: "<strong>Phone tip:</strong> Open Chrome or Safari menu and tap <strong>Add to Home screen</strong>. You'll get <code>RedBot Descargas</code> as a clean, ad-free shortcut icon for you or your family.",
         faqTitle: "Frequently asked questions",
-        q1: "Why are there no ads or fake Download buttons?",
-        a1: "This tool runs on the exact same free engine powering RedBot on Discord (/util download). It is hosted alongside the bot with zero ad networks, popups, or shady redirects.",
         q2: "Which platforms are supported and what is the limit?",
-        a2: "Works with public videos from TikTok (including HD and MP3 audio-only when available), YouTube & Shorts, Instagram Reels/Posts, X (Twitter), Reddit, and direct .mp4/.webm links. Maximum file size is 100 MB.",
+        a2: "Works with public videos from TikTok (including HD and MP3 audio when available), YouTube & Shorts, Instagram, X, Reddit, and direct .mp4 or .webm links up to 100 MB.",
         q3: "Are my videos or links stored on the server?",
-        a3: "No. Files stream in real time directly to your browser without touching server disk. Temporary tokens expire automatically after 5 minutes, and your recent history stays strictly in your own browser's localStorage.",
+        a3: "No. Files stream directly to your browser without touching server disk. Temporary links expire after 5 minutes, and recent history stays only in your browser.",
         q4: "Can I also use this inside Discord?",
-        a4: "Yes. Run <code>/util download</code> or <code>.dl &lt;url&gt;</code> in any server with RedBot, or install it as a User App to download videos inside private DMs."
+        a4: "Yes. Run <code>/util download</code> or <code>.dl &lt;url&gt;</code> in any server with RedBot or use it as a User App in private DMs."
       }
     };
   </script>
   <script src="/main.js"></script>
   <script>
     (function () {
-      const { escapeHtml, copyText } = window.RedBotUtils;
+      const { escapeHtml } = window.RedBotUtils;
       const HISTORY_KEY = "redbot_dl_history";
       const MAX_HISTORY = 5;
 
       const UI_TEXT = {
         es: {
-          searching: "Buscando el video en la plataforma...",
-          emptyUrl: "Pega primero un enlace válido (ej. TikTok, YouTube, Instagram, X o Reddit).",
-          clipboardDenied: "Tu navegador no dio permiso para leer el portapapeles. Toca la casilla y elige Pegar.",
+          searching: "Buscando el video...",
+          emptyUrl: "Pega primero un enlace válido (TikTok, YouTube, Instagram, X o Reddit).",
+          clipboardDenied: "Tu navegador no dio permiso para leer el portapapeles. Pega el enlace manualmente.",
           clipboardEmpty: "No hay ningún texto copiado en el portapapeles.",
           clipboardOk: "Enlace pegado. Buscando video...",
-          ready: "Video listo. Toca el botón rojo para descargarlo.",
+          ready: "Listo para descargar.",
           netError: "No se pudo conectar con el servidor. Intenta de nuevo en unos segundos.",
           openOriginal: "Abrir original",
           useAgain: "Volver a buscar",
           loadingBtn: "Buscando...",
           submitBtn: "Buscar video",
-          downloadStarted: "Iniciando descarga en tu navegador...",
-          expiredErr: "Este enlace ya venció (5 min). Buscando de nuevo..."
+          downloadStarted: "Iniciando descarga...",
+          expiredErr: "Este enlace venció (5 min). Actualizando..."
         },
         en: {
-          searching: "Fetching video from platform...",
-          emptyUrl: "Paste a valid video link first (e.g. TikTok, YouTube, Instagram, X, or Reddit).",
-          clipboardDenied: "Browser blocked clipboard access. Tap the input box and select Paste.",
+          searching: "Fetching video...",
+          emptyUrl: "Paste a valid video link first (TikTok, YouTube, Instagram, X, or Reddit).",
+          clipboardDenied: "Browser blocked clipboard access. Paste the link manually.",
           clipboardEmpty: "Your clipboard is empty.",
           clipboardOk: "Link pasted. Looking up video...",
-          ready: "Video ready. Tap the red button to save it.",
+          ready: "Ready to download.",
           netError: "Could not reach the server. Please try again in a few seconds.",
           openOriginal: "Open original",
           useAgain: "Fetch again",
           loadingBtn: "Searching...",
           submitBtn: "Find video",
-          downloadStarted: "Starting file download in your browser...",
-          expiredErr: "That link expired (5 min). Refreshing it now..."
+          downloadStarted: "Starting download...",
+          expiredErr: "That link expired (5 min). Refreshing..."
         }
       };
 
