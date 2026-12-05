@@ -256,6 +256,7 @@
       </div>
       <div class="tickets-head-actions">
         <span class="demo-mode-badge" id="demoModeBadge" data-i18n="demoBadge">Modo demo</span>
+        <a id="backDashboardLink" class="btn btn-secondary btn-sm" href="/dashboard" data-i18n="backDashboard">← Dashboard</a>
         <a class="btn btn-secondary btn-sm" href="/commands?cat=tickets" data-i18n="backCommands">Ver comandos de tickets</a>
       </div>
     </header>
@@ -492,6 +493,7 @@
       en: {
         title: "Tickets Web Dashboard",
         subtitle: "Design button or dropdown ticket panels and publish straight to Discord with live preview.",
+        backDashboard: "← Dashboard",
         backCommands: "View ticket commands",
         guestTitle: "Connect your Discord account",
         guestSub: "Sign in to load your servers or test the builder in demo mode.",
@@ -1004,6 +1006,10 @@
           state.selectedGuildId = firstPresent.id;
         }
         el.guildSelect.value = state.selectedGuildId;
+        const backDash = document.getElementById('backDashboardLink');
+        if (backDash && state.selectedGuildId) {
+          backDash.href = `/dashboard?guild=${encodeURIComponent(state.selectedGuildId)}`;
+        }
       }
 
       function setGuildActionsEnabled(enabled) {
