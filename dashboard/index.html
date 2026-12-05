@@ -565,6 +565,14 @@
                   <option value="en">English (en)</option>
                 </select>
               </div>
+              <div class="field full">
+                <label for="genBotColorHex" data-i18n="genLblColor">Color del bot (custombot)</label>
+                <div class="ctrl-color-row">
+                  <input type="color" id="genBotColorPicker" class="ctrl-color-swatch" value="#ff383d">
+                  <input type="text" id="genBotColorHex" class="ctrl-input ctrl-mono" maxlength="7" placeholder="#ff383d">
+                  <button type="button" id="genBotColorReset" class="btn btn-secondary btn-sm" data-i18n="genColorReset">Por defecto</button>
+                </div>
+              </div>
               <div class="field">
                 <label for="genLogChannel" data-i18n="genLblLogs">Canal general de logs</label>
                 <select id="genLogChannel" class="ctrl-select"></select>
@@ -767,6 +775,8 @@
         genSub: "Prefix, language, audit logs, Drama Watcher, warn threshold, and AI context.",
         genLblPrefix: "Bot prefix",
         genLblLang: "Server language",
+        genLblColor: "Bot accent color (custombot)",
+        genColorReset: "Reset default",
         genLblLogs: "General logs channel",
         genLblDrama: "Drama Watcher channel",
         genLblWarnTh: "Auto-mute warn threshold (0 = off)",

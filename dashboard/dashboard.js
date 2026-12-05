@@ -29,6 +29,7 @@
     general: {
       prefix: '.',
       lang: 'es',
+      botColor: null,
       logChannelId: 'ch-logs',
       dramaChannelId: 'ch-drama',
       warnThreshold: 3,
@@ -554,11 +555,20 @@
     }).join('');
   }
 
+  function getActiveBotColor() {
+    const raw = ($('genBotColorHex')?.value || '').trim();
+    if (/^#[0-9a-f]{6}$/i.test(raw)) return raw.toLowerCase();
+    const saved = state.snapshot.general?.botColor;
+    return /^#[0-9a-f]{6}$/i.test(saved || '') ? saved.toLowerCase() : '#ff383d';
+  }
+
   function renderReactionPreview() {
     const p = state.currentPanel;
     const entries = p.entries || [];
     const title = escapeHtml(p.title || 'Roles');
     const desc = p.description ? `<div class="dc-v2-text">${formatDiscordInline(p.description)}</div>` : '';
+    const rrCard = $('rrPreviewCard');
+    if (rrCard) rrCard.style.borderLeftColor = getActiveBotColor();
 
     const listHtml = entries.length
       ? entries.map((e) => {
@@ -857,6 +867,9 @@
     const gen = state.snapshot.general || {};
     $('genPrefix').value = gen.prefix || '.';
     $('genLang').value = gen.lang === 'en' ? 'en' : 'es';
+    const customHex = /^#[0-9a-f]{6}$/i.test(gen.botColor || '') ? gen.botColor.toLowerCase() : '';
+    $('genBotColorHex').value = customHex;
+    $('genBotColorPicker').value = customHex || '#ff383d';
     populateSelect($('genLogChannel'), state.snapshot.channels?.text, gen.logChannelId || '', t('Desactivado', 'Disabled'), '#');
     populateSelect($('genDramaChannel'), state.snapshot.channels?.text, gen.dramaChannelId || '', t('Desactivado', 'Disabled'), '#');
     $('genWarnThreshold').value = String(gen.warnThreshold ?? 0);
@@ -871,6 +884,8 @@
     const gName = state.snapshot.guild?.name || 'Discord Server';
     const prefix = $('genPrefix').value.trim() || '.';
     const lang = $('genLang').value;
+    const activeColor = getActiveBotColor();
+    const isDefaultColor = !$('genBotColorHex')?.value?.trim() || activeColor === '#ff383d';
     const logId = $('genLogChannel').value;
     const dramaId = $('genDramaChannel').value;
     const warnTh = Number($('genWarnThreshold').value) || 0;
@@ -881,19 +896,23 @@
       return ch ? `#${ch.name}` : t('Desactivado', 'Disabled');
     };
 
-    $('genPreviewCard').innerHTML = `
+    const cardEl = $('genPreviewCard');
+    cardEl.style.borderLeftColor = activeColor;
+    cardEl.innerHTML = `
       <div class="dc-v2-h3">${escapeHtml(t('Configuración del servidor', 'Server setup'))}</div>
       <div class="dc-v2-sub">${escapeHtml(gName)}</div>
       <div class="dc-v2-sep"></div>
       <div class="dc-fields">
         <div><div class="dc-field-name">${escapeHtml(t('Prefijo', 'Prefix'))}</div><div class="dc-field-val"><code class="dc-code">${escapeHtml(prefix)}</code></div></div>
         <div><div class="dc-field-name">${escapeHtml(t('Idioma', 'Language'))}</div><div class="dc-field-val">${lang === 'en' ? 'English (en)' : 'Español (es)'}</div></div>
+        <div><div class="dc-field-name">${escapeHtml(t('Color del bot', 'Bot color'))}</div><div class="dc-field-val"><code class="dc-code">${escapeHtml(isDefaultColor ? t('Por defecto (#FF383D)', 'Default (#FF383D)') : activeColor.toUpperCase())}</code></div></div>
         <div><div class="dc-field-name">${escapeHtml(t('Logs', 'Logs'))}</div><div class="dc-field-val">${escapeHtml(chName(logId))}</div></div>
         <div><div class="dc-field-name">Drama Watcher</div><div class="dc-field-val">${escapeHtml(chName(dramaId))}</div></div>
         <div><div class="dc-field-name">${escapeHtml(t('Auto-mute warns', 'Warn auto-mute'))}</div><div class="dc-field-val">${warnTh > 0 ? `${warnTh} warns` : t('Desactivado', 'Disabled')}</div></div>
         <div><div class="dc-field-name">${escapeHtml(t('Contexto IA', 'AI Context'))}</div><div class="dc-field-val">${escapeHtml(aiCtx ? aiCtx.slice(0, 48) : t('Sin definir', 'Not set'))}</div></div>
       </div>
     `;
+    renderReactionPreview();
   }
 
   function applySnapshot(snapshot) {
@@ -1454,6 +1473,21 @@
     });
 
     // General events
+    $('genBotColorPicker')?.addEventListener('input', (e) => {
+      $('genBotColorHex').value = e.target.value;
+      renderGeneralPreview();
+    });
+    $('genBotColorHex')?.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (/^#[0-9a-f]{6}$/i.test(val)) $('genBotColorPicker').value = val;
+      renderGeneralPreview();
+    });
+    $('genBotColorReset')?.addEventListener('click', () => {
+      $('genBotColorHex').value = '';
+      $('genBotColorPicker').value = '#ff383d';
+      renderGeneralPreview();
+    });
+
     for (const id of ['genPrefix', 'genLang', 'genLogChannel', 'genDramaChannel', 'genWarnThreshold', 'genAiContext']) {
       $(id)?.addEventListener('input', () => {
         if (id === 'genAiContext') $('genAiCounter').textContent = `${$('genAiContext').value.length}/1000`;
@@ -1467,12 +1501,15 @@
         setStatus($('genStatus'), t('Modo Demo activo. Inicia sesión arriba para guardar ajustes reales.', 'Demo Mode active. Sign in above to save live settings.'), 'ok');
         return;
       }
+      const rawColor = ($('genBotColorHex')?.value || '').trim();
+      const botColorPayload = !rawColor || rawColor.toLowerCase() === '#ff383d' ? null : rawColor;
       setStatus($('genStatus'), t('Guardando ajustes...', 'Saving settings...'));
       const res = await apiFetch(`/api/dashboard/${encodeURIComponent(state.selectedGuildId)}/general`, {
         method: 'PUT',
         body: JSON.stringify({
           prefix: $('genPrefix').value.trim(),
           lang: $('genLang').value,
+          botColor: botColorPayload,
           logChannelId: $('genLogChannel').value || null,
           dramaChannelId: $('genDramaChannel').value || null,
           warnThreshold: Number($('genWarnThreshold').value) || 0,
@@ -1483,6 +1520,7 @@
       });
       if (res.ok) {
         state.snapshot.general = res.data.general;
+        syncGeneralFromState();
         renderOverview();
         setStatus($('genStatus'), t('Ajustes del servidor guardados.', 'Server settings saved.'), 'ok');
       } else {
