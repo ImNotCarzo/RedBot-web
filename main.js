@@ -754,6 +754,7 @@
     getToken: getStoredAuthToken,
     clearToken: clearStoredAuthToken,
     getUser: () => currentUser,
+    getAvatarUrl: getDiscordAvatarUrl,
     refreshHeader: initNavAuth,
     logout: performLogout,
     buildLoginHref: buildAuthLoginHref

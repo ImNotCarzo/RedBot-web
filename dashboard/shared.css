@@ -113,17 +113,22 @@
   color: var(--text-dim);
 }
 
+.studio-main [hidden] {
+  display: none !important;
+}
+
 .studio-guild-controls {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
-.studio-guild-controls[hidden] { display: none; }
 
 .studio-guild-select {
-  min-width: 220px;
+  width: auto;
+  min-width: 210px;
   max-width: 300px;
+  flex: 0 1 auto;
 }
 
 .studio-demo-note {
@@ -1022,6 +1027,14 @@
 @media (max-width: 720px) {
   .studio-main {
     padding: 20px 16px 144px;
+  }
+  .studio-guild-controls {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .studio-guild-select {
+    width: 100%;
+    max-width: none;
   }
   .form-grid-2,
   .switch-grid-2,

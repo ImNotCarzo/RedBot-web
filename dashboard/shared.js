@@ -599,6 +599,23 @@
       });
     }
 
+    function resolveUserAvatarUrl(user) {
+      if (window.RedBotAuth && typeof window.RedBotAuth.getAvatarUrl === 'function') {
+        return window.RedBotAuth.getAvatarUrl(user);
+      }
+      if (user && user.avatar && user.id) {
+        const ext = String(user.avatar).startsWith('a_') ? 'gif' : 'png';
+        return `https://cdn.discordapp.com/avatars/${encodeURIComponent(user.id)}/${encodeURIComponent(user.avatar)}.${ext}?size=128`;
+      }
+      if (user && user.id) {
+        try {
+          const idx = Number((BigInt(user.id) >> 22n) % 6n);
+          return `https://cdn.discordapp.com/embed/avatars/${idx}.png`;
+        } catch {}
+      }
+      return '/android-chrome-192x192.png';
+    }
+
     function renderAuthBar() {
       const loginBtn = $('loginBtn');
       const demoNote = $('demoModeNote');
@@ -617,9 +634,7 @@
         if ($('userName')) $('userName').textContent = display;
         if ($('userSub')) $('userSub').textContent = `@${ctx.user.username || ctx.user.id}`;
         if ($('userAvatar')) {
-          $('userAvatar').src = window.RedBotAuth?.getAvatarUrl
-            ? window.RedBotAuth.getAvatarUrl(ctx.user)
-            : '/android-chrome-192x192.png';
+          $('userAvatar').src = resolveUserAvatarUrl(ctx.user);
         }
         if (loginBtn) loginBtn.hidden = true;
         if (guildControls) guildControls.hidden = false;
