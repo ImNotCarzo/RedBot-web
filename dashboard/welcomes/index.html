@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenidas - RedBot Dashboard</title>
+  <meta name="description" content="Constructor visual de mensajes de bienvenida, despedida, embed inline, tarjeta con imagen, autorole y cumpleaños en RedBot.">
+  <meta name="theme-color" content="#ff383d">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard/shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard" aria-current="page" data-keep-guild>Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="/vs">Comparativas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="studio-main">
+    <header class="studio-bar">
+      <div class="studio-crumbs">
+        <a href="/dashboard" class="studio-crumb-link" data-keep-guild data-i18n="crumbDash">Dashboard</a>
+        <span class="studio-crumb-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <span class="studio-title" data-i18n="crumbWel">Bienvenidas</span>
+      </div>
+      <div class="studio-bar-right">
+        <span class="studio-demo-note" id="demoModeNote">
+          <span class="studio-demo-dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">Modo demo</span>
+        </span>
+        <div class="studio-guild-controls" id="guildControls" hidden>
+          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
+          <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
+        </div>
+        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión</a>
+      </div>
+    </header>
+
+    <div class="studio-invite-banner" id="inviteBanner">
+      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para guardar cambios reales.</p>
+      <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot</a>
+    </div>
+
+    <div class="studio-subrow">
+      <div class="studio-subrow-copy">
+        <h1 id="modeHeading" data-i18n="welHead">Mensaje de Bienvenida</h1>
+        <p id="modeSub" data-i18n="welSub">Configura el canal, el mensaje con embed y la tarjeta visual para nuevos miembros.</p>
+      </div>
+      <div class="studio-subrow-actions">
+        <div class="seg" role="tablist" aria-label="Tipo de automatización">
+          <button type="button" class="seg-btn active" data-kind="welcome" role="tab" aria-selected="true" data-i18n="kindWelcome">Bienvenida</button>
+          <button type="button" class="seg-btn" data-kind="goodbye" role="tab" aria-selected="false" data-i18n="kindGoodbye">Despedida</button>
+          <button type="button" class="seg-btn" data-kind="birthday" role="tab" aria-selected="false" data-i18n="kindBirthday">Cumpleaños</button>
+          <button type="button" class="seg-btn" data-kind="autorole" role="tab" aria-selected="false" data-i18n="kindAutorole">Autorole</button>
+        </div>
+        <label class="sw" id="masterToggleWrap" title="Activar módulo">
+          <input type="checkbox" id="masterEnabledToggle">
+          <span class="sw-track"><span class="sw-thumb"></span></span>
+          <span class="sw-label" id="masterToggleLabel" data-i18n="activeLbl">Activo</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- MODO BIENVENIDA / DESPEDIDA -->
+    <div id="greetingStudio">
+      <!-- BAND 1: CANAL Y MD -->
+      <section class="studio-band">
+        <div class="studio-band-head">
+          <div>
+            <h2 class="studio-band-title" data-i18n="bandChannelTitle">Canal</h2>
+            <p class="studio-band-desc" data-i18n="bandChannelDesc">Selecciona el canal donde se enviarán los mensajes.</p>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="grChannel" data-i18n="lblTargetCh">Canal destino</label>
+            <select id="grChannel" class="ctrl-select"></select>
+          </div>
+          <div class="field" id="grDmToggleField" style="justify-content: flex-end;">
+            <label class="sw">
+              <input type="checkbox" id="grDmEnabled">
+              <span class="sw-track"><span class="sw-thumb"></span></span>
+              <span class="sw-label" data-i18n="lblSendDm">Enviar también el mensaje al MD de cada usuario</span>
+            </label>
+          </div>
+          <div class="field full" id="grDmMsgField" hidden>
+            <label for="grDmMessage">
+              <span data-i18n="lblDmMsg">Mensaje privado al entrar (MD)</span>
+              <span class="num-tab" id="grDmCounter">0/2000</span>
+            </label>
+            <textarea id="grDmMessage" class="ctrl-textarea" maxlength="2000" placeholder="¡Hola {user.name}! Revisa las reglas del servidor..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAND 2: MENSAJE Y EMBED INLINE -->
+      <section class="studio-band">
+        <div class="studio-band-head">
+          <div>
+            <h2 class="studio-band-title" data-i18n="bandMsgTitle">Mensaje</h2>
+            <p class="studio-band-desc" data-i18n="bandMsgDesc">Establece el mensaje personalizado que se enviará.</p>
+          </div>
+          <div class="seg" role="tablist" aria-label="Origen del embed">
+            <button type="button" class="seg-btn active" data-msg-source="inline" data-i18n="srcInline">Mensaje y Embed</button>
+            <button type="button" class="seg-btn" data-msg-source="template" data-i18n="srcTemplate">Plantilla guardada</button>
+          </div>
+        </div>
+
+        <div class="studio-split">
+          <div>
+            <div class="dc-composer-head">
+              <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
+              <div class="dc-author-line">
+                <span class="dc-author">RedBot</span>
+                <span class="dc-app-tag"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
+                <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="grMessage">
+                <span data-i18n="lblMsgBody">Texto del mensaje</span>
+                <span class="num-tab" id="grMsgCounter">0/2000</span>
+              </label>
+              <textarea id="grMessage" class="ctrl-textarea" maxlength="2000" placeholder="{user.mention} ¡bienvenid@ a **{server.name}**!"></textarea>
+              <div class="var-bar" data-var-target="grMessage">
+                <button type="button" class="var-chip">{user.mention}</button>
+                <button type="button" class="var-chip">{user.name}</button>
+                <button type="button" class="var-chip">{user.tag}</button>
+                <button type="button" class="var-chip">{server.name}</button>
+                <button type="button" class="var-chip">{memberCount}</button>
+                <button type="button" class="var-chip">{inviter}</button>
+              </div>
+            </div>
+
+            <div id="inlineSourceWrap">
+              <div style="margin: 14px 0;">
+                <label class="sw">
+                  <input type="checkbox" id="grEmbedEnabled">
+                  <span class="sw-track"><span class="sw-thumb"></span></span>
+                  <span class="sw-label" data-i18n="lblInlineEmbed">Enviar un embed para este mensaje</span>
+                </label>
+              </div>
+
+              <div class="dc-inline-embed" id="grInlineEmbedBox" hidden>
+                <div class="field">
+                  <label data-i18n="lblEmbedColor">Color lateral</label>
+                  <div class="swatch-row" id="embColorSwatches"></div>
+                </div>
+
+                <div class="dc-inline-embed-grid">
+                  <div>
+                    <div class="field">
+                      <label for="grEmbAuthor" data-i18n="lblEmbAuthor">Autor</label>
+                      <input type="text" id="grEmbAuthor" class="ctrl-input" maxlength="256" placeholder="Nombre del autor">
+                    </div>
+                    <div class="field">
+                      <label for="grEmbTitle" data-i18n="lblEmbTitle">Título</label>
+                      <input type="text" id="grEmbTitle" class="ctrl-input" maxlength="256" placeholder="Texto del título">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="lblEmbThumb">Miniatura</label>
+                    <div class="dc-thumb-preview" id="grEmbThumbPrev" title="Miniatura">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="grEmbDesc">
+                    <span data-i18n="lblEmbDesc">Descripción</span>
+                    <span class="num-tab" id="grEmbDescCounter">0/4000</span>
+                  </label>
+                  <textarea id="grEmbDesc" class="ctrl-textarea" maxlength="4000" placeholder="Texto para la descripción del embed"></textarea>
+                </div>
+
+                <div class="field">
+                  <label>
+                    <span data-i18n="lblEmbFields">Campos adicionales</span>
+                    <button type="button" id="grAddFieldBtn" class="btn btn-secondary btn-sm" data-i18n="btnAddField">+ Añadir campo</button>
+                  </label>
+                  <div id="grEmbFieldsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </div>
+
+                <div class="form-grid-2" style="margin-top: 10px;">
+                  <div class="field">
+                    <label for="grEmbThumb" data-i18n="lblEmbThumbUrl">URL de miniatura</label>
+                    <input type="text" id="grEmbThumb" class="ctrl-input ctrl-mono" maxlength="500" placeholder="{user.avatar} o https://...">
+                  </div>
+                  <div class="field">
+                    <label for="grEmbImage" data-i18n="lblEmbImageUrl">URL de imagen grande</label>
+                    <input type="text" id="grEmbImage" class="ctrl-input ctrl-mono" maxlength="500" placeholder="https://...">
+                  </div>
+                </div>
+
+                <div class="form-grid-2" style="align-items: end; margin-top: 10px;">
+                  <div class="field">
+                    <label for="grEmbFooter" data-i18n="lblEmbFooter">Pie de página</label>
+                    <input type="text" id="grEmbFooter" class="ctrl-input" maxlength="2048" placeholder="Texto del pie de página">
+                  </div>
+                  <div class="field">
+                    <label class="sw" style="min-height: 42px;">
+                      <input type="checkbox" id="grEmbTimestamp">
+                      <span class="sw-track"><span class="sw-thumb"></span></span>
+                      <span class="sw-label" data-i18n="lblEmbTimestamp">Añadir marca de tiempo</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="templateSourceWrap" hidden style="margin-top: 14px;">
+              <div class="field">
+                <label for="grTemplateSelect" data-i18n="lblTplPick">Plantilla guardada de /dashboard/embeds</label>
+                <select id="grTemplateSelect" class="ctrl-select"></select>
+              </div>
+            </div>
+          </div>
+
+          <aside class="studio-sticky">
+            <div class="dc-preview-pane">
+              <div class="dc-preview-header">
+                <span class="dc-preview-label" data-i18n="prevTitle">Vista previa</span>
+              </div>
+              <div class="dc-msg-head">
+                <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
+                <div class="dc-author-line">
+                  <span class="dc-author">RedBot</span>
+                  <span class="dc-app-tag"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
+                  <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
+                </div>
+              </div>
+              <div id="grPreviewBody"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- BAND 3: TARJETA DE IMAGEN PERSONALIZADA -->
+      <section class="studio-band">
+        <div class="studio-band-head">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <label class="sw">
+              <input type="checkbox" id="grCardEnabled">
+              <span class="sw-track"><span class="sw-thumb"></span></span>
+            </label>
+            <div>
+              <h2 class="studio-band-title" data-i18n="bandImgTitle">Imagen personalizada</h2>
+              <p class="studio-band-desc" data-i18n="bandImgDesc">Diseña una tarjeta visual de bienvenida o despedida.</p>
+            </div>
+          </div>
+          <button type="button" id="cardSurpriseBtn" class="btn btn-secondary btn-sm" data-i18n="btnSurprise">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            Sorpréndeme
+          </button>
+        </div>
+
+        <div id="grCardStudioBody">
+          <div class="studio-split">
+            <div>
+              <div class="field">
+                <label data-i18n="lblCardLayout">Diseño</label>
+                <div class="layout-grid-4" id="cardLayoutPicker">
+                  <button type="button" class="visual-tile active" data-layout="classic">
+                    <svg viewBox="0 0 120 68" fill="none"><rect width="120" height="68" rx="6" fill="#23253a"/><circle cx="60" cy="22" r="10" fill="#e59a6e"/><rect x="34" y="38" width="52" height="5" rx="2.5" fill="#e2e8f0"/><rect x="44" y="47" width="32" height="4" rx="2" fill="#94a3b8"/></svg>
+                    <span class="visual-tile-title" data-i18n="layClassic">Clásico</span>
+                  </button>
+                  <button type="button" class="visual-tile" data-layout="text">
+                    <svg viewBox="0 0 120 68" fill="none"><rect width="120" height="68" rx="6" fill="#23253a"/><rect x="28" y="21" width="64" height="6" rx="3" fill="#e2e8f0"/><rect x="38" y="32" width="44" height="5" rx="2.5" fill="#cbd5e1"/><rect x="46" y="42" width="28" height="4" rx="2" fill="#94a3b8"/></svg>
+                    <span class="visual-tile-title" data-i18n="layText">De Texto</span>
+                  </button>
+                  <button type="button" class="visual-tile" data-layout="left">
+                    <svg viewBox="0 0 120 68" fill="none"><rect width="120" height="68" rx="6" fill="#23253a"/><circle cx="28" cy="34" r="12" fill="#e59a6e"/><rect x="50" y="23" width="48" height="6" rx="3" fill="#e2e8f0"/><rect x="50" y="34" width="36" height="4.5" rx="2" fill="#cbd5e1"/><rect x="50" y="43" width="26" height="4" rx="2" fill="#94a3b8"/></svg>
+                    <span class="visual-tile-title" data-i18n="layLeft">A la izquierda</span>
+                  </button>
+                  <button type="button" class="visual-tile" data-layout="right">
+                    <svg viewBox="0 0 120 68" fill="none"><rect width="120" height="68" rx="6" fill="#23253a"/><circle cx="92" cy="34" r="12" fill="#e59a6e"/><rect x="22" y="23" width="48" height="6" rx="3" fill="#e2e8f0"/><rect x="34" y="34" width="36" height="4.5" rx="2" fill="#cbd5e1"/><rect x="44" y="43" width="26" height="4" rx="2" fill="#94a3b8"/></svg>
+                    <span class="visual-tile-title" data-i18n="layRight">A la derecha</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label data-i18n="lblAvatarShape">Forma del avatar</label>
+                  <div class="shape-btn-group">
+                    <button type="button" class="shape-btn active" data-shape="circle" title="Circular" aria-label="Avatar circular">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+                    </button>
+                    <button type="button" class="shape-btn" data-shape="square" title="Cuadrado" aria-label="Avatar cuadrado">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cardFont" data-i18n="lblFont">Fuente</label>
+                  <select id="cardFont" class="ctrl-select">
+                    <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                    <option value="Segoe UI">Segoe UI / Discord</option>
+                    <option value="Arial Black">Impact / Heavy</option>
+                    <option value="Georgia">Georgia Editorial</option>
+                    <option value="JetBrains Mono">JetBrains Mono</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cardBgImage" data-i18n="lblBgImage">Imagen de fondo (URL)</label>
+                  <input type="text" id="cardBgImage" class="ctrl-input ctrl-mono" maxlength="500" placeholder="https://...">
+                </div>
+                <div class="field">
+                  <label for="cardBgPreset" data-i18n="lblBgPreset">Galería de temas</label>
+                  <select id="cardBgPreset" class="ctrl-select">
+                    <option value="obsidian">Obsidian Studio</option>
+                    <option value="crimson">Crimson RedBot</option>
+                    <option value="indigo">Discord Indigo</option>
+                    <option value="emerald">Emerald Forest</option>
+                    <option value="sunset">Warm Sunset</option>
+                    <option value="slate">Architectural Slate</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cardBgHex" data-i18n="lblBgColor">Color de fondo sólido</label>
+                  <div class="color-pair">
+                    <input type="color" id="cardBgPicker" class="color-picker-btn" value="#1b1e25">
+                    <input type="text" id="cardBgHex" class="ctrl-input ctrl-mono" maxlength="7" value="#1b1e25">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cardOverlayOpacity">
+                    <span data-i18n="lblOverlay">Overlay</span>
+                    <span class="num-tab" id="cardOverlayVal">25%</span>
+                  </label>
+                  <div class="range-row">
+                    <input type="color" id="cardOverlayPicker" class="color-picker-btn" value="#000000" title="Color de overlay">
+                    <input type="range" id="cardOverlayOpacity" min="0" max="90" value="25">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cardTitle" data-i18n="lblCardTitle">Título principal</label>
+                  <input type="text" id="cardTitle" class="ctrl-input" maxlength="40" value="WELCOME">
+                </div>
+                <div class="field">
+                  <label for="cardSubtitle">
+                    <span data-i18n="lblCardSubtitle">Mensaje secundario</span>
+                    <span class="num-tab" id="cardSubCounter">0/100</span>
+                  </label>
+                  <input type="text" id="cardSubtitle" class="ctrl-input" maxlength="100" placeholder="Contigo somos #{memberCount}">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cardTitleHex" data-i18n="lblColorTitle">Color del título</label>
+                  <div class="color-pair">
+                    <input type="color" id="cardTitlePicker" class="color-picker-btn" value="#ffffff">
+                    <input type="text" id="cardTitleHex" class="ctrl-input ctrl-mono" maxlength="7" value="#ffffff">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cardUserHex" data-i18n="lblColorUser">Color nombre de usuario</label>
+                  <div class="color-pair">
+                    <input type="color" id="cardUserPicker" class="color-picker-btn" value="#f3f4f6">
+                    <input type="text" id="cardUserHex" class="ctrl-input ctrl-mono" maxlength="7" value="#f3f4f6">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cardSubHex" data-i18n="lblColorSub">Color del mensaje</label>
+                  <div class="color-pair">
+                    <input type="color" id="cardSubPicker" class="color-picker-btn" value="#b5bac1">
+                    <input type="text" id="cardSubHex" class="ctrl-input ctrl-mono" maxlength="7" value="#b5bac1">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cardRingHex" data-i18n="lblColorRing">Aro del avatar</label>
+                  <div class="color-pair">
+                    <input type="color" id="cardRingPicker" class="color-picker-btn" value="#ffffff">
+                    <input type="text" id="cardRingHex" class="ctrl-input ctrl-mono" maxlength="7" value="#ffffff">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="studio-sticky">
+              <div class="dc-preview-pane">
+                <div class="dc-preview-header">
+                  <span class="dc-preview-label" data-i18n="prevCard">Vista previa de tarjeta · 900 × 400</span>
+                </div>
+                <div class="card-canvas-wrap">
+                  <canvas id="cardPreviewCanvas" width="900" height="400"></canvas>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div style="margin-top: 22px;">
+            <div class="field">
+              <label data-i18n="lblPosition">Posición en el mensaje</label>
+              <div class="pos-grid-3" id="cardPosPicker">
+                <button type="button" class="visual-tile active" data-pos="auto">
+                  <span class="visual-tile-title" data-i18n="posAutoTitle">Automática</span>
+                  <span class="visual-tile-sub" data-i18n="posAutoDesc">En el embed si hay uno; si no, debajo del mensaje.</span>
+                </button>
+                <button type="button" class="visual-tile" data-pos="attachment">
+                  <span class="visual-tile-title" data-i18n="posAttTitle">Adjunto</span>
+                  <span class="visual-tile-sub" data-i18n="posAttDesc">Siempre debajo del mensaje, fuera del embed.</span>
+                </button>
+                <button type="button" class="visual-tile" data-pos="embed">
+                  <span class="visual-tile-title" data-i18n="posEmbTitle">En un embed</span>
+                  <span class="visual-tile-sub" data-i18n="posEmbDesc">Siempre dentro de un embed visual.</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODO CUMPLEAÑOS -->
+    <div id="birthdayStudio" hidden>
+      <section class="studio-band">
+        <div class="studio-split">
+          <div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="bdayChannel" data-i18n="lblBdayCh">Canal de anuncios</label>
+                <select id="bdayChannel" class="ctrl-select"></select>
+              </div>
+              <div class="field">
+                <label for="bdayRole" data-i18n="lblBdayRole">Rol temporal (24h)</label>
+                <select id="bdayRole" class="ctrl-select"></select>
+              </div>
+              <div class="field full">
+                <label for="bdayMessage" data-i18n="lblBdayMsg">Mensaje de cumpleaños</label>
+                <textarea id="bdayMessage" class="ctrl-textarea" maxlength="1000"></textarea>
+                <div class="var-bar" data-var-target="bdayMessage">
+                  <button type="button" class="var-chip">{user}</button>
+                  <button type="button" class="var-chip">{server}</button>
+                  <button type="button" class="var-chip">{age}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="studio-sticky">
+            <div class="dc-preview-pane">
+              <div class="dc-preview-header"><span class="dc-preview-label" data-i18n="prevTitle">Vista previa</span></div>
+              <div class="dc-msg-head">
+                <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
+                <div class="dc-author-line">
+                  <span class="dc-author">RedBot</span>
+                  <span class="dc-app-tag">APP</span>
+                  <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
+                </div>
+              </div>
+              <div id="bdayPreviewBody"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODO AUTOROLE -->
+    <div id="autoroleStudio" hidden>
+      <section class="studio-band">
+        <div class="studio-split">
+          <div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="jrRole" data-i18n="lblJrRole">Rol automático al entrar</label>
+                <select id="jrRole" class="ctrl-select"></select>
+              </div>
+              <div class="field">
+                <label for="jrIgnoreBots" data-i18n="lblJrBots">Manejo de bots</label>
+                <select id="jrIgnoreBots" class="ctrl-select">
+                  <option value="false" data-i18n="jrAll">Asignar a todos (incluye bots)</option>
+                  <option value="true" data-i18n="jrHumans">Solo humanos (ignorar bots)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <aside class="studio-sticky">
+            <div class="dc-preview-pane">
+              <div class="dc-preview-header"><span class="dc-preview-label" data-i18n="prevJr">Resumen · JoinRole</span></div>
+              <div class="dc-v2-card" id="jrPreviewCard"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="save-dock" id="saveDock" role="region" aria-label="Cambios pendientes">
+    <div class="save-dock-msg">
+      <span class="save-dock-dot" aria-hidden="true"></span>
+      <span id="dockMsgText" data-i18n="unsavedTxt">Tienes cambios sin guardar</span>
+    </div>
+    <div class="status-msg" id="welStatus" role="status" aria-live="polite"></div>
+    <div class="save-dock-actions">
+      <button type="button" id="dockDiscardBtn" class="btn btn-secondary btn-sm" data-i18n="btnDiscard">Descartar</button>
+      <button type="button" id="dockSaveBtn" class="btn btn-primary btn-sm" data-i18n="btnSave">Guardar cambios</button>
+    </div>
+  </div>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "Welcomes Studio - RedBot",
+      en: {
+        crumbDash: "Dashboard",
+        crumbWel: "Welcomes",
+        demoBadge: "Demo mode",
+        reloadBtn: "Reload",
+        loginBtn: "Sign in",
+        botMissing: "RedBot is not in this server yet. Invite it to save live settings.",
+        inviteGuildBtn: "Invite RedBot",
+        welHead: "Welcome Message",
+        welSub: "Configure channel, inline embed, and visual welcome card.",
+        kindWelcome: "Welcome",
+        kindGoodbye: "Goodbye",
+        kindBirthday: "Birthdays",
+        kindAutorole: "Autorole",
+        activeLbl: "Enabled",
+        bandChannelTitle: "Channel",
+        bandChannelDesc: "Choose where greeting messages will be sent.",
+        lblTargetCh: "Target channel",
+        lblSendDm: "Also send this message to each member via DM",
+        lblDmMsg: "Private welcome DM",
+        bandMsgTitle: "Message",
+        bandMsgDesc: "Set the personalized message sent on member join or leave.",
+        srcInline: "Message & Embed",
+        srcTemplate: "Saved template",
+        dcTime: "Today at 12:00",
+        lblMsgBody: "Message text",
+        lblInlineEmbed: "Send an embed with this message",
+        lblEmbedColor: "Accent color",
+        lblEmbAuthor: "Author",
+        lblEmbTitle: "Title",
+        lblEmbThumb: "Thumbnail",
+        lblEmbDesc: "Description",
+        lblEmbFields: "Extra fields",
+        btnAddField: "+ Add field",
+        lblEmbThumbUrl: "Thumbnail URL",
+        lblEmbImageUrl: "Large image URL",
+        lblEmbFooter: "Footer",
+        lblEmbTimestamp: "Include timestamp",
+        lblTplPick: "Saved template from /dashboard/embeds",
+        prevTitle: "Preview",
+        bandImgTitle: "Custom card image",
+        bandImgDesc: "Design a welcome or goodbye image card.",
+        btnSurprise: "Surprise me",
+        lblCardLayout: "Layout",
+        layClassic: "Classic",
+        layText: "Text only",
+        layLeft: "Avatar left",
+        layRight: "Avatar right",
+        lblAvatarShape: "Avatar shape",
+        lblFont: "Font",
+        lblBgImage: "Background image URL",
+        lblBgPreset: "Theme gallery",
+        lblBgColor: "Solid background color",
+        lblOverlay: "Overlay",
+        lblCardTitle: "Main title",
+        lblCardSubtitle: "Card message",
+        lblColorTitle: "Title color",
+        lblColorUser: "Username color",
+        lblColorSub: "Message color",
+        lblColorRing: "Avatar ring color",
+        prevCard: "Card preview · 900 × 400",
+        lblPosition: "Position in message",
+        posAutoTitle: "Automatic",
+        posAutoDesc: "Inside the embed if enabled; otherwise below the message.",
+        posAttTitle: "Attachment",
+        posAttDesc: "Always below the message, outside the embed.",
+        posEmbTitle: "Inside an embed",
+        posEmbDesc: "Always rendered inside a Discord embed.",
+        lblBdayCh: "Announcement channel",
+        lblBdayRole: "Temporary 24h role",
+        lblBdayMsg: "Birthday message",
+        prevJr: "Summary · JoinRole",
+        lblJrRole: "Auto-role on join",
+        lblJrBots: "Bot handling",
+        jrAll: "Everyone (including bots)",
+        jrHumans: "Humans only (ignore bots)",
+        unsavedTxt: "You have unsaved changes",
+        btnDiscard: "Discard",
+        btnSave: "Save changes"
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script src="/dashboard/shared.js"></script>
+  <script src="/dashboard/welcomes/welcomes.js"></script>
+</body>
+</html>

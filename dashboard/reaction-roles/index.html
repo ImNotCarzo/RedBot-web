@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaction Roles - RedBot Dashboard</title>
+  <meta name="description" content="Constructor visual de paneles de roles con botones e importación en lote para RedBot.">
+  <meta name="theme-color" content="#ff383d">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard/shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard" aria-current="page" data-keep-guild>Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="/vs">Comparativas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="studio-main">
+    <header class="studio-bar">
+      <div class="studio-crumbs">
+        <a href="/dashboard" class="studio-crumb-link" data-keep-guild data-i18n="crumbDash">Dashboard</a>
+        <span class="studio-crumb-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <span class="studio-title" data-i18n="crumbRr">Reaction Roles</span>
+      </div>
+      <div class="studio-bar-right">
+        <span class="studio-demo-note" id="demoModeNote">
+          <span class="studio-demo-dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">Modo demo</span>
+        </span>
+        <div class="studio-guild-controls" id="guildControls" hidden>
+          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
+          <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
+        </div>
+        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión</a>
+      </div>
+    </header>
+
+    <div class="studio-invite-banner" id="inviteBanner">
+      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para publicar paneles reales.</p>
+      <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot</a>
+    </div>
+
+    <div class="studio-subrow">
+      <div class="studio-subrow-copy">
+        <h1 data-i18n="rrHead">Constructor de Reaction Roles</h1>
+        <p data-i18n="rrSub">Crea o importa varios roles a la vez y publícalos en Discord con botones interactivos.</p>
+      </div>
+      <div class="studio-subrow-actions">
+        <button type="button" id="rrNewBtn" class="btn btn-secondary btn-sm" data-i18n="rrNew">+ Nuevo panel</button>
+        <button type="button" id="rrDeleteBtn" class="btn btn-secondary btn-sm" data-i18n="rrDelete">Eliminar panel</button>
+      </div>
+    </div>
+
+    <section class="studio-band">
+      <div class="chip-list" id="rrPanelList"></div>
+
+      <div class="studio-split">
+        <div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="rrPanelId" data-i18n="rrLblId">ID corto del panel</label>
+              <input type="text" id="rrPanelId" class="ctrl-input ctrl-mono" maxlength="32" placeholder="ej. juegos">
+            </div>
+            <div class="field">
+              <label for="rrMode" data-i18n="rrLblMode">Modo del panel</label>
+              <select id="rrMode" class="ctrl-select">
+                <option value="normal" data-i18n="rrModeNormal">Normal (poner y quitar)</option>
+                <option value="unique" data-i18n="rrModeUnique">Único (solo 1 del panel)</option>
+                <option value="verify" data-i18n="rrModeVerify">Verificación (solo poner)</option>
+                <option value="temp" data-i18n="rrModeTemp">Temporal (expira tras tiempo)</option>
+              </select>
+            </div>
+            <div class="field" id="rrDurationField" hidden>
+              <label for="rrDuration" data-i18n="rrLblDuration">Duración (si es temporal)</label>
+              <select id="rrDuration" class="ctrl-select">
+                <option value="1800000">30 minutos</option>
+                <option value="3600000">1 hora</option>
+                <option value="21600000">6 horas</option>
+                <option value="86400000">24 horas</option>
+                <option value="604800000">7 días</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rrChannel" data-i18n="rrLblChannel">Canal destino</label>
+              <select id="rrChannel" class="ctrl-select"></select>
+            </div>
+            <div class="field">
+              <label for="rrTitle" data-i18n="rrLblTitle">Título del panel</label>
+              <input type="text" id="rrTitle" class="ctrl-input" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="rrMessageId" data-i18n="rrLblMsgId">ID de mensaje a actualizar (opcional)</label>
+              <input type="text" id="rrMessageId" class="ctrl-input ctrl-mono" placeholder="ID existente opcional">
+            </div>
+            <div class="field full">
+              <label for="rrDescription" data-i18n="rrLblDesc">Descripción (opcional)</label>
+              <textarea id="rrDescription" class="ctrl-textarea" maxlength="2000"></textarea>
+            </div>
+          </div>
+
+          <div class="studio-band-head" style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);">
+            <div>
+              <h2 class="studio-band-title">
+                <span data-i18n="rrRolesTitle">Roles del panel</span>
+                <span class="num-tab">(<span id="rrCountNum">0</span>/25)</span>
+              </h2>
+            </div>
+            <div class="studio-bar-right">
+              <button type="button" id="rrAddRowBtn" class="btn btn-secondary btn-sm" data-i18n="rrAddRow">+ Añadir rol</button>
+              <button type="button" id="rrToggleBulkBtn" class="btn btn-secondary btn-sm" data-i18n="rrBulkToggle">Pegar roles en lote</button>
+            </div>
+          </div>
+
+          <div class="bulk-box" id="rrBulkBox" hidden>
+            <div class="field">
+              <label for="rrBulkText" data-i18n="rrBulkLabel">Un rol por línea (emoji | ID o nombre | etiqueta opcional)</label>
+              <textarea id="rrBulkText" class="ctrl-textarea ctrl-mono" rows="5" placeholder="🎯 | 1578648638765142129 | Shooters&#10;⚽ | 1578648666795806814 | Futbol"></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" id="rrApplyBulkBtn" class="btn btn-primary btn-sm" data-i18n="rrApplyBulk">Importar al panel</button>
+            </div>
+          </div>
+
+          <div class="rr-items" id="rrItems"></div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);">
+            <button type="button" id="rrSavePublishBtn" class="btn btn-primary" data-i18n="rrSavePublish">Guardar y publicar en Discord</button>
+            <button type="button" id="rrSaveOnlyBtn" class="btn btn-secondary" data-i18n="rrSaveOnly">Solo guardar</button>
+            <button type="button" id="rrCopyPrefixBtn" class="btn btn-secondary" data-i18n="rrCopyPrefix">Copiar comando .rr</button>
+          </div>
+          <div class="status-msg" id="rrStatus" role="status" aria-live="polite" style="margin-top:10px;"></div>
+        </div>
+
+        <aside class="studio-sticky">
+          <div class="dc-preview-pane">
+            <div class="dc-preview-header">
+              <span class="dc-preview-label" data-i18n="prevV2">Vista previa · Discord V2</span>
+            </div>
+            <div class="dc-msg-head">
+              <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
+              <div class="dc-author-line">
+                <span class="dc-author">RedBot</span>
+                <span class="dc-app-tag"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
+                <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
+              </div>
+            </div>
+            <div class="dc-v2-card" id="rrPreviewCard"></div>
+            <div id="rrSimRoles" style="margin-top:12px;font-size:0.8125rem;color:var(--dc-mute);"></div>
+            <p class="field-hint" style="margin-top:8px;" data-i18n="rrPrevNote">Haz clic en los botones de la vista previa para simular cómo se entregan o alternan los roles.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "Reaction Roles - RedBot",
+      en: {
+        crumbDash: "Dashboard",
+        crumbRr: "Reaction Roles",
+        demoBadge: "Demo mode",
+        reloadBtn: "Reload",
+        loginBtn: "Sign in",
+        botMissing: "RedBot is not in this server yet. Invite it to publish live panels.",
+        inviteGuildBtn: "Invite RedBot",
+        rrHead: "Reaction Roles Builder",
+        rrSub: "Create or bulk-import multiple roles at once and publish directly to Discord.",
+        rrNew: "+ New panel",
+        rrDelete: "Delete panel",
+        rrLblId: "Short panel ID",
+        rrLblMode: "Panel mode",
+        rrModeNormal: "Normal (toggle on/off)",
+        rrModeUnique: "Unique (only 1 per panel)",
+        rrModeVerify: "Verify (add only)",
+        rrModeTemp: "Temporary (expires over time)",
+        rrLblDuration: "Duration (if temporary)",
+        rrLblChannel: "Target channel",
+        rrLblTitle: "Panel title",
+        rrLblMsgId: "Message ID to edit (optional)",
+        rrLblDesc: "Description (optional)",
+        rrRolesTitle: "Panel roles",
+        rrAddRow: "+ Add role",
+        rrBulkToggle: "Paste bulk roles",
+        rrBulkLabel: "One role per line (emoji | ID or name | optional label)",
+        rrApplyBulk: "Import to panel",
+        rrSavePublish: "Save & publish to Discord",
+        rrSaveOnly: "Save only",
+        rrCopyPrefix: "Copy .rr command",
+        prevV2: "Preview · Discord V2",
+        dcTime: "Today at 12:00",
+        rrPrevNote: "Click the preview buttons to simulate how roles are granted or toggled."
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script src="/dashboard/shared.js"></script>
+  <script src="/dashboard/reaction-roles/reaction-roles.js"></script>
+</body>
+</html>

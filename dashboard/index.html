@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RedBot - Dashboard</title>
-  <meta name="description" content="Imagina un bot simple e intuitivo. Sin configuraciones complejas y operativo desde la primera instalación.">
+  <meta name="description" content="Constructores visuales para bienvenidas, reaction roles, tickets, embeds, AutoMod y ajustes de servidor en RedBot.">
   <meta name="theme-color" content="#ff383d">
   <link rel="canonical" href="https://redbot.me/dashboard">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -12,22 +12,43 @@
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta property="og:title" content="RedBot">
-  <meta property="og:description" content="Imagina un bot simple e intuitivo. Sin configuraciones complejas y operativo desde la primera instalación.">
+  <meta property="og:title" content="RedBot - Dashboard">
+  <meta property="og:description" content="Constructores visuales para configurar RedBot sin complicaciones.">
   <meta property="og:image" content="https://redbot.me/android-chrome-512x512.png">
   <meta property="og:url" content="https://redbot.me/dashboard">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="RedBot">
-  <meta name="twitter:description" content="Imagina un bot simple e intuitivo. Sin configuraciones complejas y operativo desde la primera instalación.">
+  <meta name="twitter:title" content="RedBot - Dashboard">
+  <meta name="twitter:description" content="Constructores visuales para configurar RedBot sin complicaciones.">
   <meta name="twitter:image" content="https://redbot.me/android-chrome-512x512.png">
   <meta name="robots" content="index, follow">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var tab = params.get('tab');
+        var map = {
+          'welcomes': '/dashboard/welcomes',
+          'reaction-roles': '/dashboard/reaction-roles',
+          'embeds': '/dashboard/embeds',
+          'automod': '/dashboard/automod',
+          'general': '/dashboard/server',
+          'server': '/dashboard/server'
+        };
+        if (tab && map[tab]) {
+          params.delete('tab');
+          var qs = params.toString();
+          window.location.replace(qs ? map[tab] + '?' + qs : map[tab]);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/dashboard/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/shared.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -48,596 +69,50 @@
     </ul>
   </nav>
 
-  <main id="contenido" class="dash-main">
-    <header class="dash-top-head">
-      <div>
-        <h1 data-i18n="title">Dashboard</h1>
-        <p data-i18n="subtitle">Configura paneles de roles, bienvenidas, embeds, AutoMod y ajustes del servidor con vista previa en vivo.</p>
+  <main id="contenido" class="studio-main hub-main">
+    <header class="studio-bar">
+      <div class="studio-crumbs">
+        <h1 class="studio-title" data-i18n="title">Dashboard</h1>
       </div>
-      <div class="dash-head-actions">
-        <span class="demo-mode-badge" id="demoModeBadge" data-i18n="demoBadge">Modo demo</span>
-        <a id="headTicketsLink" class="btn btn-secondary btn-sm" href="/tickets" data-i18n="openTicketsBtn">Panel de Tickets ↗</a>
+      <div class="studio-bar-right">
+        <span class="studio-demo-note" id="demoModeNote">
+          <span class="studio-demo-dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">Modo demo</span>
+        </span>
       </div>
     </header>
 
-    <section class="auth-bar" aria-label="Sesión y selección de servidor">
-      <div class="auth-left">
-        <img src="/android-chrome-192x192.png" alt="Discord" class="auth-avatar" id="userAvatar">
+    <section class="studio-auth-strip" aria-label="Cuenta y servidor">
+      <div class="studio-user-info">
+        <img src="/android-chrome-192x192.png" alt="Discord" class="studio-avatar" id="userAvatar">
         <div>
-          <div class="auth-user-name" id="userName" data-i18n="guestTitle">Conecta tu cuenta de Discord</div>
-          <div class="auth-user-sub" id="userSub" data-i18n="guestSub">Inicia sesión para cargar tus servidores o prueba los editores en modo demo.</div>
+          <div class="studio-user-name" id="userName" data-i18n="guestTitle">Conecta tu cuenta de Discord</div>
+          <div class="studio-user-sub" id="userSub" data-i18n="guestSub">Inicia sesión para cargar tus servidores o prueba los editores en modo demo.</div>
         </div>
       </div>
-      <div class="auth-right">
-        <div class="guild-select-wrap guild-controls-hidden" id="guildControls">
-          <select id="guildSelect" class="ctrl-select guild-select-field" aria-label="Seleccionar servidor"></select>
+      <div class="studio-bar-right">
+        <div class="studio-guild-controls" id="guildControls" hidden>
+          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
           <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
         </div>
-        <a id="loginBtn" class="btn btn-primary" href="#" data-i18n="loginBtn">Iniciar sesión con Discord</a>
+        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión con Discord</a>
       </div>
     </section>
 
-    <div class="invite-banner" id="inviteBanner">
-      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para configurar sus canales, roles y paneles.</p>
+    <div class="studio-invite-banner" id="inviteBanner">
+      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para cargar canales, roles y paneles reales.</p>
       <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot a este servidor</a>
     </div>
 
-    <!-- BARRA DE MÓDULOS -->
-    <div class="dash-module-nav" role="tablist" aria-label="Módulos del Dashboard">
-      <button type="button" class="module-tab-btn active" data-tab="overview" role="tab" aria-selected="true">
-        <span data-i18n="tabOverview">Resumen</span>
-      </button>
-      <button type="button" class="module-tab-btn" data-tab="reaction-roles" role="tab" aria-selected="false">
-        <span data-i18n="tabRr">Reaction Roles</span>
-        <span class="module-tab-count" id="navRrCount">0</span>
-      </button>
-      <button type="button" class="module-tab-btn" data-tab="welcomes" role="tab" aria-selected="false">
-        <span data-i18n="tabWelcomes">Bienvenidas</span>
-      </button>
-      <button type="button" class="module-tab-btn" data-tab="embeds" role="tab" aria-selected="false">
-        <span data-i18n="tabEmbeds">Embeds</span>
-        <span class="module-tab-count" id="navEmbedsCount">0</span>
-      </button>
-      <button type="button" class="module-tab-btn" data-tab="automod" role="tab" aria-selected="false">
-        <span data-i18n="tabAutomod">AutoMod</span>
-      </button>
-      <button type="button" class="module-tab-btn" data-tab="general" role="tab" aria-selected="false">
-        <span data-i18n="tabGeneral">Servidor</span>
-      </button>
-      <a id="tabTicketsLink" class="module-tab-btn" href="/tickets">
-        <span data-i18n="tabTickets">Tickets ↗</span>
-      </a>
-    </div>
-
-    <!-- TAB 0: RESUMEN -->
-    <section class="dash-panel" id="panel-overview">
-      <div class="overview-grid" id="overviewGrid"></div>
+    <section class="hub-section" aria-labelledby="hubBuildersHeading">
+      <h2 id="hubBuildersHeading" class="hub-section-title" data-i18n="secBuilders">Constructores de paneles</h2>
+      <div class="hub-grid" id="hubBuildersGrid"></div>
     </section>
 
-    <!-- TAB 1: REACTION ROLES -->
-    <section class="dash-panel" id="panel-reaction-roles" hidden>
-      <div class="split-grid">
-        <div>
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <div>
-                <h2 data-i18n="rrHead">Paneles de roles en un clic</h2>
-                <p data-i18n="rrSub">Crea o importa varios roles a la vez y publícalos en Discord al instante.</p>
-              </div>
-              <div class="panel-head-actions">
-                <button type="button" id="rrNewBtn" class="btn btn-secondary btn-sm" data-i18n="rrNew">+ Nuevo panel</button>
-                <button type="button" id="rrDeleteBtn" class="btn btn-secondary btn-sm" data-i18n="rrDelete">Eliminar</button>
-              </div>
-            </div>
-
-            <div class="chip-list" id="rrPanelList"></div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="rrPanelId" data-i18n="rrLblId">ID corto del panel</label>
-                <input type="text" id="rrPanelId" class="ctrl-input ctrl-mono" maxlength="32" placeholder="ej. juegos">
-              </div>
-              <div class="field">
-                <label for="rrMode" data-i18n="rrLblMode">Modo del panel</label>
-                <select id="rrMode" class="ctrl-select">
-                  <option value="normal" data-i18n="rrModeNormal">Normal (poner y quitar)</option>
-                  <option value="unique" data-i18n="rrModeUnique">Único (solo 1 del panel)</option>
-                  <option value="verify" data-i18n="rrModeVerify">Verificación (solo poner)</option>
-                  <option value="temp" data-i18n="rrModeTemp">Temporal (expira tras tiempo)</option>
-                </select>
-              </div>
-              <div class="field" id="rrDurationField" hidden>
-                <label for="rrDuration" data-i18n="rrLblDuration">Duración (si es temporal)</label>
-                <select id="rrDuration" class="ctrl-select">
-                  <option value="1800000">30 minutos</option>
-                  <option value="3600000">1 hora</option>
-                  <option value="21600000">6 horas</option>
-                  <option value="86400000">24 horas</option>
-                  <option value="604800000">7 días</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="rrChannel" data-i18n="rrLblChannel">Canal destino</label>
-                <select id="rrChannel" class="ctrl-select"></select>
-              </div>
-              <div class="field">
-                <label for="rrTitle" data-i18n="rrLblTitle">Título del panel</label>
-                <input type="text" id="rrTitle" class="ctrl-input" maxlength="200">
-              </div>
-              <div class="field">
-                <label for="rrMessageId" data-i18n="rrLblMsgId">ID de mensaje a actualizar (opcional)</label>
-                <input type="text" id="rrMessageId" class="ctrl-input ctrl-mono" placeholder="Opcional: ID existente">
-              </div>
-              <div class="field full">
-                <label for="rrDescription" data-i18n="rrLblDesc">Descripción (opcional)</label>
-                <textarea id="rrDescription" class="ctrl-textarea" maxlength="2000"></textarea>
-              </div>
-            </div>
-
-            <div class="role-rows-toolbar">
-              <span class="mono" style="font-size: var(--text-sm); color: var(--text-dim);">
-                <span data-i18n="rrRolesCount">Roles en este panel:</span> <strong id="rrCountNum">0</strong>/25
-              </span>
-              <div class="panel-head-actions">
-                <button type="button" id="rrAddRowBtn" class="btn btn-secondary btn-sm" data-i18n="rrAddRow">+ Añadir rol</button>
-                <button type="button" id="rrToggleBulkBtn" class="btn btn-secondary btn-sm" data-i18n="rrBulkToggle">Pegar roles en lote</button>
-              </div>
-            </div>
-
-            <div class="bulk-box" id="rrBulkBox">
-              <div class="field">
-                <label for="rrBulkText" data-i18n="rrBulkLabel">Pega un rol por línea (emoji | ID o nombre | etiqueta opcional)</label>
-                <textarea id="rrBulkText" class="ctrl-textarea ctrl-mono" rows="5" placeholder="🎯 | 1578648638765142129 | Shooters&#10;⚽ | 1578648666795806814 | Futbol&#10;⚡ | 1578648696525029476 | Pokemon&#10;📋 | 1578648773821866000 | Football Manager"></textarea>
-              </div>
-              <div class="bulk-actions">
-                <button type="button" id="rrApplyBulkBtn" class="btn btn-primary btn-sm" data-i18n="rrApplyBulk">Importar al panel</button>
-              </div>
-            </div>
-
-            <div class="rr-items" id="rrItems"></div>
-
-            <div class="actions-row">
-              <button type="button" id="rrSavePublishBtn" class="btn btn-primary" data-i18n="rrSavePublish">Guardar y publicar en Discord</button>
-              <button type="button" id="rrSaveOnlyBtn" class="btn btn-secondary" data-i18n="rrSaveOnly">Solo guardar</button>
-              <button type="button" id="rrCopyPrefixBtn" class="btn btn-secondary" data-i18n="rrCopyPrefix">Copiar comando .rr</button>
-            </div>
-            <div class="status-msg" id="rrStatus" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <aside class="preview-sticky" id="previewAside-reaction-roles">
-          <div class="preview-shell">
-            <div class="preview-top">
-              <span class="preview-label" data-i18n="prevV2">Vista previa · Discord V2</span>
-            </div>
-            <div class="dc-canvas">
-              <div class="dc-msg-head">
-                <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
-                <div class="dc-author-line">
-                  <span class="dc-author">RedBot</span>
-                  <span class="dc-app-tag"><svg class="dc-app-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
-                  <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
-                </div>
-              </div>
-              <div class="dc-v2-card" id="rrPreviewCard"></div>
-            </div>
-            <div class="sim-active-roles" id="rrSimRoles"></div>
-            <p class="preview-foot-note" data-i18n="rrPrevNote">Haz clic en los botones de la vista previa para simular cómo se entregan o alternan los roles.</p>
-          </div>
-        </aside>
-      </div>
+    <section class="hub-section" aria-labelledby="hubSystemHeading">
+      <h2 id="hubSystemHeading" class="hub-section-title" data-i18n="secSystem">Protección y servidor</h2>
+      <div class="hub-grid" id="hubSystemGrid"></div>
     </section>
-
-    <!-- TAB 2: BIENVENIDAS, AUTOROLE Y CUMPLEAÑOS -->
-    <section class="dash-panel" id="panel-welcomes" hidden>
-      <div class="split-grid">
-        <div>
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <div>
-                <h2 data-i18n="welHead">Bienvenidas, Despedidas, Autorole y Cumpleaños</h2>
-                <p data-i18n="welSub">Mensajes automáticos con variables de usuario, invitaciones y embeds.</p>
-              </div>
-              <div class="panel-head-actions">
-                <button type="button" id="welSaveBtn" class="btn btn-primary btn-sm" data-i18n="saveChanges">Guardar cambios</button>
-              </div>
-            </div>
-
-            <div class="toggle-grid">
-              <label class="toggle-item">
-                <span data-i18n="welToggle">Bienvenidas activas</span>
-                <input type="checkbox" id="welEnabled">
-              </label>
-              <label class="toggle-item">
-                <span data-i18n="welDmToggle">Enviar también por DM</span>
-                <input type="checkbox" id="welDmEnabled">
-              </label>
-              <label class="toggle-item">
-                <span data-i18n="byeToggle">Despedidas activas</span>
-                <input type="checkbox" id="byeEnabled">
-              </label>
-              <label class="toggle-item">
-                <span data-i18n="bdayToggle">Cumpleaños activos</span>
-                <input type="checkbox" id="bdayEnabled">
-              </label>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="welChannel" data-i18n="welLblCh">Canal de bienvenidas</label>
-                <select id="welChannel" class="ctrl-select"></select>
-              </div>
-              <div class="field">
-                <label for="welTemplate" data-i18n="welLblTpl">Plantilla Embed (opcional)</label>
-                <select id="welTemplate" class="ctrl-select"></select>
-              </div>
-              <div class="field full">
-                <label for="welMessage" data-i18n="welLblMsg">Mensaje de bienvenida</label>
-                <textarea id="welMessage" class="ctrl-textarea" maxlength="2000"></textarea>
-                <div class="var-chips" data-target="welMessage">
-                  <button type="button" class="var-chip">{user}</button>
-                  <button type="button" class="var-chip">{user.tag}</button>
-                  <button type="button" class="var-chip">{server}</button>
-                  <button type="button" class="var-chip">{memberCount}</button>
-                  <button type="button" class="var-chip">{inviter}</button>
-                  <button type="button" class="var-chip">{invites}</button>
-                </div>
-              </div>
-              <div class="field full" id="welDmField">
-                <label for="welDmMessage" data-i18n="welLblDm">Mensaje privado (DM) de bienvenida</label>
-                <textarea id="welDmMessage" class="ctrl-textarea" maxlength="2000"></textarea>
-              </div>
-
-              <div class="field">
-                <label for="byeChannel" data-i18n="byeLblCh">Canal de despedidas</label>
-                <select id="byeChannel" class="ctrl-select"></select>
-              </div>
-              <div class="field">
-                <label for="byeTemplate" data-i18n="byeLblTpl">Plantilla Embed despedida</label>
-                <select id="byeTemplate" class="ctrl-select"></select>
-              </div>
-              <div class="field full">
-                <label for="byeMessage" data-i18n="byeLblMsg">Mensaje de despedida</label>
-                <textarea id="byeMessage" class="ctrl-textarea" maxlength="2000"></textarea>
-              </div>
-
-              <div class="field">
-                <label for="jrRole" data-i18n="jrLblRole">Autorole al entrar (JoinRole)</label>
-                <select id="jrRole" class="ctrl-select"></select>
-              </div>
-              <div class="field">
-                <label for="jrIgnoreBots" data-i18n="jrLblBots">Comportamiento con bots</label>
-                <select id="jrIgnoreBots" class="ctrl-select">
-                  <option value="false" data-i18n="jrIncludeBots">Asignar a todos (incluye bots)</option>
-                  <option value="true" data-i18n="jrSkipBots">Solo humanos (ignorar bots)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="bdayChannel" data-i18n="bdayLblCh">Canal de cumpleaños</label>
-                <select id="bdayChannel" class="ctrl-select"></select>
-              </div>
-              <div class="field">
-                <label for="bdayRole" data-i18n="bdayLblRole">Rol temporal 24h de cumpleaños</label>
-                <select id="bdayRole" class="ctrl-select"></select>
-              </div>
-              <div class="field full">
-                <label for="bdayMessage" data-i18n="bdayLblMsg">Mensaje de cumpleaños ({age} = edad opcional)</label>
-                <textarea id="bdayMessage" class="ctrl-textarea" maxlength="1000"></textarea>
-              </div>
-            </div>
-            <div class="status-msg" id="welStatus" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <aside class="preview-sticky" id="previewAside-welcomes">
-          <div class="preview-shell">
-            <div class="preview-top">
-              <span class="preview-label" data-i18n="prevMsg">Vista previa · Discord</span>
-              <div class="preview-tabs">
-                <button type="button" class="preview-tab active" data-wel-prev="welcome" data-i18n="welPrevW">Bienvenida</button>
-                <button type="button" class="preview-tab" data-wel-prev="goodbye" data-i18n="welPrevG">Despedida</button>
-                <button type="button" class="preview-tab" data-wel-prev="dm">DM</button>
-                <button type="button" class="preview-tab" data-wel-prev="birthday" data-i18n="welPrevB">Cumpleaños</button>
-              </div>
-            </div>
-            <div class="dc-canvas">
-              <div class="dc-msg-head">
-                <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
-                <div class="dc-author-line">
-                  <span class="dc-author">RedBot</span>
-                  <span class="dc-app-tag"><svg class="dc-app-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
-                  <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
-                </div>
-              </div>
-              <div id="welPreviewContent"></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- TAB 3: PLANTILLAS EMBED -->
-    <section class="dash-panel" id="panel-embeds" hidden>
-      <div class="split-grid">
-        <div>
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <div>
-                <h2 data-i18n="embHead">Editor visual de Embeds</h2>
-                <p data-i18n="embSub">Diseña plantillas reutilizables para anuncios, reglas, comandos custom o bienvenidas.</p>
-              </div>
-              <div class="panel-head-actions">
-                <button type="button" id="embNewBtn" class="btn btn-secondary btn-sm" data-i18n="embNew">+ Nueva plantilla</button>
-                <button type="button" id="embDeleteBtn" class="btn btn-secondary btn-sm" data-i18n="rrDelete">Eliminar</button>
-              </div>
-            </div>
-
-            <div class="chip-list" id="embList"></div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="embName" data-i18n="embLblName">Nombre clave</label>
-                <input type="text" id="embName" class="ctrl-input ctrl-mono" maxlength="64" placeholder="ej. bienvenida">
-              </div>
-              <div class="field">
-                <label for="embColorHex" data-i18n="embLblColor">Color lateral</label>
-                <div class="ctrl-color-row">
-                  <input type="color" id="embColorPicker" class="ctrl-color-swatch" value="#ff383d">
-                  <input type="text" id="embColorHex" class="ctrl-input ctrl-mono" maxlength="7" value="#ff383d">
-                </div>
-              </div>
-              <div class="field">
-                <label for="embAuthor" data-i18n="embLblAuthor">Autor (arriba)</label>
-                <input type="text" id="embAuthor" class="ctrl-input" maxlength="256">
-              </div>
-              <div class="field">
-                <label for="embTitle" data-i18n="embLblTitle">Título</label>
-                <input type="text" id="embTitle" class="ctrl-input" maxlength="256">
-              </div>
-              <div class="field full">
-                <label for="embDescription" data-i18n="embLblDesc">Descripción</label>
-                <textarea id="embDescription" class="ctrl-textarea" rows="5" maxlength="4000"></textarea>
-                <div class="var-chips" data-target="embDescription">
-                  <button type="button" class="var-chip">{user}</button>
-                  <button type="button" class="var-chip">{server}</button>
-                  <button type="button" class="var-chip">{memberCount}</button>
-                  <button type="button" class="var-chip">{date}</button>
-                </div>
-              </div>
-              <div class="field">
-                <label for="embThumb" data-i18n="embLblThumb">URL de miniatura (thumbnail)</label>
-                <input type="text" id="embThumb" class="ctrl-input ctrl-mono" placeholder="https://... o {user.avatar}">
-              </div>
-              <div class="field">
-                <label for="embImage" data-i18n="embLblImage">URL de imagen grande</label>
-                <input type="text" id="embImage" class="ctrl-input ctrl-mono" placeholder="https://...">
-              </div>
-              <div class="field full">
-                <label for="embFooter" data-i18n="embLblFooter">Pie de página (footer)</label>
-                <input type="text" id="embFooter" class="ctrl-input" maxlength="2048">
-              </div>
-              <div class="field full">
-                <label for="embSendChannel" data-i18n="embLblSendCh">Enviar este embed ahora a un canal (opcional)</label>
-                <select id="embSendChannel" class="ctrl-select"></select>
-              </div>
-            </div>
-
-            <div class="actions-row">
-              <button type="button" id="embSaveBtn" class="btn btn-primary" data-i18n="embSave">Guardar plantilla</button>
-              <button type="button" id="embSendBtn" class="btn btn-secondary" data-i18n="embSend">Guardar y enviar al canal</button>
-            </div>
-            <div class="status-msg" id="embStatus" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <aside class="preview-sticky" id="previewAside-embeds">
-          <div class="preview-shell">
-            <div class="preview-top">
-              <span class="preview-label" data-i18n="prevEmbed">Vista previa · Discord Embed</span>
-            </div>
-            <div class="dc-canvas">
-              <div class="dc-msg-head">
-                <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
-                <div class="dc-author-line">
-                  <span class="dc-author">RedBot</span>
-                  <span class="dc-app-tag"><svg class="dc-app-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
-                  <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
-                </div>
-              </div>
-              <div id="embPreviewBox"></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- TAB 4: AUTOMOD -->
-    <section class="dash-panel" id="panel-automod" hidden>
-      <div class="split-grid">
-        <div>
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <div>
-                <h2 data-i18n="amHead">Moderación automática (AutoMod)</h2>
-                <p data-i18n="amSub">Activa filtros de mensajes en tiempo real y personaliza la sanción.</p>
-              </div>
-              <div class="panel-head-actions">
-                <button type="button" id="amSaveBtn" class="btn btn-primary btn-sm" data-i18n="saveChanges">Guardar cambios</button>
-              </div>
-            </div>
-
-            <div class="toggle-grid">
-              <label class="toggle-item"><span data-i18n="amMaster">AutoMod activo</span><input type="checkbox" id="amEnabled"></label>
-              <label class="toggle-item"><span>Anti-Spam</span><input type="checkbox" id="amSpam"></label>
-              <label class="toggle-item"><span>Anti-Links</span><input type="checkbox" id="amLinks"></label>
-              <label class="toggle-item"><span>Anti-Invites</span><input type="checkbox" id="amInvites"></label>
-              <label class="toggle-item"><span data-i18n="amCaps">Anti-Mayúsculas</span><input type="checkbox" id="amCaps"></label>
-              <label class="toggle-item"><span data-i18n="amMentions">Anti-Menciones</span><input type="checkbox" id="amMentions"></label>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="amAction" data-i18n="amLblAction">Acción al detectar infracción</label>
-                <select id="amAction" class="ctrl-select">
-                  <option value="delete" data-i18n="amActDelete">Solo borrar mensaje</option>
-                  <option value="warn" data-i18n="amActWarn">Borrar + Advertir (Warn)</option>
-                  <option value="mute" data-i18n="amActMute">Borrar + Silenciar (Mute)</option>
-                  <option value="kick" data-i18n="amActKick">Borrar + Expulsar (Kick)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="amMuteMs" data-i18n="amLblMute">Duración del Mute (si aplica)</label>
-                <select id="amMuteMs" class="ctrl-select">
-                  <option value="300000">5 minutos</option>
-                  <option value="600000">10 minutos</option>
-                  <option value="1800000">30 minutos</option>
-                  <option value="3600000">1 hora</option>
-                  <option value="86400000">24 horas</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="amWords" data-i18n="amLblWords">Palabras bloqueadas (separadas por coma)</label>
-                <input type="text" id="amWords" class="ctrl-input" placeholder="ej. scam, nitro gratis, estafa">
-              </div>
-              <div class="field full">
-                <label for="amCustomMsg" data-i18n="amLblCustomMsg">Mensaje personalizado de aviso (opcional)</label>
-                <input type="text" id="amCustomMsg" class="ctrl-input" maxlength="400" placeholder="{user}, ese mensaje rompe las reglas del servidor.">
-              </div>
-              <div class="field">
-                <label for="amIgnoredChannels" data-i18n="amLblIgnCh">Canales ignorados (Ctrl/Cmd + clic)</label>
-                <select id="amIgnoredChannels" class="ctrl-select" multiple size="5"></select>
-              </div>
-              <div class="field">
-                <label for="amIgnoredRoles" data-i18n="amLblIgnRole">Roles inmunes (Ctrl/Cmd + clic)</label>
-                <select id="amIgnoredRoles" class="ctrl-select" multiple size="5"></select>
-              </div>
-            </div>
-            <div class="status-msg" id="amStatus" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <aside class="preview-sticky" id="previewAside-automod">
-          <div class="preview-shell">
-            <div class="preview-top">
-              <span class="preview-label" data-i18n="prevAm">Vista previa · Alerta AutoMod</span>
-            </div>
-            <div class="dc-canvas">
-              <div class="dc-msg-head">
-                <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
-                <div class="dc-author-line">
-                  <span class="dc-author">RedBot</span>
-                  <span class="dc-app-tag"><svg class="dc-app-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
-                  <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
-                </div>
-              </div>
-              <div id="amPreviewCard"></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- TAB 5: AJUSTES GENERALES DEL SERVIDOR -->
-    <section class="dash-panel" id="panel-general" hidden>
-      <div class="split-grid">
-        <div>
-          <div class="panel-card">
-            <div class="panel-card-head">
-              <div>
-                <h2 data-i18n="genHead">Ajustes generales del servidor</h2>
-                <p data-i18n="genSub">Prefijo, idioma, logs, Drama Watcher, límite de warns y contexto para la IA.</p>
-              </div>
-              <div class="panel-head-actions">
-                <button type="button" id="genSaveBtn" class="btn btn-primary btn-sm" data-i18n="saveChanges">Guardar cambios</button>
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="genPrefix" data-i18n="genLblPrefix">Prefijo del bot</label>
-                <input type="text" id="genPrefix" class="ctrl-input ctrl-mono" maxlength="3" placeholder=".">
-              </div>
-              <div class="field">
-                <label for="genLang" data-i18n="genLblLang">Idioma del servidor</label>
-                <select id="genLang" class="ctrl-select">
-                  <option value="es">Español (es)</option>
-                  <option value="en">English (en)</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="genBotColorHex" data-i18n="genLblColor">Color del bot (custombot)</label>
-                <div class="ctrl-color-row">
-                  <input type="color" id="genBotColorPicker" class="ctrl-color-swatch" value="#ff383d">
-                  <input type="text" id="genBotColorHex" class="ctrl-input ctrl-mono" maxlength="7" placeholder="#ff383d">
-                  <button type="button" id="genBotColorReset" class="btn btn-secondary btn-sm" data-i18n="genColorReset">Por defecto</button>
-                </div>
-              </div>
-              <div class="field">
-                <label for="genLogChannel" data-i18n="genLblLogs">Canal general de logs</label>
-                <select id="genLogChannel" class="ctrl-select"></select>
-              </div>
-              <div class="field">
-                <label for="genDramaChannel" data-i18n="genLblDrama">Canal de Drama Watcher</label>
-                <select id="genDramaChannel" class="ctrl-select"></select>
-              </div>
-              <div class="field">
-                <label for="genWarnThreshold" data-i18n="genLblWarnTh">Auto-mute por warns (0 = off)</label>
-                <input type="number" id="genWarnThreshold" class="ctrl-input" min="0" max="50" value="0">
-              </div>
-              <div class="field">
-                <label for="genWarnMuteMs" data-i18n="genLblWarnMs">Duración del auto-mute</label>
-                <select id="genWarnMuteMs" class="ctrl-select">
-                  <option value="300000">5 minutos</option>
-                  <option value="600000">10 minutos</option>
-                  <option value="1800000">30 minutos</option>
-                  <option value="3600000">1 hora</option>
-                  <option value="86400000">24 horas</option>
-                </select>
-              </div>
-              <div class="field full">
-                <label for="genAiContext">
-                  <span data-i18n="genLblAiCtx">Contexto / FAQ del servidor para la IA</span>
-                  <span id="genAiCounter" class="mono">0/1000</span>
-                </label>
-                <textarea id="genAiContext" class="ctrl-textarea" maxlength="1000" placeholder="Reglas del servidor, temática, links oficiales..."></textarea>
-              </div>
-              <div class="field full">
-                <label class="toggle-item">
-                  <span data-i18n="genVoiceStatus">Estado dinámico automático en canales de voz (actividad/juego)</span>
-                  <input type="checkbox" id="genVoiceAutoStatus">
-                </label>
-              </div>
-            </div>
-            <div class="status-msg" id="genStatus" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <aside class="preview-sticky" id="previewAside-general">
-          <div class="preview-shell">
-            <div class="preview-top">
-              <span class="preview-label" data-i18n="prevSetup">Vista previa · /server setup</span>
-            </div>
-            <div class="dc-canvas">
-              <div class="dc-msg-head">
-                <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
-                <div class="dc-author-line">
-                  <span class="dc-author">RedBot</span>
-                  <span class="dc-app-tag"><svg class="dc-app-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
-                  <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
-                </div>
-              </div>
-              <div class="dc-v2-card" id="genPreviewCard"></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <div class="mobile-preview-bar" id="mobilePreviewBar" hidden>
-      <span style="font-size: var(--text-sm); color: var(--text-dim);" data-i18n="mobPrevTxt">Vista previa en vivo</span>
-      <button type="button" id="jumpPreviewBtn" class="btn btn-primary btn-sm" data-i18n="mobPrevBtn">Ver vista previa</button>
-    </div>
   </main>
 
   <footer>
@@ -672,123 +147,20 @@
       titleEn: "RedBot - Dashboard",
       en: {
         title: "Dashboard",
-        subtitle: "Configure role panels, welcomes, embeds, AutoMod, and server settings with live previews.",
         demoBadge: "Demo mode",
-        openTicketsBtn: "Tickets Panel ↗",
         guestTitle: "Connect your Discord account",
-        guestSub: "Sign in to load your servers or test the builders in demo mode.",
+        guestSub: "Sign in to load your servers or explore every studio in demo mode.",
         reloadBtn: "Reload",
         loginBtn: "Sign in with Discord",
-        botMissing: "RedBot is not in this server yet. Invite it to read channels, roles, and publish panels.",
+        botMissing: "RedBot is not in this server yet. Invite it to load channels, roles, and live panels.",
         inviteGuildBtn: "Invite RedBot to this server",
-        tabOverview: "Overview",
-        tabRr: "Reaction Roles",
-        tabWelcomes: "Welcomes",
-        tabEmbeds: "Embeds",
-        tabAutomod: "AutoMod",
-        tabGeneral: "Server",
-        tabTickets: "Tickets ↗",
-        rrHead: "One-click role panels",
-        rrSub: "Create or paste multiple roles at once and publish straight to Discord.",
-        rrNew: "+ New panel",
-        rrDelete: "Delete",
-        rrLblId: "Short panel ID",
-        rrLblMode: "Panel mode",
-        rrModeNormal: "Normal (toggle on/off)",
-        rrModeUnique: "Unique (only 1 per panel)",
-        rrModeVerify: "Verify (add only)",
-        rrModeTemp: "Temporary (expires over time)",
-        rrLblDuration: "Duration (if temporary)",
-        rrLblChannel: "Target channel",
-        rrLblTitle: "Panel title",
-        rrLblMsgId: "Message ID to edit (optional)",
-        rrLblDesc: "Description (optional)",
-        rrRolesCount: "Roles in this panel:",
-        rrAddRow: "+ Add role",
-        rrBulkToggle: "Paste bulk roles",
-        rrBulkLabel: "Paste one role per line (emoji | ID or name | optional label)",
-        rrApplyBulk: "Import to panel",
-        rrSavePublish: "Save & publish to Discord",
-        rrSaveOnly: "Save only",
-        rrCopyPrefix: "Copy .rr command",
-        prevV2: "Preview · Discord V2",
-        prevMsg: "Preview · Discord",
-        prevEmbed: "Preview · Discord Embed",
-        prevAm: "Preview · AutoMod Alert",
-        prevSetup: "Preview · /server setup",
-        dcTime: "Today at 12:00",
-        rrPrevNote: "Click the preview buttons to simulate how roles are granted or toggled.",
-        saveChanges: "Save changes",
-        welHead: "Welcomes, Goodbyes, Autorole & Birthdays",
-        welSub: "Automated messages with user tags, invite counts, and embeds.",
-        welToggle: "Welcomes enabled",
-        welDmToggle: "Also send via DM",
-        byeToggle: "Goodbyes enabled",
-        bdayToggle: "Birthdays enabled",
-        welLblCh: "Welcome channel",
-        welLblTpl: "Embed template (optional)",
-        welLblMsg: "Welcome message",
-        welLblDm: "Welcome DM message",
-        byeLblCh: "Goodbye channel",
-        byeLblTpl: "Goodbye Embed template",
-        byeLblMsg: "Goodbye message",
-        jrLblRole: "Join autorole (JoinRole)",
-        jrLblBots: "Bot handling",
-        jrIncludeBots: "Assign to everyone (including bots)",
-        jrSkipBots: "Humans only (ignore bots)",
-        bdayLblCh: "Birthday channel",
-        bdayLblRole: "24h birthday role",
-        bdayLblMsg: "Birthday message ({age} = optional age)",
-        welPrevW: "Welcome",
-        welPrevG: "Goodbye",
-        welPrevB: "Birthday",
-        embHead: "Visual Embed Builder",
-        embSub: "Design reusable templates for announcements, rules, custom commands, or welcomes.",
-        embNew: "+ New template",
-        embLblName: "Template key name",
-        embLblColor: "Accent color",
-        embLblAuthor: "Author (top)",
-        embLblTitle: "Title",
-        embLblDesc: "Description",
-        embLblThumb: "Thumbnail URL",
-        embLblImage: "Banner image URL",
-        embLblFooter: "Footer text",
-        embLblSendCh: "Send this embed to a channel (optional)",
-        embSave: "Save template",
-        embSend: "Save & send to channel",
-        amHead: "Automatic Moderation (AutoMod)",
-        amSub: "Enable real-time message filters and configure punishments.",
-        amMaster: "AutoMod enabled",
-        amCaps: "Anti-Caps",
-        amMentions: "Anti-Mentions",
-        amLblAction: "Action on violation",
-        amActDelete: "Delete message only",
-        amActWarn: "Delete + Warn",
-        amActMute: "Delete + Mute",
-        amActKick: "Delete + Kick",
-        amLblMute: "Mute duration (if applicable)",
-        amLblWords: "Blocked words (comma separated)",
-        amLblCustomMsg: "Custom warning message (optional)",
-        amLblIgnCh: "Ignored channels (Ctrl/Cmd + click)",
-        amLblIgnRole: "Immune roles (Ctrl/Cmd + click)",
-        genHead: "General Server Settings",
-        genSub: "Prefix, language, audit logs, Drama Watcher, warn threshold, and AI context.",
-        genLblPrefix: "Bot prefix",
-        genLblLang: "Server language",
-        genLblColor: "Bot accent color (custombot)",
-        genColorReset: "Reset default",
-        genLblLogs: "General logs channel",
-        genLblDrama: "Drama Watcher channel",
-        genLblWarnTh: "Auto-mute warn threshold (0 = off)",
-        genLblWarnMs: "Auto-mute duration",
-        genLblAiCtx: "Server AI Context / FAQ",
-        genVoiceStatus: "Dynamic voice channel status (game/activity)",
-        mobPrevTxt: "Live preview",
-        mobPrevBtn: "View preview"
+        secBuilders: "Panel builders",
+        secSystem: "Protection & server"
       }
     };
   </script>
   <script src="/main.js"></script>
-  <script src="/dashboard/dashboard.js"></script>
+  <script src="/dashboard/shared.js"></script>
+  <script src="/dashboard/hub.js"></script>
 </body>
 </html>

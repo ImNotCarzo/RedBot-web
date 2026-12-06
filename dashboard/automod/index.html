@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoMod - RedBot Dashboard</title>
+  <meta name="description" content="Configura filtros de AutoMod, sanciones y canales/roles exentos en RedBot.">
+  <meta name="theme-color" content="#ff383d">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard/shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard" aria-current="page" data-keep-guild>Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="/vs">Comparativas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="studio-main">
+    <header class="studio-bar">
+      <div class="studio-crumbs">
+        <a href="/dashboard" class="studio-crumb-link" data-keep-guild data-i18n="crumbDash">Dashboard</a>
+        <span class="studio-crumb-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <span class="studio-title">AutoMod</span>
+      </div>
+      <div class="studio-bar-right">
+        <span class="studio-demo-note" id="demoModeNote">
+          <span class="studio-demo-dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">Modo demo</span>
+        </span>
+        <div class="studio-guild-controls" id="guildControls" hidden>
+          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
+          <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
+        </div>
+        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión</a>
+      </div>
+    </header>
+
+    <div class="studio-invite-banner" id="inviteBanner">
+      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para activar AutoMod.</p>
+      <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot</a>
+    </div>
+
+    <div class="studio-subrow">
+      <div class="studio-subrow-copy">
+        <h1 data-i18n="amHead">Moderación Automática</h1>
+        <p data-i18n="amSub">Activa filtros de mensajes en tiempo real, define sanciones y excluye canales o roles.</p>
+      </div>
+      <div class="studio-subrow-actions">
+        <label class="sw">
+          <input type="checkbox" id="amEnabled">
+          <span class="sw-track"><span class="sw-thumb"></span></span>
+          <span class="sw-label" data-i18n="amMaster">AutoMod activo</span>
+        </label>
+      </div>
+    </div>
+
+    <section class="studio-band">
+      <div class="studio-split">
+        <div>
+          <h2 class="studio-band-title" style="margin-bottom:12px;" data-i18n="amFiltersHead">Filtros activos</h2>
+          <div class="switch-grid-2" style="margin-bottom: 22px;">
+            <label class="sw-row-card">
+              <div class="sw-row-text">
+                <span class="sw-row-title">Anti-Spam</span>
+                <span class="sw-row-sub" data-i18n="amSpamSub">Mensajes repetidos en ráfaga</span>
+              </div>
+              <span class="sw"><input type="checkbox" id="amSpam"><span class="sw-track"><span class="sw-thumb"></span></span></span>
+            </label>
+            <label class="sw-row-card">
+              <div class="sw-row-text">
+                <span class="sw-row-title">Anti-Links</span>
+                <span class="sw-row-sub" data-i18n="amLinksSub">Enlaces http/https externos</span>
+              </div>
+              <span class="sw"><input type="checkbox" id="amLinks"><span class="sw-track"><span class="sw-thumb"></span></span></span>
+            </label>
+            <label class="sw-row-card">
+              <div class="sw-row-text">
+                <span class="sw-row-title">Anti-Invites</span>
+                <span class="sw-row-sub" data-i18n="amInvSub">Invitaciones a otros Discord</span>
+              </div>
+              <span class="sw"><input type="checkbox" id="amInvites"><span class="sw-track"><span class="sw-thumb"></span></span></span>
+            </label>
+            <label class="sw-row-card">
+              <div class="sw-row-text">
+                <span class="sw-row-title" data-i18n="amCaps">Anti-Mayúsculas</span>
+                <span class="sw-row-sub" data-i18n="amCapsSub">Exceso de mayúsculas sostenidas</span>
+              </div>
+              <span class="sw"><input type="checkbox" id="amCaps"><span class="sw-track"><span class="sw-thumb"></span></span></span>
+            </label>
+            <label class="sw-row-card">
+              <div class="sw-row-text">
+                <span class="sw-row-title" data-i18n="amMentions">Anti-Menciones</span>
+                <span class="sw-row-sub" data-i18n="amMentSub">Menciones masivas (≥5)</span>
+              </div>
+              <span class="sw"><input type="checkbox" id="amMentions"><span class="sw-track"><span class="sw-thumb"></span></span></span>
+            </label>
+          </div>
+
+          <h2 class="studio-band-title" style="margin-bottom:12px;" data-i18n="amPunishHead">Sanción y exclusiones</h2>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="amAction" data-i18n="amLblAction">Acción al detectar infracción</label>
+              <select id="amAction" class="ctrl-select">
+                <option value="delete" data-i18n="amActDelete">Solo borrar mensaje</option>
+                <option value="warn" data-i18n="amActWarn">Borrar + Advertir (Warn)</option>
+                <option value="mute" data-i18n="amActMute">Borrar + Silenciar (Mute)</option>
+                <option value="kick" data-i18n="amActKick">Borrar + Expulsar (Kick)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="amMuteMs" data-i18n="amLblMute">Duración del Mute</label>
+              <select id="amMuteMs" class="ctrl-select">
+                <option value="300000">5 minutos</option>
+                <option value="600000">10 minutos</option>
+                <option value="1800000">30 minutos</option>
+                <option value="3600000">1 hora</option>
+                <option value="86400000">24 horas</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="amWords" data-i18n="amLblWords">Palabras bloqueadas (separadas por coma)</label>
+              <input type="text" id="amWords" class="ctrl-input" placeholder="ej. scam, nitro gratis, estafa">
+            </div>
+            <div class="field full">
+              <label for="amCustomMsg" data-i18n="amLblCustomMsg">Mensaje personalizado de aviso (opcional)</label>
+              <input type="text" id="amCustomMsg" class="ctrl-input" maxlength="400" placeholder="{user}, ese mensaje rompe las reglas del servidor.">
+            </div>
+            <div class="field">
+              <label for="amIgnoredChannels" data-i18n="amLblIgnCh">Canales ignorados (Ctrl/Cmd + clic)</label>
+              <select id="amIgnoredChannels" class="ctrl-select" multiple size="5"></select>
+            </div>
+            <div class="field">
+              <label for="amIgnoredRoles" data-i18n="amLblIgnRole">Roles inmunes (Ctrl/Cmd + clic)</label>
+              <select id="amIgnoredRoles" class="ctrl-select" multiple size="5"></select>
+            </div>
+          </div>
+        </div>
+
+        <aside class="studio-sticky">
+          <div class="dc-preview-pane">
+            <div class="dc-preview-header">
+              <span class="dc-preview-label" data-i18n="prevAm">Vista previa · Aviso AutoMod</span>
+            </div>
+            <div class="dc-msg-head">
+              <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
+              <div class="dc-author-line">
+                <span class="dc-author">RedBot</span>
+                <span class="dc-app-tag"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
+                <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
+              </div>
+            </div>
+            <div id="amPreviewBody"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="save-dock" id="saveDock" role="region" aria-label="Cambios pendientes">
+    <div class="save-dock-msg">
+      <span class="save-dock-dot" aria-hidden="true"></span>
+      <span data-i18n="unsavedTxt">Tienes cambios sin guardar</span>
+    </div>
+    <div class="status-msg" id="amStatus" role="status" aria-live="polite"></div>
+    <div class="save-dock-actions">
+      <button type="button" id="dockDiscardBtn" class="btn btn-secondary btn-sm" data-i18n="btnDiscard">Descartar</button>
+      <button type="button" id="dockSaveBtn" class="btn btn-primary btn-sm" data-i18n="btnSave">Guardar cambios</button>
+    </div>
+  </div>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "AutoMod - RedBot",
+      en: {
+        crumbDash: "Dashboard",
+        demoBadge: "Demo mode",
+        reloadBtn: "Reload",
+        loginBtn: "Sign in",
+        botMissing: "RedBot is not in this server yet. Invite it to enable AutoMod.",
+        inviteGuildBtn: "Invite RedBot",
+        amHead: "Automatic Moderation",
+        amSub: "Enable real-time message filters, punishments, and channel/role exemptions.",
+        amMaster: "AutoMod enabled",
+        amFiltersHead: "Active filters",
+        amSpamSub: "Rapid repeated messages",
+        amLinksSub: "External http/https links",
+        amInvSub: "Discord server invites",
+        amCaps: "Anti-Caps",
+        amCapsSub: "Excessive uppercase letters",
+        amMentions: "Anti-Mentions",
+        amMentSub: "Mass mentions (≥5)",
+        amPunishHead: "Punishment & exemptions",
+        amLblAction: "Action on violation",
+        amActDelete: "Delete message only",
+        amActWarn: "Delete + Warn",
+        amActMute: "Delete + Mute",
+        amActKick: "Delete + Kick",
+        amLblMute: "Mute duration",
+        amLblWords: "Blocked words (comma separated)",
+        amLblCustomMsg: "Custom warning message (optional)",
+        amLblIgnCh: "Ignored channels (Ctrl/Cmd + click)",
+        amLblIgnRole: "Immune roles (Ctrl/Cmd + click)",
+        prevAm: "Preview · AutoMod Alert",
+        dcTime: "Today at 12:00",
+        unsavedTxt: "You have unsaved changes",
+        btnDiscard: "Discard",
+        btnSave: "Save changes"
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script src="/dashboard/shared.js"></script>
+  <script src="/dashboard/automod/automod.js"></script>
+</body>
+</html>

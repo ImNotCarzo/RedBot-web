@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajustes del Servidor - RedBot Dashboard</title>
+  <meta name="description" content="Configura prefijo, idioma, color del bot (custombot), canal de logs, Drama Watcher y contexto IA.">
+  <meta name="theme-color" content="#ff383d">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard/shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard" aria-current="page" data-keep-guild>Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="/vs">Comparativas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="studio-main">
+    <header class="studio-bar">
+      <div class="studio-crumbs">
+        <a href="/dashboard" class="studio-crumb-link" data-keep-guild data-i18n="crumbDash">Dashboard</a>
+        <span class="studio-crumb-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <span class="studio-title" data-i18n="crumbSrv">Servidor</span>
+      </div>
+      <div class="studio-bar-right">
+        <span class="studio-demo-note" id="demoModeNote">
+          <span class="studio-demo-dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">Modo demo</span>
+        </span>
+        <div class="studio-guild-controls" id="guildControls" hidden>
+          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
+          <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
+        </div>
+        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión</a>
+      </div>
+    </header>
+
+    <div class="studio-invite-banner" id="inviteBanner">
+      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para guardar ajustes reales.</p>
+      <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot</a>
+    </div>
+
+    <div class="studio-subrow">
+      <div class="studio-subrow-copy">
+        <h1 data-i18n="genHead">Ajustes del Servidor</h1>
+        <p data-i18n="genSub">Personaliza identidad, color de acento global (custombot), logs, advertencias y contexto IA.</p>
+      </div>
+    </div>
+
+    <section class="studio-band">
+      <div class="studio-split">
+        <div>
+          <h2 class="studio-band-title" style="margin-bottom:12px;" data-i18n="secIdentity">Identidad del bot</h2>
+          <div class="form-grid-2" style="margin-bottom: 24px;">
+            <div class="field">
+              <label for="genPrefix" data-i18n="genLblPrefix">Prefijo del bot</label>
+              <input type="text" id="genPrefix" class="ctrl-input ctrl-mono" maxlength="3" placeholder=".">
+            </div>
+            <div class="field">
+              <label for="genLang" data-i18n="genLblLang">Idioma del servidor</label>
+              <select id="genLang" class="ctrl-select">
+                <option value="es">Español (es)</option>
+                <option value="en">English (en)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="genBotColorHex" data-i18n="genLblColor">Color del bot (custombot)</label>
+              <div class="swatch-row" id="botColorSwatches" style="margin-bottom: 8px;"></div>
+              <div class="color-pair">
+                <input type="color" id="genBotColorPicker" class="color-picker-btn" value="#ff383d">
+                <input type="text" id="genBotColorHex" class="ctrl-input ctrl-mono" maxlength="7" placeholder="#ff383d">
+                <button type="button" id="genBotColorReset" class="btn btn-secondary btn-sm" data-i18n="genColorReset">Por defecto</button>
+              </div>
+              <span class="field-hint" data-i18n="genColorHint">Reemplaza el rojo por defecto en las tarjetas y embeds de RedBot en este servidor.</span>
+            </div>
+          </div>
+
+          <h2 class="studio-band-title" style="margin-bottom:12px;padding-top:18px;border-top:1px solid var(--line);" data-i18n="secMod">Logs y moderación</h2>
+          <div class="form-grid-2" style="margin-bottom: 24px;">
+            <div class="field">
+              <label for="genLogChannel" data-i18n="genLblLogs">Canal general de logs</label>
+              <select id="genLogChannel" class="ctrl-select"></select>
+            </div>
+            <div class="field">
+              <label for="genDramaChannel" data-i18n="genLblDrama">Canal de Drama Watcher</label>
+              <select id="genDramaChannel" class="ctrl-select"></select>
+            </div>
+            <div class="field">
+              <label for="genWarnThreshold" data-i18n="genLblWarnTh">Auto-mute por warns (0 = off)</label>
+              <input type="number" id="genWarnThreshold" class="ctrl-input" min="0" max="50" value="0">
+            </div>
+            <div class="field">
+              <label for="genWarnMuteMs" data-i18n="genLblWarnMs">Duración del auto-mute</label>
+              <select id="genWarnMuteMs" class="ctrl-select">
+                <option value="300000">5 minutos</option>
+                <option value="600000">10 minutos</option>
+                <option value="1800000">30 minutos</option>
+                <option value="3600000">1 hora</option>
+                <option value="86400000">24 horas</option>
+              </select>
+            </div>
+          </div>
+
+          <h2 class="studio-band-title" style="margin-bottom:12px;padding-top:18px;border-top:1px solid var(--line);" data-i18n="secAi">IA y voz</h2>
+          <div class="field">
+            <label for="genAiContext">
+              <span data-i18n="genLblAiCtx">Contexto / FAQ del servidor para la IA</span>
+              <span id="genAiCounter" class="num-tab">0/1000</span>
+            </label>
+            <textarea id="genAiContext" class="ctrl-textarea" maxlength="1000" placeholder="Reglas del servidor, temática, links oficiales..."></textarea>
+          </div>
+          <label class="sw-row-card" style="margin-top: 10px;">
+            <div class="sw-row-text">
+              <span class="sw-row-title" data-i18n="genVoiceStatus">Estado dinámico en canales de voz</span>
+              <span class="sw-row-sub" data-i18n="genVoiceSub">Muestra automáticamente la actividad o juego en el canal de voz.</span>
+            </div>
+            <span class="sw"><input type="checkbox" id="genVoiceAutoStatus"><span class="sw-track"><span class="sw-thumb"></span></span></span>
+          </label>
+        </div>
+
+        <aside class="studio-sticky">
+          <div class="dc-preview-pane">
+            <div class="dc-preview-header">
+              <span class="dc-preview-label" data-i18n="prevSetup">Vista previa · /server setup</span>
+            </div>
+            <div class="dc-msg-head">
+              <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
+              <div class="dc-author-line">
+                <span class="dc-author">RedBot</span>
+                <span class="dc-app-tag"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
+                <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
+              </div>
+            </div>
+            <div class="dc-v2-card" id="genPreviewCard"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="save-dock" id="saveDock" role="region" aria-label="Cambios pendientes">
+    <div class="save-dock-msg">
+      <span class="save-dock-dot" aria-hidden="true"></span>
+      <span data-i18n="unsavedTxt">Tienes cambios sin guardar</span>
+    </div>
+    <div class="status-msg" id="genStatus" role="status" aria-live="polite"></div>
+    <div class="save-dock-actions">
+      <button type="button" id="dockDiscardBtn" class="btn btn-secondary btn-sm" data-i18n="btnDiscard">Descartar</button>
+      <button type="button" id="dockSaveBtn" class="btn btn-primary btn-sm" data-i18n="btnSave">Guardar cambios</button>
+    </div>
+  </div>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "Server Settings - RedBot",
+      en: {
+        crumbDash: "Dashboard",
+        crumbSrv: "Server",
+        demoBadge: "Demo mode",
+        reloadBtn: "Reload",
+        loginBtn: "Sign in",
+        botMissing: "RedBot is not in this server yet. Invite it to save live settings.",
+        inviteGuildBtn: "Invite RedBot",
+        genHead: "Server Settings",
+        genSub: "Customize identity, global bot accent color (custombot), audit logs, warnings, and AI context.",
+        secIdentity: "Bot identity",
+        genLblPrefix: "Bot prefix",
+        genLblLang: "Server language",
+        genLblColor: "Bot accent color (custombot)",
+        genColorReset: "Default",
+        genColorHint: "Replaces RedBot's default red accent across cards and embeds in this server.",
+        secMod: "Logs & moderation",
+        genLblLogs: "General logs channel",
+        genLblDrama: "Drama Watcher channel",
+        genLblWarnTh: "Auto-mute warn threshold (0 = off)",
+        genLblWarnMs: "Auto-mute duration",
+        secAi: "AI & voice",
+        genLblAiCtx: "Server AI Context / FAQ",
+        genVoiceStatus: "Dynamic voice channel status",
+        genVoiceSub: "Automatically shows game or activity status in voice channels.",
+        prevSetup: "Preview · /server setup",
+        dcTime: "Today at 12:00",
+        unsavedTxt: "You have unsaved changes",
+        btnDiscard: "Discard",
+        btnSave: "Save changes"
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script src="/dashboard/shared.js"></script>
+  <script src="/dashboard/server/server.js"></script>
+</body>
+</html>
