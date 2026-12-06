@@ -107,8 +107,20 @@
     }
     const img = new Image();
     img.crossOrigin = 'anonymous';
-    img.onload = () => { bgImgObj = img; renderPreview(); };
-    img.onerror = () => { bgImgObj = null; };
+    img.onload = () => {
+      if (lastBgUrl === clean) { bgImgObj = img; renderPreview(); }
+    };
+    img.onerror = () => {
+      if (lastBgUrl !== clean) return;
+      const fallback = new Image();
+      fallback.onload = () => {
+        if (lastBgUrl === clean) { bgImgObj = fallback; renderPreview(); }
+      };
+      fallback.onerror = () => {
+        if (lastBgUrl === clean) { bgImgObj = null; renderPreview(); }
+      };
+      fallback.src = clean;
+    };
     img.src = clean;
   }
 
@@ -173,24 +185,53 @@
     }
 
     let extraCardHtml = '';
-    if (block.card?.enabled && cachedCardUrl) {
+    let needsCanvasFallback = false;
+    if (block.card?.enabled) {
       const pos = block.card.position || 'auto';
-      if (embedObj && !embedObj.image && (pos === 'auto' || pos === 'embed')) {
-        embedObj.image = cachedCardUrl;
+      const canInlineInEmbed = embedObj && !embedObj.image && (pos === 'auto' || pos === 'embed');
+      const cardSlotHtml = cachedCardUrl
+        ? ''
+        : '<div class="card-canvas-wrap" style="margin-top:8px;"><canvas data-preview-card-clone width="900" height="400"></canvas></div>';
+
+      if (canInlineInEmbed) {
+        if (cachedCardUrl) embedObj.image = cachedCardUrl;
+        else needsCanvasFallback = 'embed';
+      } else if (embedObj && pos === 'embed') {
+        if (cachedCardUrl) embedObj.image = cachedCardUrl;
+        else needsCanvasFallback = 'embed';
       } else if (!embedObj && pos === 'embed') {
         embedObj = {
-          color: block.card.bgColor || '#ff383d',
-          title: block.card.title || (activeKind === 'goodbye' ? 'GOODBYE' : 'WELCOME'),
-          description: renderVarValues(block.card.subtitle || '{user.tag}', snap, user),
-          image: cachedCardUrl
+          color: block.card.bgColor && block.card.bgColor.toLowerCase() !== '#1b1e25'
+            ? block.card.bgColor
+            : (snap?.general?.botColor || '#ff383d'),
+          image: cachedCardUrl || ''
         };
+        if (!cachedCardUrl) needsCanvasFallback = 'embed';
       } else {
-        extraCardHtml = `<img src="${cachedCardUrl}" alt="Card" class="dc-embed-img" style="margin-top:8px;max-height:200px;border-radius:6px;">`;
+        extraCardHtml = cachedCardUrl
+          ? `<img src="${cachedCardUrl}" alt="Card" class="dc-embed-img" style="margin-top:8px;max-height:200px;border-radius:6px;">`
+          : cardSlotHtml;
+        if (!cachedCardUrl) needsCanvasFallback = 'attachment';
       }
     }
 
-    $('grPreviewBody').innerHTML = `${msgHtml}${embedObj ? renderEmbedMockHtml(embedObj, { snapshot: snap, user }) : ''}${extraCardHtml}`
+    let embedHtml = embedObj ? renderEmbedMockHtml(embedObj, { snapshot: snap, user }) : '';
+    if (needsCanvasFallback === 'embed' && embedHtml) {
+      embedHtml = embedHtml.replace(/<\/div>\s*$/, '<div class="card-canvas-wrap" style="margin-top:6px;"><canvas data-preview-card-clone width="900" height="400"></canvas></div></div>');
+    }
+
+    $('grPreviewBody').innerHTML = `${msgHtml}${embedHtml}${extraCardHtml}`
       || `<div class="dc-v2-sub">${escapeHtml(t('Escribe un mensaje o activa un embed / tarjeta.', 'Write a message or enable an embed / card.'))}</div>`;
+
+    const cloneCanvas = $('grPreviewBody').querySelector('canvas[data-preview-card-clone]');
+    if (cloneCanvas && block.card?.enabled) {
+      renderWelcomeCardCanvas(cloneCanvas, block.card, {
+        snapshot: snap,
+        user,
+        avatarImg: avatarImgObj,
+        bgImg: bgImgObj
+      });
+    }
   }
 
   function syncFormFromDraft() {
@@ -210,6 +251,8 @@
 
     const masterWrap = $('masterToggleWrap');
     const masterInput = $('masterEnabledToggle');
+    const testBtn = $('welTestBtn');
+    if (testBtn) testBtn.hidden = !isGreeting;
 
     if (activeKind === 'autorole') {
       masterWrap.hidden = true;
@@ -537,6 +580,32 @@
 
     $('jrRole')?.addEventListener('change', (e) => { draft.joinRole.roleId = e.target.value || null; renderPreview(); markDirty(); });
     $('jrIgnoreBots')?.addEventListener('change', (e) => { draft.joinRole.ignoreBots = e.target.value === 'true'; renderPreview(); markDirty(); });
+
+    $('welTestBtn')?.addEventListener('click', async () => {
+      if (activeKind !== 'welcome' && activeKind !== 'goodbye') return;
+      if (!studioCtx?.authenticated || !studioCtx?.selectedGuildId) {
+        setStatus($('welStatus'), t('Modo demo activo. Inicia sesión para enviar una prueba real a Discord.', 'Demo mode active. Sign in to send a live test to Discord.'), 'ok');
+        saveDock?.setDirty(true);
+        return;
+      }
+      const cfg = currentBlock();
+      if (!cfg?.channelId) {
+        setStatus($('welStatus'), t('Selecciona primero un canal destino.', 'Select a target channel first.'), 'err');
+        saveDock?.setDirty(true);
+        return;
+      }
+      saveDock?.setDirty(true);
+      setStatus($('welStatus'), t('Enviando prueba a Discord...', 'Sending test to Discord...'));
+      const res = await apiFetch(`/api/dashboard/${encodeURIComponent(studioCtx.selectedGuildId)}/welcomes/test`, {
+        method: 'POST',
+        body: JSON.stringify({ kind: activeKind, config: cfg })
+      });
+      if (res.ok) {
+        setStatus($('welStatus'), t('Prueba enviada al canal seleccionado.', 'Test sent to selected channel.'), 'ok');
+      } else {
+        setStatus($('welStatus'), res.data?.error || t('No se pudo enviar la prueba al canal.', 'Could not send test to channel.'), 'err');
+      }
+    });
   }
 
   saveDock = createSaveDock({

@@ -330,6 +330,7 @@
       const clean = String(u || '').trim();
       if (!clean) return '';
       if (clean === '{user.avatar}') return userAvatar;
+      if (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(clean)) return clean;
       return /^https?:\/\//i.test(clean) ? clean : '';
     };
     const thumb = resolveImg(tpl.thumbnail);
@@ -375,6 +376,30 @@
     const g = parseInt(clean.slice(2, 4), 16);
     const b = parseInt(clean.slice(4, 6), 16);
     return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  function fitFontSize(ctx, text, maxWidth, weight, maxSize, minSize, fontFamily) {
+    let size = maxSize;
+    const label = String(text || '');
+    while (size > minSize) {
+      ctx.font = `${weight} ${size}px "${fontFamily}", sans-serif`;
+      if (ctx.measureText(label).width <= maxWidth) return size;
+      size -= 2;
+    }
+    ctx.font = `${weight} ${minSize}px "${fontFamily}", sans-serif`;
+    return minSize;
+  }
+
+  function drawCardText(ctx, text, x, y, maxWidth, weight, maxSize, minSize, fontFamily, color) {
+    fitFontSize(ctx, text, maxWidth, weight, maxSize, minSize, fontFamily);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 2;
+    ctx.fillText(text, x, y, maxWidth);
+    ctx.restore();
   }
 
   function renderWelcomeCardCanvas(canvas, cardCfg, { snapshot, user, avatarImg, bgImg } = {}) {
@@ -471,65 +496,35 @@
     if (layout === 'classic') {
       drawAvatar(W / 2, 134, 152);
       ctx.textAlign = 'center';
-      ctx.fillStyle = cardCfg.titleColor || '#ffffff';
-      ctx.font = `800 54px "${fontFamily}", sans-serif`;
-      ctx.fillText(titleText.slice(0, 28), W / 2, 266);
-
-      ctx.fillStyle = cardCfg.usernameColor || '#f3f4f6';
-      ctx.font = `700 28px "${fontFamily}", sans-serif`;
-      ctx.fillText(usernameText.slice(0, 32), W / 2, 316);
-
+      drawCardText(ctx, titleText.slice(0, 34), W / 2, 266, 780, 800, 54, 28, fontFamily, cardCfg.titleColor || '#ffffff');
+      drawCardText(ctx, usernameText.slice(0, 36), W / 2, 316, 760, 700, 28, 18, fontFamily, cardCfg.usernameColor || '#f3f4f6');
       if (subText) {
-        ctx.fillStyle = cardCfg.subtitleColor || '#b5bac1';
-        ctx.font = `500 20px "${fontFamily}", sans-serif`;
-        ctx.fillText(subText.slice(0, 56), W / 2, 354);
+        drawCardText(ctx, subText.slice(0, 72), W / 2, 354, 780, 500, 20, 14, fontFamily, cardCfg.subtitleColor || '#b5bac1');
       }
     } else if (layout === 'text') {
       ctx.textAlign = 'center';
-      ctx.fillStyle = cardCfg.titleColor || '#ffffff';
-      ctx.font = `800 62px "${fontFamily}", sans-serif`;
-      ctx.fillText(titleText.slice(0, 24), W / 2, 152);
-
-      ctx.fillStyle = cardCfg.usernameColor || '#f3f4f6';
-      ctx.font = `700 32px "${fontFamily}", sans-serif`;
-      ctx.fillText(usernameText.slice(0, 32), W / 2, 214);
-
+      const yTitle = subText ? 148 : 172;
+      const yUser = subText ? 212 : 236;
+      drawCardText(ctx, titleText.slice(0, 32), W / 2, yTitle, 780, 800, 62, 30, fontFamily, cardCfg.titleColor || '#ffffff');
+      drawCardText(ctx, usernameText.slice(0, 36), W / 2, yUser, 760, 700, 32, 20, fontFamily, cardCfg.usernameColor || '#f3f4f6');
       if (subText) {
-        ctx.fillStyle = cardCfg.subtitleColor || '#b5bac1';
-        ctx.font = `500 22px "${fontFamily}", sans-serif`;
-        ctx.fillText(subText.slice(0, 56), W / 2, 264);
+        drawCardText(ctx, subText.slice(0, 72), W / 2, 266, 780, 500, 22, 15, fontFamily, cardCfg.subtitleColor || '#b5bac1');
       }
     } else if (layout === 'left') {
       drawAvatar(168, H / 2, 168);
       ctx.textAlign = 'left';
-      ctx.fillStyle = cardCfg.titleColor || '#ffffff';
-      ctx.font = `800 50px "${fontFamily}", sans-serif`;
-      ctx.fillText(titleText.slice(0, 22), 290, 154);
-
-      ctx.fillStyle = cardCfg.usernameColor || '#f3f4f6';
-      ctx.font = `700 30px "${fontFamily}", sans-serif`;
-      ctx.fillText(usernameText.slice(0, 28), 290, 210);
-
+      drawCardText(ctx, titleText.slice(0, 28), 290, 154, 550, 800, 50, 26, fontFamily, cardCfg.titleColor || '#ffffff');
+      drawCardText(ctx, usernameText.slice(0, 32), 290, 210, 550, 700, 30, 18, fontFamily, cardCfg.usernameColor || '#f3f4f6');
       if (subText) {
-        ctx.fillStyle = cardCfg.subtitleColor || '#b5bac1';
-        ctx.font = `500 20px "${fontFamily}", sans-serif`;
-        ctx.fillText(subText.slice(0, 46), 290, 256);
+        drawCardText(ctx, subText.slice(0, 64), 290, 256, 550, 500, 20, 14, fontFamily, cardCfg.subtitleColor || '#b5bac1');
       }
     } else if (layout === 'right') {
       drawAvatar(W - 168, H / 2, 168);
       ctx.textAlign = 'right';
-      ctx.fillStyle = cardCfg.titleColor || '#ffffff';
-      ctx.font = `800 50px "${fontFamily}", sans-serif`;
-      ctx.fillText(titleText.slice(0, 22), W - 290, 154);
-
-      ctx.fillStyle = cardCfg.usernameColor || '#f3f4f6';
-      ctx.font = `700 30px "${fontFamily}", sans-serif`;
-      ctx.fillText(usernameText.slice(0, 28), W - 290, 210);
-
+      drawCardText(ctx, titleText.slice(0, 28), W - 290, 154, 550, 800, 50, 26, fontFamily, cardCfg.titleColor || '#ffffff');
+      drawCardText(ctx, usernameText.slice(0, 32), W - 290, 210, 550, 700, 30, 18, fontFamily, cardCfg.usernameColor || '#f3f4f6');
       if (subText) {
-        ctx.fillStyle = cardCfg.subtitleColor || '#b5bac1';
-        ctx.font = `500 20px "${fontFamily}", sans-serif`;
-        ctx.fillText(subText.slice(0, 46), W - 290, 256);
+        drawCardText(ctx, subText.slice(0, 64), W - 290, 256, 550, 500, 20, 14, fontFamily, cardCfg.subtitleColor || '#b5bac1');
       }
     }
 
