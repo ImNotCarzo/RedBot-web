@@ -31,7 +31,12 @@
         var map = {
           'welcomes': '/dashboard/welcomes',
           'reaction-roles': '/dashboard/reaction-roles',
+          'tickets': '/dashboard/tickets',
           'embeds': '/dashboard/embeds',
+          'commands': '/dashboard/commands',
+          'feeds': '/dashboard/feeds',
+          'automation': '/dashboard/automation',
+          'custombot': '/dashboard/custombot',
           'automod': '/dashboard/automod',
           'general': '/dashboard/server',
           'server': '/dashboard/server'
@@ -109,8 +114,13 @@
       <div class="hub-grid" id="hubBuildersGrid"></div>
     </section>
 
+    <section class="hub-section" aria-labelledby="hubAutomationHeading">
+      <h2 id="hubAutomationHeading" class="hub-section-title" data-i18n="secAutomation">Automatización y comunidad</h2>
+      <div class="hub-grid" id="hubAutomationGrid"></div>
+    </section>
+
     <section class="hub-section" aria-labelledby="hubSystemHeading">
-      <h2 id="hubSystemHeading" class="hub-section-title" data-i18n="secSystem">Protección y servidor</h2>
+      <h2 id="hubSystemHeading" class="hub-section-title" data-i18n="secSystem">Identidad, protección y servidor</h2>
       <div class="hub-grid" id="hubSystemGrid"></div>
     </section>
   </main>
@@ -155,7 +165,8 @@
         botMissing: "RedBot is not in this server yet. Invite it to load channels, roles, and live panels.",
         inviteGuildBtn: "Invite RedBot to this server",
         secBuilders: "Panel builders",
-        secSystem: "Protection & server"
+        secAutomation: "Automation & community",
+        secSystem: "Identity, protection & server"
       }
     };
   </script>

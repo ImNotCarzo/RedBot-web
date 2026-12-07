@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temporizadores y Sticky - RedBot Dashboard</title>
+  <meta name="description" content="Programa mensajes automáticos recurrentes y mensajes anclados (Sticky Messages) en Discord.">
+  <meta name="theme-color" content="#ff383d">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard/shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard" aria-current="page" data-keep-guild>Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="/vs">Comparativas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="studio-main">
+    <header class="studio-bar">
+      <div class="studio-crumbs">
+        <a href="/dashboard" class="studio-crumb-link" data-keep-guild data-i18n="crumbDash">Dashboard</a>
+        <span class="studio-crumb-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <span class="studio-title" data-i18n="crumbAuto">Automatización</span>
+      </div>
+      <div class="studio-bar-right">
+        <span class="studio-demo-note" id="demoModeNote">
+          <span class="studio-demo-dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">Modo demo</span>
+        </span>
+        <div class="studio-guild-controls" id="guildControls" hidden>
+          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
+          <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
+        </div>
+        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión</a>
+      </div>
+    </header>
+
+    <div class="studio-invite-banner" id="inviteBanner">
+      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para configurar temporizadores y sticky messages.</p>
+      <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot</a>
+    </div>
+
+    <div class="studio-subrow">
+      <div class="studio-subrow-copy">
+        <h1 data-i18n="autoHead">Temporizadores y Mensajes Sticky</h1>
+        <p data-i18n="autoSub">Programa recordatorios periódicos o fija un mensaje anclado que siempre reaparece al final del canal.</p>
+      </div>
+      <div class="studio-subrow-actions">
+        <div class="seg" role="tablist" aria-label="Tipo de automatización">
+          <button type="button" class="seg-btn active" data-auto-tab="timers" role="tab" aria-selected="true" data-i18n="tabTimers">Temporizadores</button>
+          <button type="button" class="seg-btn" data-auto-tab="stickies" role="tab" aria-selected="false" data-i18n="tabStickies">Mensajes Sticky</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="studio-band">
+      <div class="studio-split">
+        <div>
+          <!-- TIMERS PANEL -->
+          <div id="timersPanel">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="tmrChannel" data-i18n="lblChannel">Canal destino</label>
+                <select id="tmrChannel" class="ctrl-select"></select>
+              </div>
+              <div class="field">
+                <label for="tmrIntervalPreset" data-i18n="lblInterval">Intervalo</label>
+                <select id="tmrIntervalPreset" class="ctrl-select">
+                  <option value="900000">15 minutos</option>
+                  <option value="3600000" selected>1 hora</option>
+                  <option value="21600000">6 horas</option>
+                  <option value="43200000">12 horas</option>
+                  <option value="86400000">24 horas</option>
+                  <option value="custom" data-i18n="optCustom">Personalizado (minutos)</option>
+                </select>
+              </div>
+              <div class="field" id="tmrCustomMinsField" hidden>
+                <label for="tmrCustomMins" data-i18n="lblCustomMins">Minutos personalizados (1 - 43200)</label>
+                <input type="number" id="tmrCustomMins" class="ctrl-input" min="1" max="43200" value="60">
+              </div>
+              <div class="field">
+                <label for="tmrTemplate" data-i18n="lblTemplate">Plantilla Embed (opcional)</label>
+                <select id="tmrTemplate" class="ctrl-select"></select>
+              </div>
+              <div class="field full">
+                <label for="tmrMessage" data-i18n="lblMessage">Texto del mensaje</label>
+                <textarea id="tmrMessage" class="ctrl-textarea" maxlength="2000" placeholder="Recuerda leer las normas de {server}..."></textarea>
+              </div>
+              <div class="field full">
+                <label class="sw">
+                  <input type="checkbox" id="tmrEnabled" checked>
+                  <span class="sw-track"><span class="sw-thumb"></span></span>
+                  <span class="sw-label" data-i18n="lblEnabled">Temporizador activo</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line);">
+              <button type="button" id="tmrSaveBtn" class="btn btn-primary" data-i18n="tmrSave">Guardar temporizador</button>
+              <button type="button" id="tmrNewBtn" class="btn btn-secondary" data-i18n="tmrNew">+ Nuevo</button>
+            </div>
+
+            <h2 class="studio-band-title" style="margin-bottom:12px;" data-i18n="tmrListTitle">Temporizadores del servidor</h2>
+            <div class="studio-list" id="tmrList"></div>
+          </div>
+
+          <!-- STICKIES PANEL -->
+          <div id="stickiesPanel" hidden>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="stkChannel" data-i18n="lblChannel">Canal destino</label>
+                <select id="stkChannel" class="ctrl-select"></select>
+              </div>
+              <div class="field">
+                <label for="stkTemplate" data-i18n="lblTemplate">Plantilla Embed (opcional)</label>
+                <select id="stkTemplate" class="ctrl-select"></select>
+              </div>
+              <div class="field full">
+                <label for="stkContent" data-i18n="lblStkText">Contenido del mensaje fijado</label>
+                <textarea id="stkContent" class="ctrl-textarea" maxlength="2000" placeholder="📌 Norma del canal..."></textarea>
+              </div>
+              <div class="field full">
+                <label class="sw">
+                  <input type="checkbox" id="stkEnabled" checked>
+                  <span class="sw-track"><span class="sw-thumb"></span></span>
+                  <span class="sw-label" data-i18n="lblStkEnabled">Sticky activo en este canal</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line);">
+              <button type="button" id="stkSaveBtn" class="btn btn-primary" data-i18n="stkSave">Guardar y fijar ahora</button>
+            </div>
+
+            <h2 class="studio-band-title" style="margin-bottom:12px;" data-i18n="stkListTitle">Canales con Sticky</h2>
+            <div class="studio-list" id="stkList"></div>
+          </div>
+
+          <div class="status-msg" id="autoStatus" role="status" aria-live="polite" style="margin-top:12px;"></div>
+        </div>
+
+        <aside class="studio-sticky">
+          <div class="dc-preview-pane">
+            <div class="dc-preview-header">
+              <span class="dc-preview-label" id="autoPrevLabel" data-i18n="prevTimers">Vista previa · Temporizador</span>
+            </div>
+            <div id="autoPreviewBody"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><img src="/android-chrome-192x192.png" alt="RedBot" width="44" height="44"></div>
+          <p class="footer-desc">© 2026 RedBot.</p>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Proyecto</div>
+          <a href="/download">Descargador web</a>
+          <a href="/gralonium">Gralonium Docs</a>
+          <a href="/staff">Equipo</a>
+          <a href="https://github.com/ImNotCarzo/RedBot" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Soporte</div>
+          <a href="https://discord.gg/sYdyS8Ez3s">Servidor de soporte</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Legal</div>
+          <a href="/tos">Términos de Servicio</a>
+          <a href="/privacy">Política de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "Timers & Sticky Messages - RedBot",
+      en: {
+        crumbDash: "Dashboard",
+        crumbAuto: "Automation",
+        demoBadge: "Demo mode",
+        reloadBtn: "Reload",
+        loginBtn: "Sign in",
+        botMissing: "RedBot is not in this server yet. Invite it to configure timers and sticky messages.",
+        inviteGuildBtn: "Invite RedBot",
+        autoHead: "Timers & Sticky Messages",
+        autoSub: "Schedule recurring announcements or pin a sticky message that stays at the bottom of a channel.",
+        tabTimers: "Timers",
+        tabStickies: "Sticky Messages",
+        lblChannel: "Target channel",
+        lblInterval: "Interval",
+        optCustom: "Custom (minutes)",
+        lblCustomMins: "Custom minutes (1 - 43200)",
+        lblTemplate: "Embed template (optional)",
+        lblMessage: "Message text",
+        lblEnabled: "Timer enabled",
+        tmrSave: "Save timer",
+        tmrNew: "+ New",
+        tmrListTitle: "Server timers",
+        lblStkText: "Sticky message content",
+        lblStkEnabled: "Sticky active in this channel",
+        stkSave: "Save & pin now",
+        stkListTitle: "Channels with Sticky",
+        prevTimers: "Preview · Timer"
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script src="/dashboard/shared.js"></script>
+  <script src="/dashboard/automation/automation.js"></script>
+</body>
+</html>

@@ -90,15 +90,23 @@
     memoryToken = null;
     try {
       localStorage.removeItem(AUTH_STORAGE_KEY);
+      sessionStorage.removeItem('redbot_guilds_cache');
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && k.startsWith('redbot_snap_cache_')) {
+          sessionStorage.removeItem(k);
+        }
+      }
     } catch (e) {}
   }
 
-  function decodeTokenPayload(token) {
+  function decodeTokenPayload(token, { allowExpired = false } = {}) {
     if (!token || typeof token !== 'string') return null;
-    const dotIdx = token.indexOf('.');
-    if (dotIdx <= 0) return null;
+    const parts = token.split('.');
+    if (parts.length < 2) return null;
+    const rawSegment = parts.length >= 3 ? parts[1] : parts[0];
     try {
-      let b64 = token.slice(0, dotIdx).replace(/-/g, '+').replace(/_/g, '/');
+      let b64 = rawSegment.replace(/-/g, '+').replace(/_/g, '/');
       while (b64.length % 4) b64 += '=';
       const binary = atob(b64);
       const bytes = new Uint8Array(binary.length);
@@ -107,7 +115,8 @@
       }
       const jsonStr = new TextDecoder().decode(bytes);
       const payload = JSON.parse(jsonStr);
-      if (!payload || !payload.uid || !payload.exp || Number(payload.exp) <= Date.now()) {
+      if (!payload || !payload.uid) return null;
+      if (!allowExpired && payload.exp && Number(payload.exp) <= Date.now()) {
         return null;
       }
       return {
@@ -205,10 +214,12 @@
     }
 
     document.querySelectorAll('#nav-links a[href]').forEach(a => {
-      const href = a.getAttribute('href');
-      if (en.nav[href]) {
+      const rawHref = a.getAttribute('href') || '';
+      const cleanHref = rawHref.split('?')[0];
+      const key = en.nav[rawHref] ? rawHref : (en.nav[cleanHref] ? cleanHref : null);
+      if (key) {
         storeOriginal(a, 'esText', a.textContent);
-        a.textContent = isEn ? en.nav[href] : a.dataset.esText;
+        a.textContent = isEn ? en.nav[key] : a.dataset.esText;
       }
     });
 
@@ -248,10 +259,11 @@
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
+      if (!isEn && el.dataset.esText === undefined) return;
       storeOriginal(el, 'esText', el.textContent);
       if (isEn && pageDict[key] !== undefined) {
         el.textContent = pageDict[key];
-      } else {
+      } else if (!isEn && el.dataset.esText !== undefined) {
         el.textContent = el.dataset.esText;
       }
     });
@@ -412,12 +424,11 @@
     clearStoredAuthToken();
     renderNavAuth();
     document.dispatchEvent(new CustomEvent('redbot:authchange', { detail: { authenticated: false, user: null } }));
-    if (token) {
-      await fetch('/api/auth/logout', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` }
-      }).catch(() => {});
-    }
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    await fetch('/api/auth/logout', {
+      method: 'POST',
+      headers
+    }).catch(() => {});
   }
 
   function renderNavAuth() {
@@ -514,6 +525,25 @@
     }
   }
 
+  let pendingMePromise = null;
+
+  function fetchAuthMeShared(force = false) {
+    if (!force && pendingMePromise) return pendingMePromise;
+    const token = getStoredAuthToken();
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    pendingMePromise = fetch('/api/auth/me', { headers })
+      .then(async (res) => {
+        if (res.status === 401) return { ok: false, status: 401, data: { authenticated: false } };
+        const data = await res.json().catch(() => null);
+        return { ok: res.ok, status: res.status, data };
+      })
+      .catch(() => ({ ok: false, status: 0, data: null }))
+      .finally(() => {
+        setTimeout(() => { pendingMePromise = null; }, 250);
+      });
+    return pendingMePromise;
+  }
+
   async function initNavAuth() {
     if (!navAuthInitialized) {
       navAuthInitialized = true;
@@ -544,38 +574,27 @@
     const seq = ++authReqSeq;
     const token = getStoredAuthToken();
     const decoded = decodeTokenPayload(token);
-    if (!token || !decoded) {
-      if (token && !decoded) clearStoredAuthToken();
+    if (decoded) {
+      currentUser = decoded;
+      renderNavAuth();
+    } else {
       currentUser = null;
       renderNavAuth();
-      return;
     }
 
-    currentUser = decoded;
-    renderNavAuth();
-
     try {
-      const res = await fetch('/api/auth/me', {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      const res = await fetchAuthMeShared();
       if (seq !== authReqSeq) return;
-      if (res.status === 401) {
+      if (res.status === 401 || (res.data && res.data.authenticated === false)) {
         clearStoredAuthToken();
         renderNavAuth();
         document.dispatchEvent(new CustomEvent('redbot:authchange', { detail: { authenticated: false, user: null } }));
         return;
       }
-      if (res.ok) {
-        const data = await res.json().catch(() => null);
-        if (seq !== authReqSeq) return;
-        if (data && data.authenticated && data.user) {
-          currentUser = data.user;
-          renderNavAuth();
-        } else if (data && data.authenticated === false) {
-          clearStoredAuthToken();
-          renderNavAuth();
-          document.dispatchEvent(new CustomEvent('redbot:authchange', { detail: { authenticated: false, user: null } }));
-        }
+      if (res.ok && res.data && res.data.authenticated && res.data.user) {
+        currentUser = res.data.user;
+        renderNavAuth();
+        document.dispatchEvent(new CustomEvent('redbot:authchange', { detail: { authenticated: true, user: currentUser, data: res.data } }));
       }
     } catch (e) {}
   }
@@ -754,7 +773,9 @@
     getToken: getStoredAuthToken,
     clearToken: clearStoredAuthToken,
     getUser: () => currentUser,
+    getDecodedUser: () => decodeTokenPayload(getStoredAuthToken()),
     getAvatarUrl: getDiscordAvatarUrl,
+    fetchMe: fetchAuthMeShared,
     refreshHeader: initNavAuth,
     logout: performLogout,
     buildLoginHref: buildAuthLoginHref

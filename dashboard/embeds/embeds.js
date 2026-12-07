@@ -7,6 +7,9 @@
     sanitizeSlug,
     populateSelect,
     renderEmbedMockHtml,
+    attachMediaUrlHint,
+    registerDirtyChecker,
+    openConfirmModal,
     setStatus,
     apiFetch,
     initStudio
@@ -15,6 +18,8 @@
   let currentEmbed = null;
   let selectedName = 'bienvenida';
   let studioCtx = null;
+  let dirty = false;
+  registerDirtyChecker(() => Boolean(dirty && studioCtx?.authenticated));
 
   function renderSwatches(activeColor) {
     const clean = (activeColor || '#ff383d').toLowerCase();
@@ -27,6 +32,7 @@
     row.querySelectorAll('[data-swatch]').forEach((btn) => {
       btn.addEventListener('click', () => {
         currentEmbed.color = btn.dataset.swatch;
+        dirty = true;
         renderSwatches(currentEmbed.color);
         renderPreview();
       });
@@ -34,6 +40,7 @@
 
     $('embColorPicker')?.addEventListener('input', (e) => {
       currentEmbed.color = e.target.value;
+      dirty = true;
       renderSwatches(e.target.value);
       renderPreview();
     });
@@ -125,6 +132,7 @@
     else tpls.push(saved);
     currentEmbed = structuredClone(saved);
     selectedName = saved.name;
+    dirty = false;
     syncForm();
 
     if (andSend) {
@@ -161,16 +169,26 @@
     };
     currentEmbed = structuredClone(matched);
     selectedName = currentEmbed.name;
+    dirty = false;
     syncForm();
   }
 
-  $('embList')?.addEventListener('click', (e) => {
+  $('embList')?.addEventListener('click', async (e) => {
     const chip = e.target.closest('[data-emb-select]');
     if (!chip) return;
+    if (dirty && studioCtx?.authenticated) {
+      const ok = await openConfirmModal({
+        title: t('¿Cambiar de plantilla sin guardar?', 'Switch template without saving?'),
+        desc: t('Tienes cambios sin guardar en esta plantilla.', 'You have unsaved edits on this template.'),
+        confirmLabel: t('Cambiar plantilla', 'Switch template')
+      });
+      if (!ok) return;
+    }
     const found = (studioCtx.snapshot.embedTemplates || []).find((x) => x.name === chip.dataset.embSelect);
     if (found) {
       currentEmbed = structuredClone(found);
       selectedName = found.name;
+      dirty = false;
       syncForm();
     }
   });
@@ -199,9 +217,13 @@
     $(id)?.addEventListener('input', () => {
       if (id === 'embDescription') $('embDescCounter').textContent = `${$('embDescription').value.length}/4000`;
       if (id === 'embThumb') syncThumbMini();
+      dirty = true;
       renderPreview();
     });
   }
+
+  attachMediaUrlHint($('embThumb'));
+  attachMediaUrlHint($('embImage'));
 
   document.querySelectorAll('.var-chip').forEach((chip) => {
     chip.addEventListener('click', () => {

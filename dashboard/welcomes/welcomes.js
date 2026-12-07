@@ -4,11 +4,13 @@
     t,
     escapeHtml,
     EMBED_SWATCHES,
+    BG_PRESETS,
     formatDiscordInline,
     renderVarValues,
     populateSelect,
     renderEmbedMockHtml,
     renderWelcomeCardCanvas,
+    attachMediaUrlHint,
     createSaveDock,
     setStatus,
     apiFetch,
@@ -34,9 +36,16 @@
   let lastBgUrl = '';
 
   function cloneStateFromSnapshot(snap) {
+    const normGreeting = (raw) => {
+      const obj = structuredClone(raw || {});
+      obj.embed = { enabled: false, fields: [], ...(obj.embed || {}) };
+      if (!Array.isArray(obj.embed.fields)) obj.embed.fields = [];
+      obj.card = { enabled: false, ...(obj.card || {}) };
+      return obj;
+    };
     return {
-      welcome: structuredClone(snap.welcomeConfig || {}),
-      goodbye: structuredClone(snap.goodbyeConfig || {}),
+      welcome: normGreeting(snap.welcomeConfig),
+      goodbye: normGreeting(snap.goodbyeConfig),
       birthday: structuredClone(snap.birthdayConfig || {}),
       joinRole: structuredClone(snap.joinRole || { roleId: null, ignoreBots: false })
     };
@@ -50,6 +59,18 @@
   function markDirty() {
     saveDock?.setDirty(true);
     setStatus($('welStatus'), '');
+  }
+
+  function renderPresetGallery(activePreset) {
+    const grid = $('cardBgPresetGrid');
+    if (!grid) return;
+    const current = activePreset || 'obsidian';
+    grid.innerHTML = Object.entries(BG_PRESETS).map(([key, p]) => `
+      <button type="button" class="preset-tile${key === current ? ' active' : ''}" data-preset="${escapeHtml(key)}" role="radio" aria-checked="${key === current ? 'true' : 'false'}">
+        <span class="preset-swatch" style="background:radial-gradient(circle at 50% 42%, ${p.glow}, transparent 68%), linear-gradient(135deg, ${p.a}, ${p.b});"></span>
+        <span class="preset-name">${escapeHtml(p.label || key)}</span>
+      </button>
+    `).join('');
   }
 
   function renderSwatches(activeColor) {
@@ -79,7 +100,7 @@
 
   function renderEmbedFieldsEditor() {
     const block = currentBlock();
-    const fields = block.embed.fields || [];
+    const fields = block?.embed?.fields || [];
     const list = $('grEmbFieldsList');
     if (!list) return;
     list.innerHTML = fields.map((f, idx) => `
@@ -330,7 +351,7 @@
     document.querySelectorAll('[data-shape]').forEach((b) => b.classList.toggle('active', b.dataset.shape === (card.avatarShape || 'circle')));
     $('cardFont').value = card.font || 'Plus Jakarta Sans';
     $('cardBgImage').value = card.bgImage || '';
-    $('cardBgPreset').value = card.bgPreset || 'obsidian';
+    renderPresetGallery(card.bgPreset || 'obsidian');
     $('cardBgPicker').value = card.bgColor || '#1b1e25';
     $('cardBgHex').value = card.bgColor || '#1b1e25';
     $('cardOverlayPicker').value = card.overlayColor || '#000000';
@@ -532,7 +553,18 @@
 
     $('cardFont')?.addEventListener('change', (e) => { currentBlock().card.font = e.target.value; renderPreview(); markDirty(); });
     $('cardBgImage')?.addEventListener('input', (e) => { currentBlock().card.bgImage = e.target.value; renderPreview(); markDirty(); });
-    $('cardBgPreset')?.addEventListener('change', (e) => { currentBlock().card.bgPreset = e.target.value; currentBlock().card.bgColor = '#1b1e25'; $('cardBgHex').value = '#1b1e25'; $('cardBgPicker').value = '#1b1e25'; renderPreview(); markDirty(); });
+    $('cardBgPresetGrid')?.addEventListener('click', (e) => {
+      const tile = e.target.closest('[data-preset]');
+      if (!tile) return;
+      const preset = tile.dataset.preset;
+      currentBlock().card.bgPreset = preset;
+      currentBlock().card.bgColor = '#1b1e25';
+      $('cardBgHex').value = '#1b1e25';
+      $('cardBgPicker').value = '#1b1e25';
+      renderPresetGallery(preset);
+      renderPreview();
+      markDirty();
+    });
     $('cardOverlayPicker')?.addEventListener('input', (e) => { currentBlock().card.overlayColor = e.target.value; renderPreview(); markDirty(); });
     $('cardOverlayOpacity')?.addEventListener('input', (e) => {
       currentBlock().card.overlayOpacity = Number(e.target.value);
@@ -655,6 +687,9 @@
   }
 
   wireEvents();
+  attachMediaUrlHint($('cardBgImage'));
+  attachMediaUrlHint($('grEmbThumb'));
+  attachMediaUrlHint($('grEmbImage'));
   studioCtx = initStudio({
     onSnapshot(snap, ctx) {
       draft = cloneStateFromSnapshot(snap);

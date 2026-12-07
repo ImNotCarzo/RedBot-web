@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets - RedBot Dashboard</title>
+  <meta name="description" content="Diseña paneles de tickets con botón o menú desplegable por categoría, transcripciones y vista previa 1:1 en Discord.">
+  <meta name="theme-color" content="#ff383d">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="robots" content="noindex, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/dashboard/shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard" aria-current="page" data-keep-guild>Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="/vs">Comparativas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="studio-main">
+    <header class="studio-bar">
+      <div class="studio-crumbs">
+        <a href="/dashboard" class="studio-crumb-link" data-keep-guild data-i18n="crumbDash">Dashboard</a>
+        <span class="studio-crumb-sep" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </span>
+        <span class="studio-title" data-i18n="crumbTickets">Tickets</span>
+      </div>
+      <div class="studio-bar-right">
+        <span class="studio-demo-note" id="demoModeNote">
+          <span class="studio-demo-dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">Modo demo</span>
+        </span>
+        <div class="studio-guild-controls" id="guildControls" hidden>
+          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
+          <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
+        </div>
+        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión</a>
+      </div>
+    </header>
+
+    <div class="studio-invite-banner" id="inviteBanner">
+      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para cargar canales, roles y publicar paneles reales.</p>
+      <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot</a>
+    </div>
+
+    <div class="studio-subrow">
+      <div class="studio-subrow-copy">
+        <h1 data-i18n="tktHead">Sistema de Tickets</h1>
+        <p data-i18n="tktSub">Diseña paneles con botón o menú desplegable por categoría, transcripciones y enrutamiento por rol de soporte.</p>
+      </div>
+      <div class="studio-subrow-actions">
+        <div class="stats-strip" id="statsStrip">
+          <div class="stat-mini"><strong id="statOpen">0</strong><span data-i18n="statOpen">abiertos</span></div>
+          <div class="stat-mini"><strong id="statClosed">0</strong><span data-i18n="statClosed">cerrados</span></div>
+        </div>
+        <label class="sw" title="Activar sistema de tickets">
+          <input type="checkbox" id="cfgEnabled">
+          <span class="sw-track"><span class="sw-thumb"></span></span>
+          <span class="sw-label" data-i18n="activeLbl">Activo</span>
+        </label>
+        <a class="btn btn-secondary btn-sm" href="/commands?cat=tickets" data-i18n="backCommands">Ver comandos</a>
+      </div>
+    </div>
+
+    <!-- BAND 1: CONFIGURACION GENERAL -->
+    <section class="studio-band">
+      <div class="studio-band-head">
+        <div>
+          <h2 class="studio-band-title" data-i18n="cfgTitle">Configuración general</h2>
+          <p class="studio-band-desc" data-i18n="cfgSub">Valores por defecto al abrir un ticket en Discord.</p>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="cfgCategory" data-i18n="lblCategory">Categoría por defecto</label>
+          <select id="cfgCategory" class="ctrl-select"></select>
+        </div>
+        <div class="field">
+          <label for="cfgLogChannel" data-i18n="lblLogs">Canal de logs y transcripciones</label>
+          <select id="cfgLogChannel" class="ctrl-select"></select>
+        </div>
+        <div class="field">
+          <label for="cfgSupportRole" data-i18n="lblSupportRole">Rol de soporte</label>
+          <select id="cfgSupportRole" class="ctrl-select"></select>
+        </div>
+        <div class="field full">
+          <label for="cfgWelcome">
+            <span data-i18n="lblWelcome">Mensaje de bienvenida dentro del ticket</span>
+            <span id="welcomeCounter" class="num-tab">0/1500</span>
+          </label>
+          <textarea id="cfgWelcome" class="ctrl-textarea" maxlength="1500"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: CONSTRUCTOR Y VISTA PREVIA -->
+    <section class="studio-band">
+      <div class="studio-band-head">
+        <div>
+          <h2 class="studio-band-title" data-i18n="builderTitle">Constructor del panel de apertura</h2>
+          <p class="studio-band-desc" data-i18n="builderSub">Botón simple o menú desplegable con hasta 25 categorías personalizadas.</p>
+        </div>
+        <div class="seg" role="tablist" aria-label="Modo del panel" data-i18n-aria="panelModeAria">
+          <button type="button" class="seg-btn active" id="modeMenuBtn" role="tab" aria-selected="true" aria-controls="modeFieldsWrap" tabindex="0" data-i18n="modeMenu">Menú desplegable</button>
+          <button type="button" class="seg-btn" id="modeButtonBtn" role="tab" aria-selected="false" aria-controls="modeFieldsWrap" tabindex="-1" data-i18n="modeButton">Botón simple</button>
+        </div>
+      </div>
+
+      <div class="studio-split">
+        <div id="modeFieldsWrap" role="tabpanel" aria-labelledby="modeMenuBtn">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="panelChannel" data-i18n="lblTargetChannel">Canal destino del panel</label>
+              <select id="panelChannel" class="ctrl-select"></select>
+            </div>
+            <div class="field">
+              <label for="panelMessageId" data-i18n="lblMessageId">ID de mensaje a editar (opcional)</label>
+              <input type="text" id="panelMessageId" class="ctrl-input ctrl-mono" placeholder="Ej. 1345678901234567890" data-i18n-placeholder="phMessageId">
+            </div>
+            <div class="field">
+              <label for="panelTitle" data-i18n="lblPanelTitle">Título del panel</label>
+              <input type="text" id="panelTitle" class="ctrl-input" maxlength="100">
+            </div>
+            <div class="field" id="placeholderField">
+              <label for="panelPlaceholder" data-i18n="lblPlaceholder">Placeholder del menú</label>
+              <input type="text" id="panelPlaceholder" class="ctrl-input" maxlength="100">
+            </div>
+            <div class="field" id="buttonLabelField" hidden>
+              <label for="panelButtonLabel" data-i18n="lblBtnLabel">Texto del botón rojo</label>
+              <input type="text" id="panelButtonLabel" class="ctrl-input" maxlength="80">
+            </div>
+            <div class="field" id="buttonCatField" hidden>
+              <label for="panelButtonCat" data-i18n="lblBtnCat">Categoría / Motivo</label>
+              <input type="text" id="panelButtonCat" class="ctrl-input" maxlength="40" value="General">
+            </div>
+            <div class="field full">
+              <label for="panelDescription" data-i18n="lblPanelDesc">Descripción inicial (encima del listado)</label>
+              <textarea id="panelDescription" class="ctrl-textarea" maxlength="2000"></textarea>
+            </div>
+          </div>
+
+          <div id="menuCategoriesSection">
+            <div class="studio-band-head" style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);">
+              <div>
+                <h3 class="studio-band-title">
+                  <span data-i18n="catCountLabel">Categorías del menú</span>
+                  <span class="num-tab">(<span id="catCountNum">0</span>/25)</span>
+                </h3>
+              </div>
+              <div class="studio-bar-right">
+                <button type="button" id="addCatBtn" class="btn btn-secondary btn-sm" data-i18n="addCatBtn">+ Añadir categoría</button>
+                <button type="button" id="loadTemplateBtn" class="btn btn-secondary btn-sm" data-i18n="templateBtn">Cargar plantilla</button>
+                <button type="button" id="toggleImportBtn" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="importBox" data-i18n="importBtn">Importar / Exportar texto</button>
+              </div>
+            </div>
+
+            <div class="bulk-box" id="importBox" hidden>
+              <div class="field">
+                <label for="importTextarea" data-i18n="importLabel">Formato compatible con /tickets setup (emoji | Nombre | Subtexto | Descripción)</label>
+                <textarea id="importTextarea" class="ctrl-textarea ctrl-mono" rows="5"></textarea>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" id="applyImportBtn" class="btn btn-primary btn-sm" data-i18n="applyImportBtn">Aplicar texto</button>
+              </div>
+            </div>
+
+            <div class="cat-undo-bar" id="catUndoBar" role="status" aria-live="polite" hidden>
+              <span id="catUndoText"></span>
+              <button type="button" id="undoCatBtn" class="btn btn-secondary btn-sm" data-i18n="undoBtn">Deshacer</button>
+            </div>
+
+            <div class="rr-items" id="catItems"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);">
+            <button type="button" id="publishPanelBtn" class="btn btn-primary" data-i18n="publishBtn">Publicar Panel en Discord</button>
+            <button type="button" id="copySetupBtn" class="btn btn-secondary" data-i18n="copySetupBtn">Copiar formato /tickets setup</button>
+          </div>
+          <div class="status-msg" id="panelStatus" role="status" aria-live="polite" style="margin-top:10px;"></div>
+        </div>
+
+        <aside class="studio-sticky" aria-label="Vista previa en vivo de Discord" data-i18n-aria="previewAsideAria">
+          <div class="dc-preview-pane">
+            <div class="dc-preview-header">
+              <span class="dc-preview-label" data-i18n="previewLabel">Vista previa · Discord V2</span>
+              <div class="seg" role="tablist" aria-label="Vista de previsualización" data-i18n-aria="previewTabsAria">
+                <button type="button" class="seg-btn active" id="tabPanelPreview" role="tab" aria-selected="true" aria-controls="previewPanelView" tabindex="0" data-i18n="tabPanel">Panel de apertura</button>
+                <button type="button" class="seg-btn" id="tabTicketPreview" role="tab" aria-selected="false" aria-controls="previewTicketView" tabindex="-1" data-i18n="tabTicket">Dentro del ticket</button>
+              </div>
+            </div>
+
+            <div class="dc-msg-head">
+              <img src="/android-chrome-192x192.png" alt="RedBot" class="dc-avatar">
+              <div class="dc-author-line">
+                <span class="dc-author">RedBot</span>
+                <span class="dc-app-tag"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5L6.5 12L13.2 4.5"/></svg>APP</span>
+                <span class="dc-time" data-i18n="dcTime">Hoy a las 12:00</span>
+              </div>
+            </div>
+
+            <div id="previewPanelView" class="dc-v2-card" role="tabpanel" aria-labelledby="tabPanelPreview"></div>
+            <div id="previewTicketView" class="dc-v2-card" role="tabpanel" aria-labelledby="tabTicketPreview" hidden></div>
+
+            <div class="ticket-sim-bar">
+              <span class="ticket-sim-note" data-i18n="simNote">Haz clic en el menú o en Reclamar para probar.</span>
+              <select id="previewCatSelect" class="ctrl-select preview-cat-select" aria-label="Categoría simulada" data-i18n-aria="previewCatAria"></select>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><img src="/android-chrome-192x192.png" alt="RedBot" width="44" height="44"></div>
+          <p class="footer-desc">© 2026 RedBot.</p>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Proyecto</div>
+          <a href="/download">Descargador web</a>
+          <a href="/gralonium">Gralonium Docs</a>
+          <a href="/staff">Equipo</a>
+          <a href="https://github.com/ImNotCarzo/RedBot" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Soporte</div>
+          <a href="https://discord.gg/sYdyS8Ez3s">Servidor de soporte</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Legal</div>
+          <a href="/tos">Términos de Servicio</a>
+          <a href="/privacy">Política de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="save-dock" id="saveDock" role="region" aria-label="Cambios pendientes">
+    <div class="save-dock-msg">
+      <span class="save-dock-dot" aria-hidden="true"></span>
+      <span data-i18n="unsavedTxt">Tienes cambios sin guardar</span>
+    </div>
+    <div class="status-msg" id="configStatus" role="status" aria-live="polite"></div>
+    <div class="save-dock-actions">
+      <button type="button" id="dockDiscardBtn" class="btn btn-secondary btn-sm" data-i18n="btnDiscard">Descartar</button>
+      <button type="button" id="dockSaveBtn" class="btn btn-primary btn-sm" data-i18n="btnSave">Guardar cambios</button>
+    </div>
+  </div>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "Tickets - RedBot Dashboard",
+      en: {
+        crumbDash: "Dashboard",
+        crumbTickets: "Tickets",
+        demoBadge: "Demo mode",
+        reloadBtn: "Reload",
+        loginBtn: "Sign in",
+        botMissing: "RedBot is not in this server yet. Invite it to load channels, roles, and publish live panels.",
+        inviteGuildBtn: "Invite RedBot",
+        tktHead: "Support Tickets",
+        tktSub: "Design button or dropdown ticket panels per category, transcripts, and support role routing.",
+        statOpen: "open",
+        statClosed: "closed",
+        activeLbl: "Enabled",
+        backCommands: "View commands",
+        cfgTitle: "General configuration",
+        cfgSub: "Default settings used when a ticket is opened on Discord.",
+        lblCategory: "Default ticket category",
+        lblLogs: "Logs & transcripts channel",
+        lblSupportRole: "Support team role",
+        lblWelcome: "Welcome message inside each ticket",
+        builderTitle: "Opening panel designer",
+        builderSub: "Single button or dropdown menu with up to 25 custom categories.",
+        panelModeAria: "Panel mode",
+        modeMenu: "Dropdown menu",
+        modeButton: "Single button",
+        lblTargetChannel: "Target channel",
+        lblMessageId: "Message ID to edit (optional)",
+        phMessageId: "e.g. 1345678901234567890",
+        lblPanelTitle: "Panel title",
+        lblPlaceholder: "Menu placeholder",
+        lblBtnLabel: "Red button text",
+        lblBtnCat: "Category / Reason",
+        lblPanelDesc: "Intro description (above the options list)",
+        catCountLabel: "Menu categories",
+        addCatBtn: "+ Add category",
+        templateBtn: "Load template",
+        importBtn: "Import / Export text",
+        importLabel: "Compatible with /tickets setup (emoji | Name | Subtext | Description)",
+        applyImportBtn: "Apply text",
+        undoBtn: "Undo",
+        publishBtn: "Publish Panel to Discord",
+        copySetupBtn: "Copy /tickets setup format",
+        previewAsideAria: "Live Discord preview",
+        previewLabel: "Live preview · Discord V2",
+        previewTabsAria: "Preview view",
+        tabPanel: "Opening panel",
+        tabTicket: "Inside ticket",
+        dcTime: "Today at 12:00",
+        simNote: "Click the dropdown menu or Claim button to preview.",
+        previewCatAria: "Simulated category",
+        unsavedTxt: "You have unsaved changes",
+        btnDiscard: "Discard",
+        btnSave: "Save changes"
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script src="/dashboard/shared.js"></script>
+  <script src="/dashboard/tickets/tickets.js"></script>
+</body>
+</html>
