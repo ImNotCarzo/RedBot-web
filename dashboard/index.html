@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RedBot - Dashboard</title>
-  <meta name="description" content="Constructores visuales para bienvenidas, reaction roles, tickets, embeds, AutoMod y ajustes de servidor en RedBot.">
+  <title>RedBot - Seleccionar servidor</title>
+  <meta name="description" content="Selecciona un servidor de Discord para abrir el panel de administración de RedBot.">
   <meta name="theme-color" content="#ff383d">
   <link rel="canonical" href="https://redbot.me/dashboard">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -13,14 +13,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:title" content="RedBot - Dashboard">
-  <meta property="og:description" content="Constructores visuales para configurar RedBot sin complicaciones.">
+  <meta property="og:description" content="Selecciona tu servidor para configurar RedBot.">
   <meta property="og:image" content="https://redbot.me/android-chrome-512x512.png">
   <meta property="og:url" content="https://redbot.me/dashboard">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="RedBot - Dashboard">
-  <meta name="twitter:description" content="Constructores visuales para configurar RedBot sin complicaciones.">
+  <meta name="twitter:description" content="Selecciona tu servidor para configurar RedBot.">
   <meta name="twitter:image" content="https://redbot.me/android-chrome-512x512.png">
   <meta name="robots" content="index, follow">
   <script>
@@ -69,59 +69,36 @@
       <li><a href="/commands">Comandos</a></li>
       <li><a href="/ia">IA</a></li>
       <li><a href="/download">Descargas</a></li>
-      <li><a href="/vs">Comparativas</a></li>
       <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
     </ul>
   </nav>
 
-  <main id="contenido" class="studio-main hub-main">
-    <header class="studio-bar">
-      <div class="studio-crumbs">
-        <h1 class="studio-title" data-i18n="title">Dashboard</h1>
-      </div>
-      <div class="studio-bar-right">
-        <span class="studio-demo-note" id="demoModeNote">
-          <span class="studio-demo-dot" aria-hidden="true"></span>
-          <span data-i18n="demoBadge">Modo demo</span>
-        </span>
-      </div>
-    </header>
+  <main id="contenido" class="picker-main">
+    <div class="picker-hero">
+      <h1 data-i18n="pickerTitle">Elige un servidor</h1>
+      <p data-i18n="pickerSub">Selecciona el servidor que quieres administrar para abrir los ajustes y constructores del panel.</p>
+    </div>
 
-    <section class="studio-auth-strip" aria-label="Cuenta y servidor">
+    <section class="picker-guest-card" id="pickerAuthGuest">
       <div class="studio-user-info">
         <img src="/android-chrome-192x192.png" alt="Discord" class="studio-avatar" id="userAvatar">
         <div>
           <div class="studio-user-name" id="userName" data-i18n="guestTitle">Conecta tu cuenta de Discord</div>
-          <div class="studio-user-sub" id="userSub" data-i18n="guestSub">Inicia sesión para cargar tus servidores o prueba los editores en modo demo.</div>
+          <div class="studio-user-sub" id="userSub" data-i18n="guestSub">Inicia sesión para cargar los servidores donde tienes permiso de administración.</div>
         </div>
       </div>
-      <div class="studio-bar-right">
-        <div class="studio-guild-controls" id="guildControls" hidden>
-          <select id="guildSelect" class="ctrl-select studio-guild-select" aria-label="Seleccionar servidor"></select>
-          <button type="button" id="reloadGuildBtn" class="btn btn-secondary btn-sm" data-i18n="reloadBtn">Recargar</button>
-        </div>
-        <a id="loginBtn" class="btn btn-primary btn-sm" href="#" data-i18n="loginBtn">Iniciar sesión con Discord</a>
+      <div class="picker-guest-actions">
+        <a id="loginBtn" class="btn btn-primary" href="#" data-i18n="loginBtn">Iniciar sesión con Discord</a>
+        <a class="text-link" href="/dashboard/server" data-i18n="exploreDemo">Explorar en modo demo →</a>
       </div>
     </section>
 
-    <div class="studio-invite-banner" id="inviteBanner">
-      <p data-i18n="botMissing">RedBot aún no está en este servidor. Invítalo para cargar canales, roles y paneles reales.</p>
-      <a id="inviteGuildLink" class="btn btn-primary btn-sm" href="https://redbot.me/invite" target="_blank" rel="noopener noreferrer" data-i18n="inviteGuildBtn">Invitar RedBot a este servidor</a>
-    </div>
-
-    <section class="hub-section" aria-labelledby="hubBuildersHeading">
-      <h2 id="hubBuildersHeading" class="hub-section-title" data-i18n="secBuilders">Constructores de paneles</h2>
-      <div class="hub-grid" id="hubBuildersGrid"></div>
-    </section>
-
-    <section class="hub-section" aria-labelledby="hubAutomationHeading">
-      <h2 id="hubAutomationHeading" class="hub-section-title" data-i18n="secAutomation">Automatización y comunidad</h2>
-      <div class="hub-grid" id="hubAutomationGrid"></div>
-    </section>
-
-    <section class="hub-section" aria-labelledby="hubSystemHeading">
-      <h2 id="hubSystemHeading" class="hub-section-title" data-i18n="secSystem">Identidad, protección y servidor</h2>
-      <div class="hub-grid" id="hubSystemGrid"></div>
+    <section id="pickerGuildStage" hidden>
+      <div class="picker-toolbar">
+        <input type="search" id="pickerSearch" class="ctrl-input picker-search" placeholder="Buscar servidor..." aria-label="Buscar servidor" data-i18n-placeholder="searchPh" data-i18n-aria="searchAria">
+        <span class="picker-count" id="pickerCount"></span>
+      </div>
+      <div class="picker-grid" id="pickerGrid"></div>
     </section>
   </main>
 
@@ -154,19 +131,16 @@
 
   <script>
     window.REDBOT_I18N = {
-      titleEn: "RedBot - Dashboard",
+      titleEn: "RedBot - Select Server",
       en: {
-        title: "Dashboard",
-        demoBadge: "Demo mode",
+        pickerTitle: "Choose a server",
+        pickerSub: "Pick the server you want to manage to jump straight into settings and builders.",
         guestTitle: "Connect your Discord account",
-        guestSub: "Sign in to load your servers or explore every studio in demo mode.",
-        reloadBtn: "Reload",
+        guestSub: "Sign in to load the servers where you have management permissions.",
         loginBtn: "Sign in with Discord",
-        botMissing: "RedBot is not in this server yet. Invite it to load channels, roles, and live panels.",
-        inviteGuildBtn: "Invite RedBot to this server",
-        secBuilders: "Panel builders",
-        secAutomation: "Automation & community",
-        secSystem: "Identity, protection & server"
+        exploreDemo: "Explore in demo mode →",
+        searchPh: "Search server...",
+        searchAria: "Search server"
       }
     };
   </script>

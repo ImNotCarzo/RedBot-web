@@ -878,11 +878,11 @@
   const SIDEBAR_GROUPS = [
     [
       {
-        key: 'hub',
-        href: '/dashboard',
-        es: 'Inicio',
-        en: 'Overview',
-        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>'
+        key: 'server',
+        href: '/dashboard/server',
+        es: 'Servidor',
+        en: 'Server',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
       }
     ],
     [
@@ -967,8 +967,8 @@
       {
         key: 'custombot',
         href: '/dashboard/custombot',
-        es: 'CustomBot',
-        en: 'CustomBot',
+        es: 'Perfil del Bot',
+        en: 'Bot Profile',
         icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9.5 16.5h5"/></svg>',
         badge: (snap) => ((snap?.customBot?.botColor || snap?.customBot?.nickname || snap?.customBot?.bio) ? { dot: true } : null)
       },
@@ -979,21 +979,14 @@
         en: 'AutoMod',
         icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>',
         badge: (snap) => ((snap?.automod?.antiInvite?.enabled || snap?.automod?.antiSpam?.enabled || snap?.automod?.antiLinks?.enabled) ? { dot: true } : null)
-      },
-      {
-        key: 'server',
-        href: '/dashboard/server',
-        es: 'Servidor',
-        en: 'Server',
-        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
       }
     ]
   ];
 
-  function initDashboardSidebar(ctx) {
+  function initDashboardSidebar(ctx, onReloadClick) {
     const mainEl = document.getElementById('contenido');
     if (!mainEl || document.getElementById('fmSidebar')) {
-      return { updateBadges() {}, refreshLang() {} };
+      return { enabled: false, updateBadges() {}, refreshLang() {}, syncAuth() {} };
     }
 
     const footerEl = document.querySelector('body > footer');
@@ -1012,10 +1005,7 @@
     aside.setAttribute('aria-label', t('Navegación de estudios', 'Studio navigation'));
 
     const normalizedPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
-    const isItemActive = (item) => {
-      if (item.key === 'hub') return normalizedPath === '/dashboard';
-      return normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`);
-    };
+    const isItemActive = (item) => normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`);
 
     const groupsHtml = SIDEBAR_GROUPS.map((group, idx) => {
       const links = group.map((item) => {
@@ -1032,9 +1022,17 @@
 
     aside.innerHTML =
       '<div class="fm-head">' +
-        '<span class="fm-brand-text" data-sb-brand>RedBot Studio</span>' +
-        '<button type="button" class="fm-collapse-btn" id="fmCollapseBtn" aria-label="Colapsar barra lateral">' +
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>' +
+        '<div class="fm-guild-slot" id="fmGuildSlot">' +
+          '<div class="fm-demo-pill" id="fmDemoPill">' +
+            '<img src="/android-chrome-192x192.png" alt="" class="fm-demo-ico" aria-hidden="true">' +
+            `<span class="fm-demo-label">${escapeHtml(t('Modo demo', 'Demo mode'))}</span>` +
+          '</div>' +
+        '</div>' +
+        `<button type="button" class="fm-reload-btn" id="fmReloadBtn" aria-label="${escapeHtml(t('Recargar datos del servidor', 'Reload server data'))}" title="${escapeHtml(t('Recargar servidor', 'Reload server'))}">` +
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>' +
+        '</button>' +
+        `<button type="button" class="fm-mobile-close" id="fmMobileClose" aria-label="${escapeHtml(t('Cerrar menú', 'Close menu'))}">` +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
         '</button>' +
       '</div>' +
       `<div class="fm-nav" role="navigation" aria-label="Estudios">${groupsHtml}</div>` +
@@ -1043,6 +1041,21 @@
     shell.appendChild(aside);
     shell.appendChild(contentPane);
     document.body.classList.add('has-fm-sidebar');
+
+    // Mover el selector de servidor dentro de la cabecera de la sidebar
+    const guildSlot = $('fmGuildSlot');
+    const existingGuildSel = $('guildSelect');
+    if (guildSlot && existingGuildSel) {
+      guildSlot.appendChild(existingGuildSel);
+    }
+    const legacyGuildControls = $('guildControls');
+    if (legacyGuildControls) legacyGuildControls.hidden = true;
+
+    // Hacer que las migas de "Dashboard" apunten al selector de servidor si se entra a cambiar de servidor
+    mainEl.querySelectorAll('a.studio-crumb-link[href="/dashboard"]').forEach((a) => {
+      a.setAttribute('href', '/dashboard?pick=1');
+      a.dataset.baseHref = '/dashboard?pick=1';
+    });
 
     const backdrop = document.createElement('div');
     backdrop.id = 'fmBackdrop';
@@ -1104,15 +1117,16 @@
       document.documentElement.style.setProperty('--sb-w', `${w}px`);
       aside.classList.toggle('is-collapsed', !isMobile && state.collapsed);
       document.body.classList.toggle('fm-sb-collapsed', !isMobile && state.collapsed);
-      const collapseBtn = $('fmCollapseBtn');
-      if (collapseBtn) {
-        collapseBtn.setAttribute(
-          'aria-label',
-          isMobile
-            ? t('Cerrar menú lateral', 'Close sidebar menu')
-            : (state.collapsed ? t('Expandir barra lateral', 'Expand sidebar') : t('Colapsar barra lateral', 'Collapse sidebar'))
-        );
-      }
+    }
+
+    function syncAuth() {
+      const demoPill = $('fmDemoPill');
+      const reloadBtn = $('fmReloadBtn');
+      const combo = aside.querySelector('.guild-combo');
+      if (demoPill) demoPill.hidden = Boolean(ctx.authenticated);
+      if (reloadBtn) reloadBtn.hidden = !ctx.authenticated;
+      if (combo) combo.hidden = !ctx.authenticated;
+      if (legacyGuildControls) legacyGuildControls.hidden = true;
     }
 
     function hideTooltip() {
@@ -1139,18 +1153,26 @@
     }
 
     applySidebarState();
+    syncAuth();
 
-    $('fmCollapseBtn')?.addEventListener('click', () => {
-      if (window.innerWidth <= 960) {
-        setMobileOpen(false);
-        return;
+    $('fmReloadBtn')?.addEventListener('click', async () => {
+      const btn = $('fmReloadBtn');
+      if (typeof onReloadClick !== 'function') return;
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('is-spinning');
       }
-      state.collapsed = !state.collapsed;
-      state.explicit = true;
-      hideTooltip();
-      applySidebarState();
-      persistState();
+      try {
+        await onReloadClick();
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('is-spinning');
+        }
+      }
     });
+
+    $('fmMobileClose')?.addEventListener('click', () => setMobileOpen(false));
 
     mobileBtn?.addEventListener('click', () => {
       setMobileOpen(!aside.classList.contains('is-mobile-open'));
@@ -1284,15 +1306,24 @@
           if (lbl) lbl.textContent = isEn() ? item.en : item.es;
         }
       }
+      const demoLbl = aside.querySelector('.fm-demo-label');
+      if (demoLbl) demoLbl.textContent = t('Modo demo', 'Demo mode');
+      const reloadBtn = $('fmReloadBtn');
+      if (reloadBtn) {
+        reloadBtn.setAttribute('aria-label', t('Recargar datos del servidor', 'Reload server data'));
+        reloadBtn.title = t('Recargar servidor', 'Reload server');
+      }
+      const closeMobBtn = $('fmMobileClose');
+      if (closeMobBtn) closeMobBtn.setAttribute('aria-label', t('Cerrar menú', 'Close menu'));
       if (mobileBtn) mobileBtn.setAttribute('aria-label', t('Abrir menú de estudios', 'Open studio menu'));
       if (resizer) resizer.title = t('Arrastra para ajustar o colapsar', 'Drag to resize or collapse');
       applySidebarState();
     }
 
-    return { updateBadges, refreshLang };
+    return { enabled: true, updateBadges, refreshLang, syncAuth };
   }
 
-  function initStudio({ onSnapshot, onLangChange, onGuildChange } = {}) {
+  function initStudio({ onSnapshot, onLangChange, onGuildChange, onAuthReady, sidebar = true } = {}) {
     const urlParams = new URLSearchParams(window.location.search);
     const savedGuild = (() => {
       try { return sessionStorage.getItem(GUILD_STORAGE_KEY); } catch { return null; }
@@ -1310,7 +1341,9 @@
       isDirty: hasAnyUnsavedChanges
     };
 
-    const sidebarCtrl = initDashboardSidebar(ctx);
+    const sidebarCtrl = sidebar
+      ? initDashboardSidebar(ctx, reloadCurrentGuild)
+      : { enabled: false, updateBadges() {}, refreshLang() {}, syncAuth() {} };
 
     function applySnapshotUpdate(snap) {
       applyAccentCssVar(snap);
@@ -1319,7 +1352,6 @@
     }
 
     function syncLinksWithGuild() {
-      const q = ctx.selectedGuildId ? `?guild=${encodeURIComponent(ctx.selectedGuildId)}` : '';
       try {
         if (ctx.selectedGuildId) sessionStorage.setItem(GUILD_STORAGE_KEY, ctx.selectedGuildId);
         const curParams = new URLSearchParams(window.location.search);
@@ -1329,9 +1361,15 @@
       } catch {}
 
       document.querySelectorAll('[data-keep-guild]').forEach((a) => {
-        const base = a.dataset.baseHref || a.getAttribute('href').split('?')[0];
-        a.dataset.baseHref = base;
-        a.setAttribute('href', `${base}${q}`);
+        const rawBase = a.dataset.baseHref || a.getAttribute('href') || '';
+        a.dataset.baseHref = rawBase;
+        try {
+          const urlObj = new URL(rawBase, window.location.origin);
+          if (ctx.selectedGuildId) urlObj.searchParams.set('guild', ctx.selectedGuildId);
+          else urlObj.searchParams.delete('guild');
+          const nextQs = urlObj.searchParams.toString();
+          a.setAttribute('href', nextQs ? `${urlObj.pathname}?${nextQs}` : urlObj.pathname);
+        } catch {}
       });
     }
 
@@ -1382,6 +1420,7 @@
         if (guildControls) guildControls.hidden = true;
         if (inviteBanner) inviteBanner.classList.remove('visible');
       }
+      sidebarCtrl.syncAuth();
     }
 
     let comboWrap = null;
@@ -1517,6 +1556,7 @@
 
       comboWrap = document.createElement('div');
       comboWrap.className = 'guild-combo';
+      comboWrap.hidden = sidebarCtrl.enabled && !ctx.authenticated;
 
       comboTrigger = document.createElement('button');
       comboTrigger.type = 'button';
@@ -1733,6 +1773,7 @@
         ctx.snapshot = structuredClone(DEMO_SNAPSHOT);
         applySnapshotUpdate(ctx.snapshot);
       }
+      if (typeof onAuthReady === 'function') await onAuthReady(ctx);
     }
 
     $('guildSelect')?.addEventListener('change', async (e) => {

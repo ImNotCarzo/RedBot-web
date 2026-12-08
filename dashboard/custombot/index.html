@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CustomBot - RedBot Dashboard</title>
-  <meta name="description" content="Personaliza avatar, banner, apodo, biografía y color de acento global de RedBot en tu servidor.">
+  <title>Perfil del Bot - RedBot Dashboard</title>
+  <meta name="description" content="Personaliza avatar, banner, apodo, biografía y color del bot en tu servidor.">
   <meta name="theme-color" content="#ff383d">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -32,7 +32,6 @@
       <li><a href="/commands">Comandos</a></li>
       <li><a href="/ia">IA</a></li>
       <li><a href="/download">Descargas</a></li>
-      <li><a href="/vs">Comparativas</a></li>
       <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
     </ul>
   </nav>
@@ -44,7 +43,7 @@
         <span class="studio-crumb-sep" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </span>
-        <span class="studio-title" data-i18n="crumbCb">CustomBot</span>
+        <span class="studio-title" data-i18n="crumbCb">Perfil del Bot</span>
       </div>
       <div class="studio-bar-right">
         <span class="studio-demo-note" id="demoModeNote">
@@ -66,8 +65,8 @@
 
     <div class="studio-subrow">
       <div class="studio-subrow-copy">
-        <h1 data-i18n="cbHead">Perfil Personalizado del Bot (CustomBot)</h1>
-        <p data-i18n="cbSub">Personaliza el apodo, biografía, avatar, banner y color de acento global de RedBot solo para este servidor.</p>
+        <h1 data-i18n="cbHead">Perfil Personalizado del Bot</h1>
+        <p data-i18n="cbSub">Personaliza el apodo, biografía, avatar, banner y color del bot solo para este servidor.</p>
       </div>
       <div class="studio-subrow-actions">
         <button type="button" id="cbResetAllBtn" class="btn btn-secondary btn-sm" data-i18n="cbResetAll">Restablecer todo</button>
@@ -92,7 +91,7 @@
               <textarea id="cbBio" class="ctrl-textarea" maxlength="190" placeholder="Descripción visible en el perfil de RedBot dentro de tu servidor..."></textarea>
             </div>
             <div class="field full">
-              <label for="cbColorHex" data-i18n="cbLblColor">Color de acento global (tarjetas y embeds)</label>
+              <label for="cbColorHex" data-i18n="cbLblColor">Color del Bot</label>
               <div class="swatch-row" id="cbColorSwatches" style="margin-bottom: 8px;"></div>
               <div class="color-pair">
                 <input type="color" id="cbColorPicker" class="color-picker-btn" value="#ff383d">
@@ -194,23 +193,23 @@
 
   <script>
     window.REDBOT_I18N = {
-      titleEn: "CustomBot Studio - RedBot",
+      titleEn: "Bot Profile - RedBot",
       en: {
         crumbDash: "Dashboard",
-        crumbCb: "CustomBot",
+        crumbCb: "Bot Profile",
         demoBadge: "Demo mode",
         reloadBtn: "Reload",
         loginBtn: "Sign in",
         botMissing: "RedBot is not in this server yet. Invite it to customize its profile.",
         inviteGuildBtn: "Invite RedBot",
-        cbHead: "Custom Bot Profile (CustomBot)",
-        cbSub: "Customize RedBot's nickname, bio, avatar, banner, and global accent color for this server.",
+        cbHead: "Custom Bot Profile",
+        cbSub: "Customize RedBot's nickname, bio, avatar, banner, and bot color for this server.",
         cbResetAll: "Reset all",
-        cbSecIdentity: "Name, bio & accent color",
+        cbSecIdentity: "Name, bio & bot color",
         cbLblNick: "Server nickname (max 32)",
         cbNickPermWarn: "RedBot lacks Change Nickname permission in this server.",
         cbLblBio: "Server bio",
-        cbLblColor: "Global accent color (cards & embeds)",
+        cbLblColor: "Bot Color",
         cbColorReset: "Default",
         cbSecMedia: "Server avatar & banner",
         cbLblAvatar: "Server avatar (URL or file ≤ 8 MB)",

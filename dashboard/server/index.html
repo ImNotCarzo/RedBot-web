@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ajustes del Servidor - RedBot Dashboard</title>
-  <meta name="description" content="Configura prefijo, idioma, color del bot (custombot), canal de logs, Drama Watcher y contexto IA.">
+  <meta name="description" content="Configura prefijo, idioma, canal de logs, Drama Watcher, advertencias y contexto IA.">
   <meta name="theme-color" content="#ff383d">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -32,7 +32,6 @@
       <li><a href="/commands">Comandos</a></li>
       <li><a href="/ia">IA</a></li>
       <li><a href="/download">Descargas</a></li>
-      <li><a href="/vs">Comparativas</a></li>
       <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
     </ul>
   </nav>
@@ -67,10 +66,10 @@
     <div class="studio-subrow">
       <div class="studio-subrow-copy">
         <h1 data-i18n="genHead">Ajustes del Servidor</h1>
-        <p data-i18n="genSub">Personaliza identidad, color de acento global (custombot), logs, advertencias y contexto IA.</p>
+        <p data-i18n="genSub">Configura prefijo, idioma, logs, advertencias y contexto de IA para este servidor.</p>
       </div>
       <div class="studio-subrow-actions">
-        <a class="btn btn-secondary btn-sm" href="/dashboard/custombot" data-keep-guild data-i18n="goCustombot">Perfil CustomBot →</a>
+        <button type="button" id="srvResetAllBtn" class="btn btn-secondary btn-sm" data-i18n="srvResetAll">Restablecer todo</button>
       </div>
     </div>
 
@@ -89,16 +88,6 @@
                 <option value="es">Español (es)</option>
                 <option value="en">English (en)</option>
               </select>
-            </div>
-            <div class="field full">
-              <label for="genBotColorHex" data-i18n="genLblColor">Color del bot (custombot)</label>
-              <div class="swatch-row" id="botColorSwatches" style="margin-bottom: 8px;"></div>
-              <div class="color-pair">
-                <input type="color" id="genBotColorPicker" class="color-picker-btn" value="#ff383d">
-                <input type="text" id="genBotColorHex" class="ctrl-input ctrl-mono" maxlength="7" placeholder="#ff383d">
-                <button type="button" id="genBotColorReset" class="btn btn-secondary btn-sm" data-i18n="genColorReset">Por defecto</button>
-              </div>
-              <span class="field-hint" data-i18n="genColorHint">Reemplaza el rojo por defecto en las tarjetas y embeds de RedBot en este servidor.</span>
             </div>
           </div>
 
@@ -216,14 +205,11 @@
         botMissing: "RedBot is not in this server yet. Invite it to save live settings.",
         inviteGuildBtn: "Invite RedBot",
         genHead: "Server Settings",
-        genSub: "Customize identity, global bot accent color (custombot), audit logs, warnings, and AI context.",
-        goCustombot: "CustomBot Profile →",
-        secIdentity: "Bot identity",
+        genSub: "Configure prefix, language, audit logs, warnings, and AI context for this server.",
+        srvResetAll: "Reset all",
+        secIdentity: "General settings",
         genLblPrefix: "Bot prefix",
         genLblLang: "Server language",
-        genLblColor: "Bot accent color (custombot)",
-        genColorReset: "Default",
-        genColorHint: "Replaces RedBot's default red accent across cards and embeds in this server.",
         secMod: "Logs & moderation",
         genLblLogs: "General logs channel",
         genLblDrama: "Drama Watcher channel",

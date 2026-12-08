@@ -71,7 +71,7 @@
     const v2 = $('cbPrevV2');
     v2.style.borderLeftColor = hex;
     v2.innerHTML = `
-      <div class="dc-v2-h3">${escapeHtml(t('Color de acento en comandos', 'Accent color in commands'))}</div>
+      <div class="dc-v2-h3">${escapeHtml(t('Color del Bot en comandos', 'Bot Color in commands'))}</div>
       <div class="dc-v2-text">${escapeHtml(t('Todas las tarjetas y respuestas de RedBot usarán este color en este servidor.', 'All RedBot cards and embeds will use this accent in this server.'))}</div>
       <div class="dc-fields" style="margin-top:10px;">
         <div><div class="dc-field-name">${escapeHtml(t('Apodo', 'Nickname'))}</div><div class="dc-field-val"><code class="dc-code">${escapeHtml(nick)}</code></div></div>

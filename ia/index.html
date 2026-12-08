@@ -48,6 +48,48 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <style>
+    .ia-comp-table { width: 100%; border-collapse: collapse; }
+    .ia-comp-table th:nth-child(1) { width: 38%; }
+    .ia-comp-table th:nth-child(2),
+    .ia-comp-table th:nth-child(3) { width: 31%; }
+    .ia-comp-table th,
+    .ia-comp-table td {
+      padding: 15px 18px;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+    .ia-comp-link {
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      border-bottom: 1px dashed rgba(255, 122, 117, 0.42);
+      padding-bottom: 1px;
+      transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+    .ia-comp-link:hover,
+    .ia-comp-link:focus-visible {
+      color: var(--signal-text);
+      border-bottom-color: var(--signal-text);
+    }
+    .ia-comp-link-arrow {
+      font-size: 0.85em;
+      color: var(--signal-text);
+      transition: transform 150ms var(--ease-out);
+    }
+    .ia-comp-link:hover .ia-comp-link-arrow {
+      transform: translateX(2px);
+    }
+    @media (max-width: 680px) {
+      .ia-comp-table th,
+      .ia-comp-table td {
+        padding: 12px;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -63,7 +105,6 @@
       <li><a href="/commands">Comandos</a></li>
       <li><a href="/ia" aria-current="page">IA</a></li>
       <li><a href="/download">Descargas</a></li>
-      <li><a href="/vs">Comparativas</a></li>
       <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
     </ul>
   </nav>
@@ -149,7 +190,7 @@
       <h2 data-i18n="s2Title">¿Por qué RedBot y no otros bots de IA?</h2>
 
       <div class="table-responsive">
-        <table class="comp-table">
+        <table class="comp-table ia-comp-table">
           <thead>
             <tr>
               <th data-i18n="thFeat">Función</th>
@@ -160,43 +201,43 @@
           <tbody>
             <tr>
               <td><strong data-i18n="r1Name">Costo mensual</strong></td>
-              <td class="highlight-col"><span class="badge-tag badge-free" data-i18n="r1Red">Gratis ($0)</span></td>
-              <td data-i18n="r1Other">Desde $3.49 a $14.99 / mes (ej. MEE6 AI)</td>
+              <td class="highlight-col"><span class="badge-tag badge-free" data-i18n="r1Red">Gratis</span></td>
+              <td data-i18n="r1Other">Desde $3.49 a $14.99 / mes</td>
             </tr>
             <tr>
               <td><strong data-i18n="r2Name">Requiere API Key externa</strong></td>
-              <td class="highlight-col" data-i18n-html="r2Red"><span class="check-icon">✔</span> No (Gemini y Groq integrados)</td>
+              <td class="highlight-col" data-i18n-html="r2Red"><span class="check-icon">✔</span> No, Gemini y Groq integrados</td>
               <td data-i18n-html="r2Other"><span class="cross-icon">✗</span> Frecuentemente sí</td>
             </tr>
             <tr>
               <td><strong data-i18n="r3Name">Memoria por hilo y contexto del servidor</strong></td>
-              <td class="highlight-col" data-i18n-html="r3Red"><span class="check-icon">✔</span> Sí (/ai ask + FAQ en /server setup)</td>
+              <td class="highlight-col" data-i18n-html="r3Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=ask"><span class="check-icon">✔</span> <span>Hasta 10 turnos y FAQ del servidor</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
               <td data-i18n-html="r3Other"><span class="cross-icon">✗</span> Respuestas aisladas</td>
             </tr>
             <tr>
               <td><strong data-i18n="r4Name">Transcripción de voz y OCR</strong></td>
-              <td class="highlight-col" data-i18n-html="r4Red"><span class="check-icon">✔</span> Sí (/ai transcribe + /ai ocr)</td>
-              <td data-i18n-html="r4Other"><span class="cross-icon">✗</span> Muy pocos lo tienen</td>
+              <td class="highlight-col" data-i18n-html="r4Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=transcribe"><span class="check-icon">✔</span> <span>Audio, video y lectura de imágenes</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
+              <td data-i18n-html="r4Other"><span class="cross-icon">✗</span> Muy pocos lo ofrecen</td>
             </tr>
             <tr>
               <td><strong data-i18n="r5Name">Búsqueda semántica en mensajes</strong></td>
-              <td class="highlight-col" data-i18n-html="r5Red"><span class="check-icon">✔</span> Sí (/ai search nativo)</td>
+              <td class="highlight-col" data-i18n-html="r5Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=search"><span class="check-icon">✔</span> <span>Búsqueda nativa por significado</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
               <td data-i18n-html="r5Other"><span class="cross-icon">✗</span> No disponible</td>
             </tr>
             <tr>
               <td><strong data-i18n="r6Name">Discord AutoMod desde lenguaje natural</strong></td>
-              <td class="highlight-col" data-i18n-html="r6Red"><span class="check-icon">✔</span> Sí (/mod automod-ai)</td>
+              <td class="highlight-col" data-i18n-html="r6Red"><a class="ia-comp-link" href="/commands?cat=moderacion&amp;q=automod-ai"><span class="check-icon">✔</span> <span>Reglas nativas desde texto</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
               <td data-i18n-html="r6Other"><span class="cross-icon">✗</span> Configuración manual</td>
             </tr>
             <tr>
               <td><strong data-i18n="r7Name">User App y menús contextuales</strong></td>
-              <td class="highlight-col" data-i18n-html="r7Red"><span class="check-icon">✔</span> Sí (servidores y DMs)</td>
-              <td data-i18n-html="r7Other"><span class="cross-icon">✗</span> Solo con admin en servidor</td>
+              <td class="highlight-col" data-i18n-html="r7Red"><span class="check-icon">✔</span> Disponible en servidores y DMs</td>
+              <td data-i18n-html="r7Other"><span class="cross-icon">✗</span> Solo con permisos de admin</td>
             </tr>
             <tr>
               <td><strong data-i18n="r8Name">Límite artificial de mensajes</strong></td>
-              <td class="highlight-col" data-i18n-html="r8Red"><span class="check-icon">✔</span> Sin topes diarios de pago</td>
-              <td data-i18n-html="r8Other"><span class="cross-icon">✗</span> Ej. 10 /write cada 30 días gratis</td>
+              <td class="highlight-col" data-i18n-html="r8Red"><span class="check-icon">✔</span> Sin cuotas diarias de pago</td>
+              <td data-i18n-html="r8Other"><span class="cross-icon">✗</span> Cuotas diarias o mensuales estrictas</td>
             </tr>
           </tbody>
         </table>
@@ -294,29 +335,29 @@
         thFeat: "Feature",
         thOther: "Other AI Bots",
         r1Name: "Monthly cost",
-        r1Red: "Free ($0)",
-        r1Other: "From $3.49 to $14.99 / mo (e.g. MEE6 AI)",
+        r1Red: "Free",
+        r1Other: "From $3.49 to $14.99 / mo",
         r2Name: "Requires external API Key",
-        r2Red: '<span class="check-icon">✔</span> No (Gemini & Groq built in)',
+        r2Red: '<span class="check-icon">✔</span> No, Gemini & Groq built in',
         r2Other: '<span class="cross-icon">✗</span> Often yes',
         r3Name: "Thread memory & server context",
-        r3Red: '<span class="check-icon">✔</span> Yes (/ai ask + /server setup FAQ)',
+        r3Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=ask"><span class="check-icon">✔</span> <span>Up to 10 turns &amp; server FAQ</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
         r3Other: '<span class="cross-icon">✗</span> Isolated replies',
         r4Name: "Voice transcription & OCR",
-        r4Red: '<span class="check-icon">✔</span> Yes (/ai transcribe + /ai ocr)',
+        r4Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=transcribe"><span class="check-icon">✔</span> <span>Audio, video &amp; image OCR</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
         r4Other: '<span class="cross-icon">✗</span> Very rare',
         r5Name: "Semantic message search",
-        r5Red: '<span class="check-icon">✔</span> Yes (native /ai search)',
+        r5Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=search"><span class="check-icon">✔</span> <span>Native search by meaning</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
         r5Other: '<span class="cross-icon">✗</span> Not available',
         r6Name: "Natural-language Discord AutoMod",
-        r6Red: '<span class="check-icon">✔</span> Yes (/mod automod-ai)',
+        r6Red: '<a class="ia-comp-link" href="/commands?cat=moderacion&q=automod-ai"><span class="check-icon">✔</span> <span>Native rules from plain text</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
         r6Other: '<span class="cross-icon">✗</span> Manual setup',
         r7Name: "User App & context menus",
-        r7Red: '<span class="check-icon">✔</span> Yes (servers & DMs)',
+        r7Red: '<span class="check-icon">✔</span> Available in servers & DMs',
         r7Other: '<span class="cross-icon">✗</span> Server admin required',
         r8Name: "Artificial daily message caps",
         r8Red: '<span class="check-icon">✔</span> No paid daily caps',
-        r8Other: '<span class="cross-icon">✗</span> e.g. 10 /write per 30 days free',
+        r8Other: '<span class="cross-icon">✗</span> Strict daily or monthly caps',
         s3Title: "Frequently asked questions",
         q1: "How do I reset a conversation or customize server context?",
         a1: 'Run <code>/ai askreset</code> (or <code>.askreset</code>) to immediately clear up to 10 stored turns, or wait 10 minutes of inactivity for automatic expiration. Server admins can also set reference context (rules, roles, or FAQ) via the <strong>AI Context</strong> button in <code>/server setup</code>.',
