@@ -33,6 +33,7 @@
       },
       footerLinks: {
         '/download': 'Web Downloader',
+        '/vs': 'Comparisons',
         '/gralonium': 'Gralonium Docs',
         '/staff': 'Team',
         'https://discord.gg/sYdyS8Ez3s': 'Support Server',

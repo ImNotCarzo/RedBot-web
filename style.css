@@ -715,6 +715,11 @@ footer {
   padding: 44px 40px 100px;
 }
 
+body.page-wide .page-header,
+body.page-wide .content {
+  max-width: 1120px;
+}
+
 .cl {
   margin-bottom: 44px;
   padding-bottom: 44px;
@@ -925,7 +930,7 @@ footer {
 
 .comp-table th,
 .comp-table td {
-  padding: 15px 16px;
+  padding: 14px 14px;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
   transition: background-color 150ms var(--ease-out);
@@ -937,7 +942,7 @@ footer {
   font-weight: 600;
   font-size: var(--text-sm);
   border-bottom: 1px solid var(--line-strong);
-  padding: 14px 16px;
+  padding: 14px 14px;
 }
 
 .comp-table th.highlight-col {

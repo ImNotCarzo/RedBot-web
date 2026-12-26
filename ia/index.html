@@ -68,14 +68,21 @@
       align-items: center;
       gap: 6px;
       font-weight: 500;
-      border-bottom: 1px dashed rgba(255, 122, 117, 0.42);
-      padding-bottom: 1px;
-      transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+      transition: color 150ms var(--ease-out);
+    }
+    .ia-comp-link > span:last-child {
+      text-decoration: underline;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 150ms var(--ease-out);
     }
     .ia-comp-link:hover,
     .ia-comp-link:focus-visible {
       color: var(--signal-text);
-      border-bottom-color: var(--signal-text);
+    }
+    .ia-comp-link:hover > span:last-child,
+    .ia-comp-link:focus-visible > span:last-child {
+      text-decoration-color: var(--signal-text);
     }
     .ia-cap-list {
       display: grid;
@@ -85,7 +92,7 @@
       margin: 24px 0 12px;
     }
     .ia-cap-item {
-      padding: 22px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
@@ -106,8 +113,9 @@
     }
     .ia-cap-item code {
       font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      color: var(--text-mute);
+      font-size: 0.8125rem;
+      color: var(--signal-text);
+      opacity: 0.9;
       background: transparent;
       padding: 0;
       align-self: flex-start;
@@ -316,6 +324,7 @@
         <div class="footer-section">
           <div class="footer-title">Proyecto</div>
           <a href="/download">Descargador web</a>
+          <a href="/vs">Comparativas</a>
           <a href="/gralonium">Gralonium Docs</a>
           <a href="/staff">Equipo</a>
           <a href="https://github.com/ImNotCarzo/RedBot" target="_blank" rel="noopener noreferrer">GitHub</a>

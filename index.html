@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RedBot - Administra tu servidor con total facilidad</title>
+  <title>RedBot - Moderación, IA y tickets gratis para Discord</title>
   <meta name="description" content="Imagina un bot simple e intuitivo. Sin configuraciones complejas y operativo desde la primera instalación.">
   <meta name="theme-color" content="#dc3733">
   <link rel="canonical" href="https://redbot.me/">
@@ -99,6 +99,9 @@
 
     .hero-cta-row {
       display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
       justify-content: flex-start;
     }
 
@@ -302,15 +305,20 @@
 
     .stage-ticket-select {
       min-height: 40px;
-      min-width: 220px;
-      background: #14161b;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 340px;
+      background-color: #1e1f22;
+      border: 1px solid #383a40;
+      border-radius: 6px;
       color: #f2f3f5;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-family: inherit;
       font-size: var(--text-sm);
       cursor: pointer;
+    }
+
+    .stage-ticket-select:hover {
+      border-color: #4e5058;
     }
 
     .stage-ticket-select:focus-visible {
@@ -324,7 +332,23 @@
       padding-top: 12px;
       border-top: 1px solid var(--line);
       font-size: var(--text-sm);
-      color: #b5bac1;
+      color: #d5f2df;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-ticket-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #23a55a;
+      flex-shrink: 0;
+    }
+
+    .stage-ticket-foot {
+      margin-top: 8px;
     }
 
     /* BANDA EDITORIAL: CIFRA ÚNICA REAL + IMAGEN PROPIA */
@@ -391,15 +415,27 @@
       margin: 0;
     }
 
+    .product-figure-link {
+      display: block;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+      background: var(--surface);
+      transition: border-color 160ms var(--ease-out);
+    }
+
+    .product-figure-link:hover,
+    .product-figure-link:focus-visible {
+      border-color: var(--signal-border);
+    }
+
     .product-figure img {
       display: block;
       width: 100%;
       height: auto;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
+      object-position: top center;
     }
 
     .product-figure figcaption {
@@ -470,7 +506,13 @@
     }
     .cta-final h2 { font-size: clamp(1.75rem, 3.2vw, 2.45rem); letter-spacing: -0.01em; margin-bottom: 8px; }
     .cta-final p { color: var(--text-dim); margin: 0; font-size: var(--text-body); max-width: 48ch; }
-    .cta-final-actions { flex-shrink: 0; }
+    .cta-final-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
 
     @media (max-width: 960px) {
       .hero-wrap { padding: 112px 32px 64px; }
@@ -483,7 +525,7 @@
       .hero-wrap { margin-top: -69px; padding: 94px 20px 44px; }
       .hero-intro { margin-bottom: 24px; }
       .stage-bar { padding: 0 8px; }
-      .stage-tabs { width: 100%; flex-wrap: wrap; overflow-x: visible; gap: 2px; }
+      .stage-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 2px; }
       .stage-tab { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 8px 10px; font-size: var(--text-sm); }
       .stage-panel { padding: 16px; }
       .demo-v2-fields { grid-template-columns: 1fr; }
@@ -518,11 +560,12 @@
     <section class="hero-wrap">
       <div class="hero-inner">
         <div class="hero-intro">
-          <h1 data-nosnippet data-i18n="heroTitle">Administra tu servidor con total facilidad.</h1>
+          <h1 data-nosnippet data-i18n="heroTitle">Modera, automatiza y usa IA en tu servidor.</h1>
           <div class="hero-side">
-            <p class="hero-desc" data-i18n="heroDesc">Moderación directa, IA multimodal y tickets con diseñador web en un solo bot gratuito para Discord.</p>
+            <p class="hero-desc" data-i18n="heroDesc">Moderación, tickets con diseñador web, alertas sociales e IA multimodal en Discord. Sin planes de pago.</p>
             <div class="hero-cta-row">
               <a class="btn btn-primary" href="https://redbot.me/invite" data-i18n="ctaInvite">Autorizar en servidor</a>
+              <a class="text-link" href="/commands" id="heroCmdsLink" data-i18n="heroCmds">Ver los 131 comandos</a>
             </div>
           </div>
         </div>
@@ -534,7 +577,7 @@
                 <span data-i18n="tabMod">Moderación</span>
               </button>
               <button type="button" class="stage-tab" id="stageTabAi" role="tab" aria-selected="false" aria-controls="stagePanelAi" tabindex="-1">
-                <span data-i18n="tabAi">Inteligencia Artificial</span>
+                <span data-i18n="tabAi">IA</span>
               </button>
               <button type="button" class="stage-tab" id="stageTabTickets" role="tab" aria-selected="false" aria-controls="stagePanelTickets" tabindex="-1">
                 <span data-i18n="tabTickets">Tickets</span>
@@ -610,9 +653,11 @@
                       <option value="reportes" data-i18n="ticketOptReports">Reportes</option>
                       <option value="vip" data-i18n="ticketOptVip">Compras y VIP</option>
                     </select>
-                    <a href="/dashboard/tickets" class="text-link" data-i18n="demoTicketLink">Abrir diseñador completo</a>
                   </div>
                   <div class="stage-ticket-live" id="stageTicketLive" role="status" aria-live="polite"></div>
+                  <div class="stage-ticket-foot">
+                    <a href="/dashboard/tickets" class="text-link" data-i18n="demoTicketLink">Abrir diseñador completo</a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -629,17 +674,19 @@
           <span class="stat-figure" id="stat-servers">131</span>
           <span class="stat-figure-label" data-i18n="statServers">servidores activos</span>
         </div>
-        <p class="stat-source" data-i18n="statSource">Cifra consultada en vivo desde /api/stats. Incluye 131 comandos gratuitos, sin planes ni topes.</p>
+        <p class="stat-source" data-i18n="statSource">Conteo en tiempo real de los servidores donde RedBot está conectado ahora mismo.</p>
       </div>
       <figure class="product-figure">
-        <img src="/assets/studio-showcase.jpg" width="1280" height="720" loading="lazy" alt="Espacio de trabajo oscuro de RedBot con registros de moderación y panel de control de tickets">
-        <figcaption data-i18n="showcaseCaption">Panel web y flujo de moderación diseñados para servidores reales en Discord.</figcaption>
+        <a href="/dashboard/tickets" class="product-figure-link">
+          <img src="/assets/studio-showcase.png" width="1280" height="720" loading="lazy" alt="Constructor web de tickets de RedBot con vista previa en vivo de Discord">
+        </a>
+        <figcaption data-i18n="showcaseCaption">Constructor web de tickets en redbot.me/dashboard/tickets con vista previa en vivo de Discord.</figcaption>
       </figure>
     </section>
 
     <section class="section" id="features">
       <div class="section-head">
-        <h2 data-i18n="featHead">Arquitectura y funciones</h2>
+        <h2 data-i18n="featHead">Qué resuelve en el día a día</h2>
         <p data-i18n="featSub">Herramientas construidas para responder rápido en servidores activos y chats privados.</p>
       </div>
       <div class="feature-list">
@@ -730,11 +777,12 @@
     <section class="cta-final">
       <div class="cta-final-inner">
         <div>
-          <h2 data-i18n="ctaFinalTitle">¿Listo para simplificar tu servidor?</h2>
-          <p data-i18n="ctaFinalDesc">Añádelo a Discord en segundos y pruébalo con tu propia comunidad.</p>
+          <h2 data-i18n="ctaFinalTitle">Pruébalo en tu servidor hoy mismo</h2>
+          <p data-i18n="ctaFinalDesc">Se instala en dos clics y funciona desde el primer comando, sin cuenta ni tarjeta.</p>
         </div>
         <div class="cta-final-actions">
           <a class="btn btn-primary" href="https://redbot.me/invite" data-i18n="ctaInvite">Autorizar en servidor</a>
+          <a class="text-link" href="/vs" data-i18n="ctaCompare">Comparar con otros bots</a>
         </div>
       </div>
     </section>
@@ -750,6 +798,7 @@
         <div class="footer-section">
           <div class="footer-title">Proyecto</div>
           <a href="/download">Descargador web</a>
+          <a href="/vs">Comparativas</a>
           <a href="/gralonium">Gralonium Docs</a>
           <a href="/staff">Equipo</a>
           <a href="https://github.com/ImNotCarzo/RedBot" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -769,15 +818,16 @@
 
   <script>
     window.REDBOT_I18N = {
-      titleEn: "RedBot - Manage your Discord server effortlessly",
+      titleEn: "RedBot - Free Moderation, AI & Tickets for Discord",
       en: {
-        heroTitle: "Manage your server with complete ease.",
-        heroDesc: "Direct moderation, multimodal AI, and a visual ticket designer in one free Discord bot.",
+        heroTitle: "Moderate, automate, and run AI in your server.",
+        heroDesc: "Moderation, visual ticket panels, social alerts, and multimodal AI for Discord. No paid tiers.",
         ctaInvite: "Add to server",
+        heroCmds: "Browse all 131 commands",
         demoAria: "Interactive RedBot Discord showcase",
         stageTabsAria: "Demo features",
         tabMod: "Moderation",
-        tabAi: "Artificial Intelligence",
+        tabAi: "AI",
         tabTickets: "Tickets",
         slashUsed: "used",
         demoBanCard: '<div class="demo-v2-head">User banned</div><div class="demo-v2-sep"></div><div class="demo-v2-fields"><div><div class="demo-v2-fname">User</div><div class="demo-v2-fval"><span class="demo-mention">@Manlexo</span> (<strong>Manlexo</strong>)</div></div><div><div class="demo-v2-fname">Deleted messages</div><div class="demo-v2-fval"><code>0 days</code></div></div><div><div class="demo-v2-fname">Reason</div><div class="demo-v2-fval">spam</div></div></div><div class="demo-v2-sub">Moderator: carzo.</div>',
@@ -794,9 +844,9 @@
         bandTitle: "Everything free out of the box, zero paywalls",
         bandDesc: "Audit logs, AI AutoMod, autoroles, TagScript, and tickets unlocked from install.",
         statServers: "active servers",
-        statSource: "Live count fetched from /api/stats. Includes 131 free commands with no plans or caps.",
-        showcaseCaption: "Web studio and moderation workflow designed for real Discord communities.",
-        featHead: "Architecture & features",
+        statSource: "Real-time count of Discord servers currently running RedBot.",
+        showcaseCaption: "Web ticket designer at redbot.me/dashboard/tickets with a live Discord preview.",
+        featHead: "What it handles day to day",
         featSub: "Built to respond fast across active communities and private chats.",
         feat1Title: "Conversational memory",
         feat1Desc: "Preserves thread context up to 10 turns and uses the server FAQ knowledge you configure.",
@@ -810,8 +860,9 @@
         cmdHead: "Command directory",
         cmdSub: "Pick a category to browse its commands, options, and examples.",
         cmdMore: "Browse all 131 commands",
-        ctaFinalTitle: "Ready to simplify your server?",
-        ctaFinalDesc: "Add RedBot to Discord in seconds and try it with your community."
+        ctaFinalTitle: "Try RedBot in your server today",
+        ctaFinalDesc: "Installs in two clicks and works from the first command, with no account or card required.",
+        ctaCompare: "Compare with other bots"
       }
     };
   </script>
@@ -960,11 +1011,12 @@
       if (typeof data.total === "number" && data.total > 0) {
         const commandsEl = document.getElementById("stat-commands");
         if (commandsEl) commandsEl.textContent = `${data.total}`;
+        const isEn = window.RedBotI18n && window.RedBotI18n.getLang() === "en";
+        const label = isEn ? `Browse all ${data.total} commands` : `Ver los ${data.total} comandos`;
         const cmdMoreEl = document.getElementById("cmdMoreLink");
-        if (cmdMoreEl) {
-          const isEn = window.RedBotI18n && window.RedBotI18n.getLang() === "en";
-          cmdMoreEl.textContent = isEn ? `Browse all ${data.total} commands` : `Ver los ${data.total} comandos`;
-        }
+        if (cmdMoreEl) cmdMoreEl.textContent = label;
+        const heroCmdsEl = document.getElementById("heroCmdsLink");
+        if (heroCmdsEl) heroCmdsEl.textContent = label;
       }
     }
 
