@@ -131,7 +131,7 @@
         <div class="alt-card">
           <div>
             <h3 data-i18n="c2Title">Buscador del servidor</h3>
-            <p data-i18n="c2Desc">Encuentra decisiones pasadas o mensajes antiguos por su significado y reenvía el mensaje original intacto.</p>
+            <p data-i18n="c2Desc">Encuentra mensajes antiguos por significado con filtros por orden y antigüedad (orden, desde) y reenvía el original intacto.</p>
           </div>
           <code data-i18n="c2Code">/ai search · .aisearch &lt;consulta&gt;</code>
         </div>
@@ -249,7 +249,7 @@
       <div class="faq-grid">
         <details class="faq-item" open>
           <summary class="faq-question"><span class="faq-q-text" data-i18n="q1">¿Cómo reinicio la conversación o personalizo el contexto del servidor?</span></summary>
-          <div class="faq-answer" data-i18n-html="a1">Ejecuta <code>/ai askreset</code> (o <code>.askreset</code>) para limpiar al instante tus hasta 10 turnos guardados, o espera 10 minutos de inactividad para que expiren automáticamente. Si administras un servidor, puedes definir información de referencia (reglas, roles o FAQ) desde el botón <strong>Contexto IA</strong> en <code>/server setup</code>.</div>
+          <div class="faq-answer" data-i18n-html="a1">Pulsa el botón <strong>Reiniciar memoria</strong> en cualquier respuesta de <code>/ai ask</code>, ejecuta <code>/ai askreset</code> (o <code>.askreset</code>) para limpiar tus hasta 10 turnos guardados, o espera 10 minutos de inactividad. Si administras un servidor, define referencia (reglas, roles o FAQ) desde <strong>Contexto IA</strong> en <code>/server setup</code>.</div>
         </details>
         <details class="faq-item">
           <summary class="faq-question"><span class="faq-q-text" data-i18n="q2">¿Qué modelos de IA usa RedBot?</span></summary>
@@ -311,7 +311,7 @@
         c1Desc: "Answer text or images with 10-turn thread memory and your server FAQ context.",
         c1Code: "/ai ask · .ask <question>",
         c2Title: "Server search",
-        c2Desc: "Locate past decisions or messages by meaning and forward the original message intact.",
+        c2Desc: "Locate past messages by meaning with sort and age filters (orden, desde) and forward the original message intact.",
         c2Code: "/ai search · .aisearch <query>",
         c3Title: "Natural-language AutoMod",
         c3Desc: "Describe what to block in plain language and generate native Discord AutoMod rules.",
@@ -360,7 +360,7 @@
         r8Other: '<span class="cross-icon">✗</span> Strict daily or monthly caps',
         s3Title: "Frequently asked questions",
         q1: "How do I reset a conversation or customize server context?",
-        a1: 'Run <code>/ai askreset</code> (or <code>.askreset</code>) to immediately clear up to 10 stored turns, or wait 10 minutes of inactivity for automatic expiration. Server admins can also set reference context (rules, roles, or FAQ) via the <strong>AI Context</strong> button in <code>/server setup</code>.',
+        a1: 'Click the <strong>Reset memory</strong> button on any <code>/ai ask</code> reply, run <code>/ai askreset</code> (or <code>.askreset</code>) to clear up to 10 stored turns, or wait 10 minutes of inactivity. Server admins can also set reference context (rules, roles, or FAQ) via <strong>AI Context</strong> in <code>/server setup</code>.',
         q2: "Which AI models power RedBot?",
         a2: 'RedBot combines automatic fallback across <strong>Google Gemini and Gemma</strong> models (for chat, vision, OCR, semantic search, and rule generation in <code>/mod automod-ai</code>) with <strong>Groq Whisper</strong> for fast audio and video transcription.',
         q3: "Can I use AI features without being a server administrator?",

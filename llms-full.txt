@@ -2,7 +2,7 @@
 
 Website: https://redbot.me
 Dashboard: https://redbot.me/dashboard
-Tickets Panel: https://redbot.me/tickets
+Tickets Panel: https://redbot.me/dashboard/tickets
 Commands: https://redbot.me/commands
 AI Suite: https://redbot.me/ia
 Invite: https://redbot.me/invite
@@ -13,7 +13,7 @@ Privacy Policy: https://redbot.me/privacy
 Terms of Service: https://redbot.me/tos
 
 ## Resumen Ejecutivo
-RedBot es un bot multipropósito de Discord construido con `discord.js` (Components V2 y Modales V2), MongoDB, Google Gemini/Gemma y Groq Whisper. Ofrece **128 comandos distribuidos en 10 categorías**, **6 menús contextuales** de clic derecho, compatibilidad completa con **User App** (para usarlo en DMs o cualquier servidor sin permisos de administrador) y un **panel web opcional con Discord OAuth2** en `https://redbot.me`.
+RedBot es un bot multipropósito de Discord construido con `discord.js` v14.29 (Components V2 y Modales V2 vía `gralonium v0.6.1`), MongoDB, Google Gemini/Gemma y Groq Whisper. Ofrece **131 comandos distribuidos en 10 categorías**, **6 menús contextuales** de clic derecho, compatibilidad completa con **User App** (para usarlo en DMs o cualquier servidor sin permisos de administrador) y un **panel web opcional con Discord OAuth2** en `https://redbot.me`.
 
 A diferencia de bots tradicionales como MEE6, Dyno o Carl-bot, RedBot es **100% gratuito** y no encierra funciones esenciales tras suscripciones de pago: incluye sin paywalls canales de auditoría pasivos, historial de casos, reglas nativas de Discord AutoMod generadas por IA, tickets configurables desde la web, automatización TagScript, alertas sociales, perfil personalizado por servidor e Inteligencia Artificial multimodal.
 
@@ -36,7 +36,7 @@ A diferencia de bots tradicionales como MEE6, Dyno o Carl-bot, RedBot es **100% 
 
 ---
 
-## Catálogo Completo por Categorías (128 comandos)
+## Catálogo Completo por Categorías (131 comandos)
 
 ### 1. Utilidad (`utilidad` — 15 comandos)
 - `/util afk` (`.afk [razón]`): Establece y detecta estado ausente al mencionarte.
@@ -61,9 +61,9 @@ A diferencia de bots tradicionales como MEE6, Dyno o Carl-bot, RedBot es **100% 
 - `/ai resume` (`.resume <texto>`): Resume textos extensos (100+ caracteres).
 - `/ai opinion`, `/ai critica`, `/ai excusa`, `/ai teoria`, `/ai roast`: Comandos creativos y de humor con la personalidad de RedBot.
 
-### 3. Moderación y Seguridad (`moderacion` — 18 comandos)
-- Sanciones: `/mod ban`, `/mod unban`, `/mod softban`, `/mod tempban`, `/mod massban` (hasta 5 usuarios), `/mod kick`, `/mod mute`, `/mod unmute`, `/mod purge`.
-- Advertencias y auditoría: `/mod warn`, `/mod removewarn`, `/mod clearwarns`, `/mod warnings` (con casos `ModCase` y auto-mute configurable al acumular $N$ warns), `/mod setlogs` y `/mod removelogs` (logs pasivos reales + eventos de moderación).
+### 3. Moderación y Seguridad (`moderacion` — 20 comandos)
+- Sanciones: `/mod ban`, `/mod unban`, `/mod softban`, `/mod tempban`, `/mod massban` (hasta 5 usuarios), `/mod kick`, `/mod mute`, `/mod unmute`, `/mod purge` (con filtros por bots, humanos, enlaces, adjuntos y embeds).
+- Advertencias y auditoría: `/mod warn`, `/mod removewarn`, `/mod clearwarns`, `/mod warnings`, `/mod history` (historial unificado), `/mod case` (ver o editar motivo por ID), `/mod setlogs` y `/mod removelogs` (logs pasivos reales + eventos de moderación).
 - `/mod automod` (`.automod`): Filtro automático ampliado (anti-spam, links, invitaciones, mayúsculas, menciones, palabras bloqueadas y respuestas personalizadas).
 - `/mod automod-ai` (`.automodai <regla>`): Convierte instrucciones en lenguaje natural en reglas nativas reales de Discord AutoMod (con vista previa antes de aplicar).
 - `/mod dramawatcher` (`.dramawatcher [#canal]`): Canal de alertas de conflictos con botones/reacciones de sanción rápida y acciones de incidente nativas anti-raid.
@@ -81,13 +81,13 @@ A diferencia de bots tradicionales como MEE6, Dyno o Carl-bot, RedBot es **100% 
 - Gestión individual y masiva: `/role add`, `/role remove`, `/role rename`, `/role hoist`, `/role mentionable`, `/role all`, `/role removeall`, `/role bots`, `/role humans`.
 - Automatización de roles: `/role join` (autorole al entrar), `/role reaction` (paneles por reacción/botón en modos normal, único, verificación y temporal), `/role voicelink` (rol automático al entrar a voz) y `/role temprole` (roles temporales con expiración).
 
-### 7. Canales (`canal` — 17 comandos)
-- Administración clásica: `/channel info`, `/channel rename`, `/channel lock`, `/channel unlock`, `/channel slowmode`, `/channel nuke`, `/channel clone`, `/channel permit`, `/channel deny`, `/channel hide`.
+### 7. Canales (`canal` — 18 comandos)
+- Administración clásica: `/channel info`, `/channel rename`, `/channel lock`, `/channel unlock`, `/channel slowmode`, `/channel nuke`, `/channel clone`, `/channel permit`, `/channel deny`, `/channel hide`, `/channel unhide`.
 - Funciones avanzadas: `/channel snipe` (hasta 100 mensajes eliminados en RAM con TTL de 30 min), `/channel autopurge` (borrado automático por antigüedad y filtro), `/channel sticky` (mensajes anclados al final del canal), `/channel temp` (canales temporales y Voice Hub *Join-to-Create*), `/channel voicelink` (canal de texto privado vinculado a voz), `/channel voicestatus` (subtítulo manual o auto-estado automático según el juego de los miembros en voz) y `/channel recap` (resumen inteligente con IA de los últimos mensajes del canal).
 
-### 8. Tickets y Panel Web (`tickets` — 8 comandos + https://redbot.me/tickets)
+### 8. Tickets y Panel Web (`tickets` — 8 comandos + https://redbot.me/dashboard/tickets)
 - Comandos: `/tickets setup`, `/tickets panel`, `/tickets create`, `/tickets close`, `/tickets add`, `/tickets remove`, `/tickets claim`, `/tickets transcript`.
-- Panel Web interactivo (`https://redbot.me/tickets`): Autenticación vía Discord OAuth2 (`ManageGuild` / Administrador), vista previa 1:1 de Discord V2, modo botón único o menú desplegable con hasta 25 categorías (cada una con categoría de Discord y rol de soporte propios), importación/exportación de texto y exportación de transcripciones `.html` y `.txt` enviadas directo al canal de logs del servidor.
+- Panel Web interactivo (`https://redbot.me/dashboard/tickets`): Autenticación vía Discord OAuth2 (`ManageGuild` / Administrador), vista previa 1:1 de Discord V2, formulario previo opcional (hasta 3 preguntas), botón `Añadir usuario`, modo botón único o menú desplegable con hasta 25 categorías (cada una con categoría de Discord y rol de soporte propios), importación/exportación de texto y exportación de transcripciones `.html` y `.txt` enviadas directo al canal de logs del servidor.
 
 ### 9. Automatización y Alertas Sociales (`automatizacion` — 17 comandos)
 - Comandos personalizados TagScript (hasta 500): `/auto cmdadd`, `/auto cmdremove`, `/auto cmdlist` (`exact`, `startswith`, `contains`, `regex`).

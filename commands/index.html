@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Comandos - RedBot</title>
-  <meta name="description" content="Explora los 128 comandos gratuitos de RedBot por categoría, sintaxis Slash o prefijo (.) y alias.">
+  <meta name="description" content="Explora los 131 comandos gratuitos de RedBot por categoría, sintaxis Slash o prefijo (.) y alias.">
   <meta name="theme-color" content="#ff383d">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/commands">
@@ -14,14 +14,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:title" content="Comandos - RedBot">
-  <meta property="og:description" content="Explora los 128 comandos gratuitos de RedBot por categoría, sintaxis Slash o prefijo (.) y alias.">
+  <meta property="og:description" content="Explora los 131 comandos gratuitos de RedBot por categoría, sintaxis Slash o prefijo (.) y alias.">
   <meta property="og:image" content="https://redbot.me/android-chrome-512x512.png">
   <meta property="og:url" content="https://redbot.me/commands">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Comandos - RedBot">
-  <meta name="twitter:description" content="Explora los 128 comandos gratuitos de RedBot por categoría, sintaxis Slash o prefijo (.) y alias.">
+  <meta name="twitter:description" content="Explora los 131 comandos gratuitos de RedBot por categoría, sintaxis Slash o prefijo (.) y alias.">
   <meta name="twitter:image" content="https://redbot.me/android-chrome-512x512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,7 +135,7 @@
   <main id="contenido">
     <div class="page-header">
       <h1 data-i18n="title">Comandos</h1>
-      <p data-i18n="subtitle">Explora los 128 comandos disponibles por categoría, sintaxis o alias.</p>
+      <p id="commandsSubtitle" data-i18n="subtitle">Explora los 131 comandos disponibles por categoría, sintaxis o alias.</p>
     </div>
 
     <div class="controls">
@@ -197,7 +197,7 @@
       titleEn: "Commands - RedBot",
       en: {
         title: "Commands",
-        subtitle: "Browse all 128 commands by category, syntax, or alias.",
+        subtitle: "Browse all 131 commands by category, syntax, or alias.",
         searchPh: "Search by command, name, alias, feature (e.g. .ban, /ping)...",
         searchAria: "Search commands",
         clearSearchAria: "Clear search",
@@ -258,7 +258,7 @@
       { name: "/ai excusa", short: "excusa", cat: "ai", aliases: "coartada", desc: "Genera una excusa ridícula pero creativa.", example: ".excusa [situacion]" },
       { name: "/ai teoria", short: "teoria", cat: "ai", aliases: "conspira", desc: "Una teoría conspirativa sobre cualquier cosa.", example: ".teoria <tema>" },
       { name: "/ai roast", short: "roast", cat: "ai", aliases: "burn", desc: "Critica despiadadamente a un usuario.", example: ".roast [@usuario]" },
-      { name: "/ai search", short: "aisearch", cat: "ai", aliases: "buscar, searchmsg, findmsg", desc: "Busca mensajes en el servidor con búsqueda nativa e IA.", example: ".aisearch <consulta>" },
+      { name: "/ai search", short: "aisearch", cat: "ai", aliases: "buscar, searchmsg, findmsg", desc: "Busca mensajes en el servidor con IA, filtros de orden y antigüedad (orden, desde).", example: ".aisearch <consulta>" },
 
       { name: "/mod ban", short: "ban", cat: "moderacion", aliases: "ninguno", desc: "Banea a un usuario del servidor.", example: ".ban <@usuario> [razón]" },
       { name: "/mod unban", short: "unban", cat: "moderacion", aliases: "ninguno", desc: "Desbanea a un usuario por ID.", example: ".unban <id> [razón]" },
@@ -268,7 +268,9 @@
       { name: "/mod kick", short: "kick", cat: "moderacion", aliases: "ninguno", desc: "Expulsa a un usuario del servidor.", example: ".kick <@usuario> [razón]" },
       { name: "/mod mute", short: "mute", cat: "moderacion", aliases: "timeout, silenciar", desc: "Silencia a un usuario con timeout.", example: ".mute <@usuario> <tiempo> [razón]" },
       { name: "/mod unmute", short: "unmute", cat: "moderacion", aliases: "untimeout, desmutear", desc: "Quita el timeout a un usuario.", example: ".unmute <@usuario> [razón]" },
-      { name: "/mod purge", short: "purge", cat: "moderacion", aliases: "clear, limpiar", desc: "Elimina mensajes del canal.", example: ".purge <cantidad> [@usuario]" },
+      { name: "/mod purge", short: "purge", cat: "moderacion", aliases: "clear, limpiar", desc: "Elimina mensajes del canal con filtros (bots, humanos, enlaces, adjuntos, embeds).", example: ".purge <cantidad> [@usuario]" },
+      { name: "/mod history", short: "history", cat: "moderacion", aliases: "modlog, cases, historial", desc: "Consulta el historial de casos de moderación del servidor o de un usuario.", example: ".history [@usuario]" },
+      { name: "/mod case", short: "case", cat: "moderacion", aliases: "caso, modcase", desc: "Consulta o edita el motivo de un caso de moderación por su ID.", example: ".case <id> [motivo]" },
       { name: "/mod warn", short: "warn", cat: "moderacion", aliases: "advertir", desc: "Advierte a un usuario.", example: ".warn <@usuario> <razón>" },
       { name: "/mod removewarn", short: "removewarn", cat: "moderacion", aliases: "rwarn, delwarn", desc: "Elimina una advertencia por su ID.", example: ".removewarn <warnID>" },
       { name: "/mod clearwarns", short: "clearwarns", cat: "moderacion", aliases: "cwarns, resetwarns", desc: "Borra todas las advertencias de un usuario.", example: ".clearwarns <@usuario>" },
@@ -312,7 +314,7 @@
       { name: "/role permissions", short: "roleperms", cat: "roles", aliases: "rperms", desc: "Muestra los permisos de un rol (globales o en un canal).", example: ".roleperms <@rol> [#canal]" },
       { name: "/role reaction", short: "reactionrole", cat: "roles", aliases: "rr, reactionroles, rpanel", desc: "Paneles de roles por reacción o botón (normales y temporales).", example: ".reactionrole <create|add|remove|send|list|delete>" },
       { name: "/role voicelink", short: "voicerole", cat: "roles", aliases: "vrole, vr", desc: "Asigna un rol automáticamente al entrar a un canal de voz.", example: ".voicerole <add|remove|list> [@rol] [#voz]" },
-      { name: "/role temprole", short: "temprole", cat: "roles", aliases: "trole", desc: "Asigna un rol temporal con expiración automática.", example: ".temprole <@usuario> <@rol> <duracion>" },
+      { name: "/role temprole", short: "temprole", cat: "roles", aliases: "trole", desc: "Asigna, lista o revoca roles temporales con expiración automática.", example: ".temprole [@usuario] [@rol] [duracion]" },
 
       { name: "/channel info", short: "cinfo", cat: "canal", aliases: "chinfo, channelinfo", desc: "Muestra información de un canal.", example: ".cinfo [#canal]" },
       { name: "/channel rename", short: "crename", cat: "canal", aliases: "chrename, chanrename", desc: "Renombra un canal.", example: ".crename <#canal> <nombre>" },
@@ -324,6 +326,7 @@
       { name: "/channel permit", short: "permit", cat: "canal", aliases: "allow, acceso", desc: "Da acceso a un usuario en un canal.", example: ".permit <@usuario> [#canal]" },
       { name: "/channel deny", short: "deny", cat: "canal", aliases: "block, denegar", desc: "Quita el acceso a un usuario en un canal.", example: ".deny <@usuario> [#canal]" },
       { name: "/channel hide", short: "hide", cat: "canal", aliases: "ocultar, esconder", desc: "Oculta un canal a @everyone.", example: ".hide [#canal]" },
+      { name: "/channel unhide", short: "unhide", cat: "canal", aliases: "mostrar, revelar", desc: "Vuelve a hacer visible un canal oculto para @everyone.", example: ".unhide [#canal]" },
       { name: "/channel snipe", short: "snipe", cat: "canal", aliases: "borrado", desc: "Recupera mensajes eliminados recientemente (hasta 100 por canal).", example: ".snipe [indice]" },
       { name: "/channel autopurge", short: "autopurge", cat: "canal", aliases: "ap", desc: "Elimina mensajes automáticamente tras un tiempo límite.", example: ".autopurge <set|remove|list> [tiempo] [#canal]" },
       { name: "/channel sticky", short: "sticky", cat: "canal", aliases: "stickymessage, fijar", desc: "Fija un mensaje anclado al final del canal.", example: ".sticky <set|remove|list> [mensaje] [#canal]" },
@@ -354,7 +357,7 @@
       { name: "/auto ruleadd", short: "ruleadd", cat: "automatizacion", aliases: "addrule", desc: "Crea hasta 50 reglas lógicas de automatización.", example: ".ruleadd <nombre> <evento> <cond> <accion>" },
       { name: "/auto ruleremove", short: "ruleremove", cat: "automatizacion", aliases: "delrule", desc: "Elimina una regla de automatización.", example: ".ruleremove <nombre>" },
       { name: "/auto rulelist", short: "rulelist", cat: "automatizacion", aliases: "listrule", desc: "Lista las reglas de automatización.", example: ".rulelist" },
-      { name: "/feeds add", short: "feedadd", cat: "automatizacion", aliases: "addfeed, feedsadd", desc: "Alertas de YouTube, Twitch, Kick, TikTok y Reddit.", example: ".feedadd <plataforma> <cuenta> <#canal> [msg]" },
+      { name: "/feeds add", short: "feedadd", cat: "automatizacion", aliases: "addfeed, feedsadd", desc: "Alertas de YouTube, Twitch, Kick, TikTok y Reddit con rol de mención opcional.", example: ".feedadd <plataforma> <cuenta> <#canal> [msg]" },
       { name: "/feeds remove", short: "feedremove", cat: "automatizacion", aliases: "delfeed, feedsremove", desc: "Elimina una alerta social configurada.", example: ".feedremove <plataforma> <cuenta>" },
       { name: "/feeds list", short: "feedlist", cat: "automatizacion", aliases: "feeds, feedslist", desc: "Lista las alertas sociales activas.", example: ".feedlist" },
       { name: "/feeds test", short: "feedtest", cat: "automatizacion", aliases: "testfeed, feedstest", desc: "Prueba manualmente una alerta social.", example: ".feedtest <plataforma> <cuenta>" },
@@ -367,7 +370,7 @@
       { name: "/community invites", short: "invites", cat: "comunidad", aliases: "invitaciones", desc: "Consulta las invitaciones de un miembro.", example: ".invites [@usuario]" },
       { name: "/community inviteleaderboard", short: "invitetop", cat: "comunidad", aliases: "inviteleaderboard, topinvites", desc: "Ranking de usuarios con más invitaciones.", example: ".invitetop" },
       { name: "/community inviteadd", short: "inviteadd", cat: "comunidad", aliases: "addinvites", desc: "Ajusta invitaciones bonus de un usuario.", example: ".inviteadd <@usuario> <cantidad>" },
-      { name: "/community invitereward", short: "invitereward", cat: "comunidad", aliases: "rewardinvites", desc: "Configura roles de recompensa por invitaciones.", example: ".invitereward <invitaciones> [@rol]" },
+      { name: "/community invitereward", short: "invitereward", cat: "comunidad", aliases: "rewardinvites", desc: "Configura, lista o quita roles de recompensa por invitaciones.", example: ".invitereward [invitaciones] [@rol]" },
 
       // Huevo de pascua (categoría admin no se lista como botón pero se mantiene en código)
       { name: "comandointervalosupersecretokjj", cat: "admin", aliases: "ninguno", desc: "rota foto con emoji 15min", example: ".comandointervalosupersecretokjj", forcePrefixOnly: true }
@@ -848,12 +851,26 @@
 
       if (dynamicCommands.length > 0) {
         commands = mapCommands(dynamicCommands);
+        const liveTotal = Number(data.total || dynamicCommands.length);
+        syncSubtitleTotal(liveTotal);
         renderCategories();
         applyFilters();
       }
     }
 
+    let currentCommandTotal = 131;
+    function syncSubtitleTotal(total) {
+      if (Number.isFinite(total) && total > 0) currentCommandTotal = total;
+      const sub = document.getElementById('commandsSubtitle');
+      if (!sub) return;
+      const isEn = window.RedBotI18n && window.RedBotI18n.getLang() === 'en';
+      sub.textContent = isEn
+        ? `Browse all ${currentCommandTotal} commands by category, syntax, or alias.`
+        : `Explora los ${currentCommandTotal} comandos disponibles por categoría, sintaxis o alias.`;
+    }
+
     document.addEventListener('redbot:langchange', () => {
+      syncSubtitleTotal(currentCommandTotal);
       renderCategories();
       applyFilters();
     });

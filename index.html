@@ -571,7 +571,7 @@
       </div>
       <div class="stats-clean">
         <div class="stat-col">
-          <span class="stat-num" id="stat-servers">120+</span>
+          <span class="stat-num" id="stat-servers">130+</span>
           <span class="stat-label" data-i18n="statServers">Servidores activos</span>
         </div>
         <div class="stat-col">
@@ -579,7 +579,7 @@
           <span class="stat-label" data-i18n="statUsers">Usuarios protegidos</span>
         </div>
         <div class="stat-col">
-          <span class="stat-num" id="stat-commands">128</span>
+          <span class="stat-num" id="stat-commands">131</span>
           <span class="stat-label" data-i18n="statCommands">Comandos en 10 categorías</span>
         </div>
       </div>
@@ -629,7 +629,7 @@
         </a>
         <a href="/commands?cat=moderacion" class="cat-card">
           <span class="cat-card-title">Moderación</span>
-          <span class="cat-card-meta"><span class="cat-card-count">18 comandos</span><span class="cat-card-arrow" aria-hidden="true">→</span></span>
+          <span class="cat-card-meta"><span class="cat-card-count">20 comandos</span><span class="cat-card-arrow" aria-hidden="true">→</span></span>
         </a>
         <a href="/commands?cat=servidor" class="cat-card">
           <span class="cat-card-title">Servidor</span>
@@ -645,7 +645,7 @@
         </a>
         <a href="/commands?cat=canal" class="cat-card">
           <span class="cat-card-title">Canal</span>
-          <span class="cat-card-meta"><span class="cat-card-count">17 comandos</span><span class="cat-card-arrow" aria-hidden="true">→</span></span>
+          <span class="cat-card-meta"><span class="cat-card-count">18 comandos</span><span class="cat-card-arrow" aria-hidden="true">→</span></span>
         </a>
         <a href="/commands?cat=tickets" class="cat-card">
           <span class="cat-card-title">Tickets</span>
@@ -661,7 +661,7 @@
         </a>
       </div>
       <div class="cmd-more">
-        <a class="text-link" href="/commands" data-i18n="cmdMore">Ver los 128 comandos →</a>
+        <a class="text-link" href="/commands" id="cmdMoreLink" data-i18n="cmdMore">Ver los 131 comandos →</a>
       </div>
     </section>
 
@@ -743,7 +743,7 @@
         featLinkAi: "Explore Artificial Intelligence →",
         cmdHead: "Command directory",
         cmdSub: "Pick a category to browse its commands, options, and examples.",
-        cmdMore: "Browse all 128 commands →",
+        cmdMore: "Browse all 131 commands →",
         ctaFinalTitle: "Ready to simplify your server?",
         ctaFinalDesc: "Add RedBot to Discord in seconds and try it with your community."
       }
@@ -818,11 +818,11 @@
     const FALLBACK_CATEGORIES = [
       { id: "utilidad", count: 15 },
       { id: "ai", count: 12 },
-      { id: "moderacion", count: 18 },
+      { id: "moderacion", count: 20 },
       { id: "servidor", count: 8 },
       { id: "usuario", count: 6 },
       { id: "roles", count: 18 },
-      { id: "canal", count: 17 },
+      { id: "canal", count: 18 },
       { id: "tickets", count: 8 },
       { id: "automatizacion", count: 17 },
       { id: "comunidad", count: 9 }
@@ -894,6 +894,11 @@
       if (typeof data.total === "number" && data.total > 0) {
         const commandsEl = document.getElementById("stat-commands");
         if (commandsEl) commandsEl.textContent = `${data.total}`;
+        const cmdMoreEl = document.getElementById("cmdMoreLink");
+        if (cmdMoreEl) {
+          const isEn = window.RedBotI18n && window.RedBotI18n.getLang() === "en";
+          cmdMoreEl.textContent = isEn ? `Browse all ${data.total} commands →` : `Ver los ${data.total} comandos →`;
+        }
       }
     }
 
