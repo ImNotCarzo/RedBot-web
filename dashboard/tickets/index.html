@@ -110,6 +110,20 @@
           </label>
           <textarea id="cfgWelcome" class="ctrl-textarea" maxlength="1500"></textarea>
         </div>
+        <div class="field full">
+          <label class="sw" title="Pedir un formulario antes de abrir el ticket">
+            <input type="checkbox" id="cfgFormEnabled">
+            <span class="sw-track"><span class="sw-thumb"></span></span>
+            <span class="sw-label" data-i18n="lblFormEnabled">Formulario previo al abrir ticket</span>
+          </label>
+        </div>
+        <div class="field full" id="cfgFormQuestionsWrap" hidden>
+          <label for="cfgFormQuestions">
+            <span data-i18n="lblFormQuestions">Preguntas del formulario (1 por línea, máx. 3, ≤ 45 caracteres)</span>
+            <span id="formQCounter" class="num-tab">0/3</span>
+          </label>
+          <textarea id="cfgFormQuestions" class="ctrl-textarea" rows="3" placeholder="Motivo del ticket&#10;Prioridad (Baja/Media/Alta)"></textarea>
+        </div>
       </div>
     </section>
 
@@ -293,6 +307,8 @@
         lblLogs: "Logs & transcripts channel",
         lblSupportRole: "Support team role",
         lblWelcome: "Welcome message inside each ticket",
+        lblFormEnabled: "Pre-open ticket form",
+        lblFormQuestions: "Form questions (1 per line, max 3, ≤ 45 chars)",
         builderTitle: "Opening panel designer",
         builderSub: "Single button or dropdown menu with up to 25 custom categories.",
         panelModeAria: "Panel mode",

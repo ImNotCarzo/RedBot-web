@@ -20,6 +20,7 @@
   let selectedPanelId = urlParams.get('panel') || 'juegos';
   let currentPanel = null;
   let simRoles = new Set();
+  let simSelectOpen = false;
   let studioCtx = null;
 
   function findRoleMeta(roleId) {
@@ -102,10 +103,16 @@
     }).join('');
   }
 
+  function resolvePanelAccent() {
+    const raw = String(currentPanel?.color || '').trim();
+    if (/^#[0-9a-f]{6}$/i.test(raw)) return raw.toLowerCase();
+    return getActiveBotColor(studioCtx?.snapshot);
+  }
+
   function renderPreview() {
     const entries = currentPanel.entries || [];
     const card = $('rrPreviewCard');
-    card.style.borderLeftColor = getActiveBotColor(studioCtx?.snapshot);
+    card.style.borderLeftColor = resolvePanelAccent();
 
     const title = escapeHtml(currentPanel.title || 'Roles');
     const desc = currentPanel.description ? `<div class="dc-v2-text">${formatDiscordInline(currentPanel.description)}</div>` : '';
@@ -119,18 +126,37 @@
         }).join('')
       : `<div class="dc-v2-sub">${escapeHtml(t('Añade roles para ver cómo lucirá el panel.', 'Add roles to preview the panel.'))}</div>`;
 
-    const rowsHtml = [];
-    for (let i = 0; i < entries.length; i += 5) {
-      const chunk = entries.slice(i, i + 5);
-      rowsHtml.push(
-        `<div class="dc-btn-row">${chunk.map((entry) => {
-          const active = simRoles.has(entry.roleId);
-          return `<button type="button" class="dc-btn${active ? ' is-active' : ''}" data-sim-role="${escapeHtml(entry.roleId)}">${entry.emoji ? `${formatEmojiHtml(entry.emoji)} ` : ''}${escapeHtml(entry.label || 'Rol')}</button>`;
-        }).join('')}</div>`
-      );
+    let controlsHtml = '';
+    if (currentPanel.displayType === 'select' && entries.length) {
+      const opts = entries.slice(0, 25).map((entry) => {
+        const active = simRoles.has(entry.roleId);
+        return `<button type="button" class="dc-select-opt" data-sim-role="${escapeHtml(entry.roleId)}">` +
+          `${entry.emoji ? `<span class="dc-select-opt-emoji">${formatEmojiHtml(entry.emoji)}</span>` : ''}` +
+          `<span class="dc-select-opt-title">${escapeHtml(entry.label || 'Rol')}${active ? ' ✓' : ''}</span>` +
+        `</button>`;
+      }).join('');
+      controlsHtml =
+        `<div class="dc-select-wrap">` +
+          `<button type="button" class="dc-select-btn" id="rrSimSelectTrigger" aria-expanded="${simSelectOpen ? 'true' : 'false'}">` +
+            `<span>${escapeHtml(t('Selecciona un rol...', 'Select a role...'))}</span><span>▾</span>` +
+          `</button>` +
+          `<div class="dc-select-menu${simSelectOpen ? ' open' : ''}">${opts}</div>` +
+        `</div>`;
+    } else {
+      const rowsHtml = [];
+      for (let i = 0; i < entries.length; i += 5) {
+        const chunk = entries.slice(i, i + 5);
+        rowsHtml.push(
+          `<div class="dc-btn-row">${chunk.map((entry) => {
+            const active = simRoles.has(entry.roleId);
+            return `<button type="button" class="dc-btn${active ? ' is-active' : ''}" data-sim-role="${escapeHtml(entry.roleId)}">${entry.emoji ? `${formatEmojiHtml(entry.emoji)} ` : ''}${escapeHtml(entry.label || 'Rol')}</button>`;
+          }).join('')}</div>`
+        );
+      }
+      controlsHtml = rowsHtml.join('');
     }
 
-    card.innerHTML = `<div class="dc-v2-h3">${title}</div>${desc}<div class="dc-v2-sep"></div><div class="dc-v2-text">${listHtml}</div>${rowsHtml.join('')}`;
+    card.innerHTML = `<div class="dc-v2-h3">${title}</div>${desc}<div class="dc-v2-sep"></div><div class="dc-v2-text">${listHtml}</div>${controlsHtml}`;
 
     const simBox = $('rrSimRoles');
     if (!simRoles.size) {
@@ -148,6 +174,10 @@
     if (!currentPanel) return;
     $('rrPanelId').value = currentPanel.panelId || '';
     $('rrMode').value = currentPanel.mode || 'normal';
+    $('rrDisplayType').value = currentPanel.displayType === 'select' ? 'select' : 'buttons';
+    const rawCol = /^#[0-9a-f]{6}$/i.test(currentPanel.color || '') ? currentPanel.color.toLowerCase() : '';
+    $('rrColorHex').value = rawCol;
+    $('rrColorPicker').value = rawCol || getActiveBotColor(studioCtx?.snapshot);
     $('rrDurationField').hidden = currentPanel.mode !== 'temp';
     $('rrDuration').value = String(currentPanel.durationMs || 3600000);
     populateSelect($('rrChannel'), studioCtx?.snapshot?.channels?.text, currentPanel.channelId || '', t('Selecciona un canal', 'Select a channel'), '#');
@@ -231,9 +261,12 @@
       setStatus($('rrStatus'), t('Indica un ID corto válido para el panel.', 'Enter a valid short panel ID.'), 'err');
       return;
     }
+    const rawColor = $('rrColorHex').value.trim();
     const payload = {
       panelId,
       mode: $('rrMode').value,
+      displayType: $('rrDisplayType').value === 'select' ? 'select' : 'buttons',
+      color: rawColor || null,
       durationMs: $('rrMode').value === 'temp' ? Number($('rrDuration').value) : null,
       channelId: $('rrChannel').value || null,
       title: $('rrTitle').value,
@@ -271,6 +304,8 @@
       messageId: null,
       title: 'Roles',
       description: '',
+      color: null,
+      displayType: 'buttons',
       mode: 'normal',
       durationMs: null,
       entries: []
@@ -301,6 +336,8 @@
       messageId: null,
       title: t(`Roles #${nextIdx}`, `Roles #${nextIdx}`),
       description: '',
+      color: null,
+      displayType: 'buttons',
       mode: 'normal',
       durationMs: null,
       entries: []
@@ -338,6 +375,28 @@
     currentPanel.mode = e.target.value;
     $('rrDurationField').hidden = e.target.value !== 'temp';
     simRoles.clear();
+    renderPreview();
+  });
+  $('rrDisplayType')?.addEventListener('change', (e) => {
+    currentPanel.displayType = e.target.value === 'select' ? 'select' : 'buttons';
+    simSelectOpen = false;
+    renderPreview();
+  });
+  $('rrColorPicker')?.addEventListener('input', (e) => {
+    currentPanel.color = e.target.value;
+    $('rrColorHex').value = e.target.value;
+    renderPreview();
+  });
+  $('rrColorHex')?.addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    currentPanel.color = val || null;
+    if (/^#[0-9a-f]{6}$/i.test(val)) $('rrColorPicker').value = val;
+    renderPreview();
+  });
+  $('rrColorResetBtn')?.addEventListener('click', () => {
+    currentPanel.color = null;
+    $('rrColorHex').value = '';
+    $('rrColorPicker').value = getActiveBotColor(studioCtx?.snapshot);
     renderPreview();
   });
   $('rrTitle')?.addEventListener('input', (e) => { currentPanel.title = e.target.value; renderPreview(); });
@@ -415,8 +474,14 @@
   });
 
   $('rrPreviewCard')?.addEventListener('click', (e) => {
+    if (e.target.closest('#rrSimSelectTrigger')) {
+      simSelectOpen = !simSelectOpen;
+      renderPreview();
+      return;
+    }
     const btn = e.target.closest('[data-sim-role]');
     if (!btn) return;
+    simSelectOpen = false;
     const rid = btn.dataset.simRole;
     if (!rid) return;
     const mode = $('rrMode').value;

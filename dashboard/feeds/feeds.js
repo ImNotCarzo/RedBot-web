@@ -46,6 +46,12 @@
       content = content.split(k).join(v);
     }
 
+    const mentionRoleId = $('feedMentionRole')?.value || '';
+    const roleMeta = mentionRoleId ? (studioCtx?.snapshot?.roles || []).find((r) => r.id === mentionRoleId) : null;
+    const mentionPill = roleMeta
+      ? `<span class="dc-role-pill" style="background:${escapeHtml(roleMeta.color || '#5865f2')}24;color:${escapeHtml(roleMeta.color || '#c9cdfb')};">@${escapeHtml(roleMeta.name)}</span> `
+      : '';
+
     const embedHtml = renderEmbedMockHtml({
       authorName: `${meta.label} · ${account}`,
       title: meta.sampleTitle,
@@ -54,7 +60,7 @@
     }, { snapshot: studioCtx?.snapshot, user: studioCtx?.user });
 
     $('feedPreviewBody').innerHTML = `
-      <div class="dc-plain-content">${formatDiscordInline(content)}</div>
+      <div class="dc-plain-content">${mentionPill}${formatDiscordInline(content)}</div>
       ${embedHtml}
     `;
   }
@@ -67,7 +73,10 @@
       return;
     }
     const chMap = new Map((studioCtx?.snapshot?.channels?.text || []).map((c) => [c.id, `#${c.name}`]));
-    box.innerHTML = feeds.map((f) => `
+    const roleMap = new Map((studioCtx?.snapshot?.roles || []).map((r) => [r.id, `@${r.name}`]));
+    box.innerHTML = feeds.map((f) => {
+      const mentionText = f.mentionRoleId ? ` · ${escapeHtml(roleMap.get(f.mentionRoleId) || `@${f.mentionRoleId}`)}` : '';
+      return `
       <div class="studio-list-row" data-feed-id="${escapeHtml(f.id)}">
         <div class="studio-list-row-main">
           <div class="studio-list-row-title">
@@ -75,7 +84,7 @@
             <span class="mono">${escapeHtml(f.account)}</span>
             ${f.isLive ? `<span class="platform-pill" style="border-color:var(--signal-border);color:var(--signal-text);">${escapeHtml(t('En directo', 'Live'))}</span>` : ''}
           </div>
-          <div class="studio-list-row-sub">${escapeHtml(chMap.get(f.channelId) || `#${f.channelId}`)}${f.customMessage ? ` · ${escapeHtml(f.customMessage.slice(0, 60))}` : ''}</div>
+          <div class="studio-list-row-sub">${escapeHtml(chMap.get(f.channelId) || `#${f.channelId}`)}${mentionText}${f.customMessage ? ` · ${escapeHtml(f.customMessage.slice(0, 60))}` : ''}</div>
         </div>
         <div class="studio-list-row-actions">
           <button type="button" class="btn btn-secondary btn-sm" data-feed-edit="${escapeHtml(f.id)}">${escapeHtml(t('Editar', 'Edit'))}</button>
@@ -85,11 +94,13 @@
           </button>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function syncForm() {
     populateSelect($('feedChannel'), studioCtx?.snapshot?.channels?.text, $('feedChannel')?.value || studioCtx?.snapshot?.channels?.text?.[0]?.id || '', t('Selecciona canal', 'Select channel'), '#');
+    populateSelect($('feedMentionRole'), studioCtx?.snapshot?.roles, $('feedMentionRole')?.value || '', t('Sin mención de rol', 'No role mention'), '@');
     updateQuotaAndPlaceholder();
     renderFeedList();
     renderPreview();
@@ -105,6 +116,7 @@
   });
 
   $('feedAccount')?.addEventListener('input', renderPreview);
+  $('feedMentionRole')?.addEventListener('change', renderPreview);
   $('feedCustomMsg')?.addEventListener('input', (e) => {
     $('feedMsgCounter').textContent = `${e.target.value.length}/1000`;
     renderPreview();
@@ -140,6 +152,7 @@
         platform: activePlatform,
         account,
         channelId,
+        mentionRoleId: $('feedMentionRole')?.value || null,
         customMessage: $('feedCustomMsg').value
       })
     });
@@ -166,6 +179,7 @@
         document.querySelectorAll('#feedPlatformSeg [data-platform]').forEach((b) => b.classList.toggle('active', b.dataset.platform === activePlatform));
         $('feedAccount').value = f.account;
         $('feedChannel').value = f.channelId;
+        if ($('feedMentionRole')) $('feedMentionRole').value = f.mentionRoleId || '';
         $('feedCustomMsg').value = f.customMessage || '';
         $('feedMsgCounter').textContent = `${$('feedCustomMsg').value.length}/1000`;
         updateQuotaAndPlaceholder();

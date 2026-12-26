@@ -93,6 +93,21 @@
                 <option value="temp" data-i18n="rrModeTemp">Temporal (expira tras tiempo)</option>
               </select>
             </div>
+            <div class="field">
+              <label for="rrDisplayType" data-i18n="rrLblDisplay">Estilo de controles</label>
+              <select id="rrDisplayType" class="ctrl-select">
+                <option value="buttons" data-i18n="rrDisplayButtons">Botones</option>
+                <option value="select" data-i18n="rrDisplaySelect">Menú desplegable</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rrColorHex" data-i18n="rrLblColor">Color del panel</label>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <input type="color" id="rrColorPicker" class="color-picker-btn" value="#ff383d" aria-label="Selector de color">
+                <input type="text" id="rrColorHex" class="ctrl-input ctrl-mono" maxlength="7" placeholder="#ff383d">
+                <button type="button" id="rrColorResetBtn" class="btn btn-secondary btn-sm" data-i18n="rrColorReset">Reset</button>
+              </div>
+            </div>
             <div class="field" id="rrDurationField" hidden>
               <label for="rrDuration" data-i18n="rrLblDuration">Duración (si es temporal)</label>
               <select id="rrDuration" class="ctrl-select">
@@ -224,6 +239,11 @@
         rrModeUnique: "Unique (only 1 per panel)",
         rrModeVerify: "Verify (add only)",
         rrModeTemp: "Temporary (expires over time)",
+        rrLblDisplay: "Control style",
+        rrDisplayButtons: "Buttons",
+        rrDisplaySelect: "Dropdown menu",
+        rrLblColor: "Panel color",
+        rrColorReset: "Reset",
         rrLblDuration: "Duration (if temporary)",
         rrLblChannel: "Target channel",
         rrLblTitle: "Panel title",

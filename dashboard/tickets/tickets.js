@@ -331,11 +331,23 @@
     const openerName = studioCtx?.user ? `@${studioCtx.user.username}` : t('@usuario', '@user');
     const statusCode = state.previewClaimed ? t('Reclamado', 'Claimed') : t('Abierto', 'Open');
 
+    const formEnabled = Boolean($('cfgFormEnabled')?.checked);
+    const rawFormQuestions = parseFormQuestionsText($('cfgFormQuestions')?.value || '');
+    const formBlockHtml = formEnabled
+      ? (() => {
+          const qs = rawFormQuestions.length ? rawFormQuestions : [t('Describe tu consulta o problema', 'Describe your request or issue')];
+          return `<div class="dc-v2-sep"></div>` +
+            `<div class="dc-v2-sub" style="margin-bottom:4px;font-weight:600;">${escapeHtml(t('Formulario previo', 'Pre-open form'))}</div>` +
+            qs.map((q) => `<div class="dc-v2-line"><strong>${escapeHtml(q)}:</strong> <em>${escapeHtml(t('Respuesta del usuario...', 'User answer...'))}</em></div>`).join('');
+        })()
+      : '';
+
     $('previewTicketView').innerHTML = `
       <div class="dc-v2-h3">Ticket #0001</div>
       <div class="dc-v2-sub">${escapeHtml(ticketCatLabel)}</div>
       <div class="dc-v2-sep"></div>
       <div class="dc-v2-text">${escapeHtml(welcome)}</div>
+      ${formBlockHtml}
       <div class="dc-v2-sep"></div>
       <div class="dc-fields">
         <div><div class="dc-field-name">${escapeHtml(t('Usuario', 'User'))}</div><div class="dc-field-val"><span class="dc-mention">${escapeHtml(openerName)}</span></div></div>
@@ -344,10 +356,26 @@
       </div>
       <div class="dc-btn-row">
         <button type="button" class="dc-btn dc-btn-secondary" id="dcClaimBtn" ${state.previewClaimed ? 'disabled' : ''}>${escapeHtml(state.previewClaimed ? t('Reclamado', 'Claimed') : t('Reclamar', 'Claim'))}</button>
+        <button type="button" class="dc-btn dc-btn-secondary">${escapeHtml(t('Añadir usuario', 'Add user'))}</button>
         <button type="button" class="dc-btn dc-btn-secondary">${escapeHtml(t('Transcripción', 'Transcript'))}</button>
         <button type="button" class="dc-btn dc-btn-danger">${escapeHtml(t('Cerrar', 'Close'))}</button>
       </div>
     `;
+  }
+
+  function parseFormQuestionsText(raw) {
+    return String(raw || '')
+      .split(/\r?\n/)
+      .map((line) => line.trim().slice(0, 45))
+      .filter(Boolean)
+      .slice(0, 3);
+  }
+
+  function syncFormQuestionsUI() {
+    const enabled = Boolean($('cfgFormEnabled')?.checked);
+    if ($('cfgFormQuestionsWrap')) $('cfgFormQuestionsWrap').hidden = !enabled;
+    const count = parseFormQuestionsText($('cfgFormQuestions')?.value || '').length;
+    if ($('formQCounter')) $('formQCounter').textContent = `${count}/3`;
   }
 
   function populateFormFromData() {
@@ -361,6 +389,11 @@
     populateSelect($('panelChannel'), data.channels?.text, data.channels?.text?.[0]?.id || '', t('Selecciona un canal', 'Select a channel'), '#');
 
     $('cfgEnabled').checked = Boolean(cfg.enabled);
+    if ($('cfgFormEnabled')) $('cfgFormEnabled').checked = Boolean(cfg.formEnabled);
+    if ($('cfgFormQuestions')) {
+      $('cfgFormQuestions').value = Array.isArray(cfg.formQuestions) ? cfg.formQuestions.join('\n') : '';
+    }
+    syncFormQuestionsUI();
     $('cfgWelcome').value = cfg.welcomeMessage || t('Describe tu consulta y un miembro del equipo te atenderá pronto.', 'Describe your question and a staff member will assist you shortly.');
     $('welcomeCounter').textContent = `${$('cfgWelcome').value.length}/1500`;
     $('statOpen').textContent = String(data.stats?.open ?? 0);
@@ -455,6 +488,18 @@
   for (const id of ['cfgEnabled', 'cfgCategory', 'cfgLogChannel', 'cfgSupportRole']) {
     $(id)?.addEventListener('change', () => saveDock?.setDirty(true));
   }
+
+  $('cfgFormEnabled')?.addEventListener('change', () => {
+    syncFormQuestionsUI();
+    saveDock?.setDirty(true);
+    renderPreview();
+  });
+
+  $('cfgFormQuestions')?.addEventListener('input', () => {
+    syncFormQuestionsUI();
+    saveDock?.setDirty(true);
+    renderPreview();
+  });
 
   $('cfgWelcome')?.addEventListener('input', () => {
     $('welcomeCounter').textContent = `${$('cfgWelcome').value.length}/1500`;
@@ -716,6 +761,8 @@
         method: 'PUT',
         body: JSON.stringify({
           enabled: $('cfgEnabled').checked,
+          formEnabled: Boolean($('cfgFormEnabled')?.checked),
+          formQuestions: parseFormQuestionsText($('cfgFormQuestions')?.value || ''),
           categoryId: $('cfgCategory').value || null,
           logChannelId: $('cfgLogChannel').value || null,
           supportRoleId: $('cfgSupportRole').value || null,
@@ -726,6 +773,16 @@
       });
       if (res.ok) {
         if (ticketData) ticketData.ticketConfig = res.data.ticketConfig;
+        if (studioCtx?.snapshot?.ticketConfig && res.data?.ticketConfig) {
+          studioCtx.snapshot.ticketConfig = {
+            ...studioCtx.snapshot.ticketConfig,
+            enabled: Boolean(res.data.ticketConfig.enabled),
+            formEnabled: Boolean(res.data.ticketConfig.formEnabled),
+            formQuestions: Array.isArray(res.data.ticketConfig.formQuestions) ? res.data.ticketConfig.formQuestions : [],
+            categoriesCount: Array.isArray(res.data.ticketConfig.categories) ? res.data.ticketConfig.categories.length : 0
+          };
+          studioCtx.syncSnapshotCache?.();
+        }
         dock.setDirty(false);
         setStatus($('configStatus'), t('Configuración guardada.', 'Configuration saved.'), 'ok');
       } else {
