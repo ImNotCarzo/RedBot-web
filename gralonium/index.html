@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gralonium Docs (v0.5.0) - RedBot</title>
+  <title>Gralonium Docs (v0.6.1) - RedBot</title>
   <meta name="description" content="Documentación oficial de Gralonium, el framework modular de Discord.js v14 con comandos Slash + Prefijo y Components V2.">
   <meta name="theme-color" content="#ff383d">
   <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <meta property="og:title" content="Gralonium Docs (v0.5.0) - Framework Discord.js v14">
+  <meta property="og:title" content="Gralonium Docs (v0.6.1) - Framework Discord.js v14">
   <meta property="og:description" content="Documentación oficial de Gralonium, el framework modular de Discord.js v14 con comandos Slash + Prefijo y Components V2.">
   <meta property="og:image" content="https://redbot.me/android-chrome-512x512.png">
   <meta property="og:url" content="https://redbot.me/gralonium">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="es_ES">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Gralonium Docs (v0.5.0) - Framework Discord.js v14">
+  <meta name="twitter:title" content="Gralonium Docs (v0.6.1) - Framework Discord.js v14">
   <meta name="twitter:description" content="Documentación oficial de Gralonium, el framework modular de Discord.js v14 con comandos Slash + Prefijo y Components V2.">
   <meta name="twitter:image" content="https://redbot.me/android-chrome-512x512.png">
 
@@ -32,7 +32,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "Gralonium",
-    "version": "0.5.0",
+    "version": "0.6.1",
     "programmingLanguage": "JavaScript / TypeScript",
     "runtimePlatform": "Node.js >= 18",
     "license": "https://opensource.org/licenses/MIT",
@@ -505,7 +505,7 @@
             <code class="install-cmd" id="installCmd">npm install gralonium discord.js</code>
             <button type="button" class="btn btn-secondary install-copy" id="installCopyBtn" data-i18n="copyBtn">Copiar</button>
           </div>
-          <span class="docs-meta-version">v0.5.0</span>
+          <span class="docs-meta-version">v0.6.1</span>
           <a href="https://www.npmjs.com/package/gralonium" target="_blank" rel="noopener noreferrer" class="text-link">npm</a>
           <a href="/gralonium/llms.txt" class="text-link">llms.txt</a>
         </div>
@@ -562,6 +562,7 @@
           <ul class="toc-list">
             <li><a class="toc-link" href="#v2-builder">ComponentsV2Builder &amp; V2Text</a></li>
             <li><a class="toc-link" href="#v2-overflow" data-i18n="linkOverflow">OverflowMenu &amp; V2Adaptive</a></li>
+            <li><a class="toc-link" href="#v2-modals" data-i18n="linkModals">V2ModalBuilder &amp; Collapsible</a></li>
             <li><a class="toc-link" href="#v2-view">V2View &amp; V2Paginator</a></li>
             <li><a class="toc-link" href="#v2-router">V2PersistentRouter &amp; Linter</a></li>
           </ul>
@@ -1011,7 +1012,7 @@ await ctx.send(card);</code></pre>
         <!-- 13. OVERFLOW MENU & V2ADAPTIVE -->
         <section class="doc-section" id="v2-overflow" data-keywords="OverflowMenuBuilder MenuActionItemStyle V2Adaptive type 25 26 fallback __ovf_sel">
           <h2 data-i18n="hOverflow">OverflowMenuBuilder &amp; V2Adaptive</h2>
-          <p data-i18n="pOverflow">Gralonium <code>v0.5.0</code> incluye soporte completo para <strong>Overflow Menu</strong> (componentes tipo <code>25</code> y <code>26</code> con grupos, descripciones, estilo <code>danger</code> y enlaces URL) más <code>V2Adaptive</code>, que degrada automáticamente a un <code>StringSelectMenu</code> si Discord aún no habilita el tipo <code>25</code> en tu aplicación.</p>
+          <p data-i18n="pOverflow">Gralonium <code>v0.6.1</code> incluye soporte completo para <strong>Overflow Menu</strong> (componentes tipo <code>25</code> y <code>26</code> con grupos, descripciones, estilo <code>danger</code> y enlaces URL) más <code>V2Adaptive</code>, que degrada automáticamente a un <code>StringSelectMenu</code> si Discord aún no habilita el tipo <code>25</code> en tu aplicación.</p>
 
           <div class="code-card" data-lang="js" data-title="Overflow Menu con fallback automático">
             <pre><code>const { ComponentsV2Builder, V2Adaptive } = require("gralonium");
@@ -1035,6 +1036,50 @@ const builder = new ComponentsV2Builder({ color: "#c9302c" })
 
 // Envía nativo type 25 o hace fallback transparente a __ovf_sel: si Discord devuelve error 50035
 await V2Adaptive.send(ctx, builder);</code></pre>
+          </div>
+        </section>
+
+        <!-- 13b. V2MODALBUILDER, COLLAPSIBLE & THUMBNAILSIZE -->
+        <section class="doc-section" id="v2-modals" data-keywords="V2ModalBuilder ColorPicker Checkbox CheckboxGroup RadioGroup FileUpload extractFields Collapsible type 24 ThumbnailSize file_types">
+          <h2 data-i18n="hModals">V2ModalBuilder, Collapsible &amp; ThumbnailSize</h2>
+          <p data-i18n="pModals">Gralonium <code>v0.6.1</code> incorpora los nuevos componentes de Discord.js v14.29: modales con <code>Label</code> (tipo <code>18</code>), <code>ColorPicker</code> (<code>28</code>), <code>Checkbox</code> (<code>23</code>), <code>CheckboxGroup</code> (<code>22</code>), <code>RadioGroup</code> (<code>21</code>), <code>FileUpload</code> (<code>19</code>), acordeones <code>Collapsible</code> (<code>24</code>), <code>ThumbnailSize</code> y filtro <code>file_types</code> en adjuntos.</p>
+
+          <div class="code-card" data-lang="js" data-title="V2ModalBuilder con ColorPicker y Checkbox">
+            <pre><code>const { V2ModalBuilder } = require("gralonium");
+
+const modal = new V2ModalBuilder({ customId: "role:edit", title: "Editar rol" })
+  .addTextInput({ label: "Nombre", customId: "nombre", style: "short", required: true, value: role.name })
+  .addColorPicker({ label: "Color", customId: "color", required: false, defaultColor: role.color || "#ff383d" })
+  .addCheckbox({ label: "Mostrar separado", customId: "hoist", default: Boolean(role.hoist) })
+  .addFileUpload({ label: "Icono (opcional)", customId: "icon", required: false, fileTypes: ["image"] })
+  .build();
+
+await interaction.showModal(modal);
+// Al recibir el submit:
+const fields = V2ModalBuilder.extractFields(submitted);
+// fields.color -&gt; entero RGB (0..0xFFFFFF) o null
+// fields.hoist -&gt; boolean</code></pre>
+          </div>
+
+          <div class="code-card" data-lang="js" data-title="Collapsible (type 24), ThumbnailSize y file_types">
+            <pre><code>const { ComponentsV2Builder, ParamsBuilder } = require("gralonium");
+
+const card = new ComponentsV2Builder({ color: "#dc3733" })
+  .addSection(["**Resumen**", "Detalle compacto."], {
+    thumbnail: iconUrl,
+    thumbnailSize: "small",
+  })
+  .addCollapsible((c) =&gt;
+    c.addItem("Ver detalles", "Contenido expandible en cliente.", { expanded: false })
+  );
+
+// Filtro nativo de adjuntos en Slash Commands (discord-api-types 0.38+)
+const params = new ParamsBuilder().addAttachment({
+  name: "imagen",
+  description: "Imagen a analizar",
+  required: true,
+  file_types: ["image"],
+});</code></pre>
           </div>
         </section>
 
@@ -1127,9 +1172,9 @@ module.exports = router;</code></pre>
         </section>
 
         <!-- 16. EXPORTS Y MIGRACION -->
-        <section class="doc-section" id="exports" data-keywords="exports migration v0.5.0 changelog experiments">
+        <section class="doc-section" id="exports" data-keywords="exports migration v0.6.1 changelog experiments">
           <h2 data-i18n="hExports">Referencia de exports y migración</h2>
-          <p data-i18n="pExports">Resumen de los módulos exportados en <code>gralonium@0.5.0</code> y cambios importantes respecto a versiones 0.3/0.4:</p>
+          <p data-i18n="pExports">Resumen de los módulos exportados en <code>gralonium@0.6.1</code> y cambios importantes respecto a versiones anteriores:</p>
 
           <div class="table-responsive">
             <table class="comp-table">
@@ -1211,7 +1256,7 @@ module.exports = router;</code></pre>
 
   <script>
     window.REDBOT_I18N = {
-      titleEn: "Gralonium Docs (v0.5.0) - RedBot",
+      titleEn: "Gralonium Docs (v0.6.1) - RedBot",
       en: {
         heroLead: "Modular framework built on discord.js for unified Slash + Prefix commands, events, permission plugins, and Components V2 UIs.",
         copyBtn: "Copy",
@@ -1229,6 +1274,7 @@ module.exports = router;</code></pre>
         tocEvents: "Events & Interactions",
         linkPlugins: "Plugins & Cooldowns",
         linkOverflow: "OverflowMenu & V2Adaptive",
+        linkModals: "V2ModalBuilder & Collapsible",
         tocRef: "Reference",
         linkExports: "Exports & Migration",
         noMatch: "No documentation sections match your search.",
@@ -1281,12 +1327,14 @@ module.exports = router;</code></pre>
         pV2: "Build Discord Components V2 containers with automatic IsComponentsV2 flag, safe V2Text clipping, media galleries, button rows, and static presets (card, imageView, list, confirm).",
         v2Rule: "<strong>Discord Section rule:</strong> Each <code>Section</code> supports only <strong>one</strong> accessory (<code>thumbnail</code>, <code>button</code>, or <code>overflow</code>). If you already have a thumbnail header, place the overflow menu in a separate section with <code>.addOverflowSection(...)</code>.",
         hOverflow: "OverflowMenuBuilder & V2Adaptive",
-        pOverflow: "Gralonium v0.5.0 adds full support for Overflow Menus (types 25 & 26 with groups, descriptions, danger style, and URL links) plus V2Adaptive, which falls back cleanly to a StringSelectMenu if Discord has not enabled type 25 yet.",
+        pOverflow: "Gralonium v0.6.1 includes full support for Overflow Menus (types 25 & 26 with groups, descriptions, danger style, and URL links) plus V2Adaptive, which falls back cleanly to a StringSelectMenu if Discord has not enabled type 25 yet.",
+        hModals: "V2ModalBuilder, Collapsible & ThumbnailSize",
+        pModals: "Gralonium v0.6.1 ships the new Discord.js v14.29 components: modals with Labels (type 18), ColorPicker (28), Checkbox (23), CheckboxGroup (22), RadioGroup (21), FileUpload (19), client-side Collapsible accordions (24), ThumbnailSize, and attachment file_types filtering.",
         pViews: "Skip manual collectors, third-party click guards, and timeout cleanup: V2View manages reactive state and V2Paginator paginates lists in five lines.",
         pRouter: "For panels that survive bot restarts (tickets, role menus, mod alerts), use V2PersistentRouter with typed argument schemas, declarative permissions/hierarchy checks, and inFlight double-click locking.",
         pLint: "Run card.lint() or lintComponents(payload) before shipping complex cards to catch component limits, >4000-char text, duplicate customIds, or empty overflow menus.",
         hExports: "Exports reference & migration",
-        pExports: "Overview of gralonium@0.5.0 exports and key migration notes from v0.3/v0.4:",
+        pExports: "Overview of gralonium@0.6.1 exports and key migration notes from earlier versions:",
         thModule: "Import / Export",
         thPurpose: "Purpose",
         expCore: "Main client, module loader, and unified command context.",

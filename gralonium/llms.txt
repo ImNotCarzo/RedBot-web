@@ -1,4 +1,4 @@
-# Gralonium v0.5.0 — Modular Discord.js Bot Framework & Components V2 Suite
+# Gralonium v0.6.1 — Modular Discord.js Bot Framework & Components V2 Suite
 
 > `gralonium` (`npm install gralonium`, MIT, Node.js >=18, peerDependency `discord.js ^14.0.0`) is a lightweight, structured Discord bot framework featuring a unified Slash + Prefix command pipeline (`CommandBuilder`, `GroupBuilder`, `ParamsBuilder`, `Context`), file-based `Loader`, permission/cooldown `Plugins`, global `frameworkError` handling, and a complete Discord Components V2 toolkit (`ComponentsV2Builder`, `V2Text`, `V2View`, `V2Paginator`, `V2PersistentRouter`, `OverflowMenuBuilder`, `V2Adaptive`, `lintComponents`).
 
@@ -58,7 +58,7 @@ client.on("frameworkError", (err, ctx) => {
 
 - **`CommandBuilder`:** Options `{ name, description, aliases, as_prefix, as_slash, guildOnly, multiple_args, defaultMemberPermissions, userPermissions, botPermissions, guards, cooldown: { seconds, bucket }, integrationTypes, contexts, nameLocalizations, descriptionLocalizations }`. Fluent setters: `setName`, `setDescription`, `setAliases`, `allowPrefix`, `allowSlash`, `allowMultipleArgs`, `setGuards`, `setUserPermissions`, `setBotPermissions`, `setCooldown`, `setIntegrationTypes`, `setContexts`, `setNameLocalizations`, `setDescriptionLocalizations`.
 - **`GroupBuilder`:** Groups subcommands with `.addCommand({ data, params, plugins, code })`. Inherits `as_slash`, `as_prefix`, `guildOnly`, `defaultMemberPermissions`, `userPermissions`, `botPermissions`, `guards`, `integrationTypes`, `contexts`.
-- **`ParamsBuilder`:** `setQuoted(bool)`, `addString(param)`, `addNumber(param)`, `addInteger(param)`, `addBoolean(param)`, `addMember(param)`, `addUser(param)`, `addChannel(param)`, `addRole(param)`, `addAttachment(param)`. String/Number/Integer params support `choices`, `autocomplete`, `minLength`/`maxLength` or `minValue`/`maxValue`, and `ellipsis: true` (captures all remaining prefix words).
+- **`ParamsBuilder`:** `setQuoted(bool)`, `addString(param)`, `addNumber(param)`, `addInteger(param)`, `addBoolean(param)`, `addMember(param)`, `addUser(param)`, `addChannel(param)`, `addRole(param)`, `addAttachment(param)` (supports `file_types: ["image"]` / `["audio", "video"]`). String/Number/Integer params support `choices`, `autocomplete`, `minLength`/`maxLength` or `minValue`/`maxValue`, and `ellipsis: true` (captures all remaining prefix words).
 - **`Context` (`ctx`):**
   - Properties: `ctx.bot`, `ctx.message`, `ctx.interaction`, `ctx.author`, `ctx.user`, `ctx.member`, `ctx.guild`, `ctx.channel`, `ctx.isPrefix`, `ctx.isSlash`, `ctx.isInteraction`, `ctx.locale`, `ctx.guildLocale`, `ctx.prefix`, `ctx.args`.
   - Methods: `ctx.get(paramName)`, `ctx.defer(options?)`, `ctx.send(payload, options?)`, `ctx.reply(payload, options?)`, `ctx.ephemeral(payload, options?)`, `ctx.react(...emojis)`.
@@ -73,10 +73,11 @@ client.on("frameworkError", (err, ctx) => {
 - **`Plugins` helpers:** `isGuild`, `isInChannelType(...types)`, `isNSFW`, `isOwner`, `hasBotPerms(...perms)`, `hasAnyBotPerms(...perms)`, `hasPerms(...perms)`, `hasAnyPerms(...perms)`, `cooldown(seconds, bucket)`, `check(predicate)`.
 - **`Bucket` enum:** `Bucket.Member`, `Bucket.User`, `Bucket.Guild`, `Bucket.Channel`.
 
-## Components V2 Suite (`v0.5.0`)
+## Components V2 Suite (`v0.6.1`)
 
 - **`ComponentsV2Builder`:** Creates a root `ContainerBuilder` (`color` / `accentColor`, `spoiler`, `safeMentions`) by default.
-  - Sections & Text: `addText(...)`, `addFields(rows, opts)`, `addSectionBlock(heading, rows, opts)`, `addQuote(text, opts)`, `addSmartText(text, opts)`, `addSection(texts, { thumbnail | button | overflow, fallbackToText })`, `addOverflowSection(texts, opts)`. (Discord rule: a `Section` accepts at most 1 accessory.)
+  - Sections & Text: `addText(...)`, `addFields(rows, opts)`, `addSectionBlock(heading, rows, opts)`, `addQuote(text, opts)`, `addSmartText(text, opts)`, `addSection(texts, { thumbnail, thumbnailSize | button | overflow, fallbackToText })`, `addOverflowSection(texts, opts)`, `addCollapsible((c) => c.addItem(label, content, { expanded }))` (Discord Type `24`, `MAX_COLLAPSIBLE_ITEMS`). (Discord rule: a `Section` accepts at most 1 accessory.)
+  - **`V2ModalBuilder`:** Label-wrapped (`type: 18`) modal builder with `addTextInput`, `addColorPicker` (`type: 28`, `defaultColor`), `addCheckbox` (`type: 23`, `default`), `addCheckboxGroup` (`type: 22`), `addRadioGroup` (`type: 21`), `addFileUpload` (`type: 19`, `fileTypes`), `addTextDisplay`, and `V2ModalBuilder.extractFields(interaction)`.
   - Media & Separators: `addGallery(...)`, `addAttachment(...)`, `addFile(...)`, `addSeparator("small" | "large", divider?)`, `addSpacer("small" | "large")`.
   - Controls: `addButton(...)`, `addButtonsRow(buttons, { autoWrap })`, `addSelectMenu(...)`, `addUserSelectMenu(...)`, `addRoleSelectMenu(...)`, `addChannelSelectMenu(...)`, `addMentionableSelectMenu(...)`.
   - Outside container: `.outside()` places subsequent components outside the active container; `.inside({ new: true })` opens a new container.
