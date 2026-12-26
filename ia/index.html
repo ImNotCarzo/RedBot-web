@@ -6,7 +6,7 @@
   <title>Bot de Inteligencia Artificial para Discord - RedBot</title>
   <meta name="description" content="Chat con memoria, búsqueda semántica, AutoMod en lenguaje natural, visión, OCR y transcripción de voz gratis en Discord.">
   <meta name="keywords" content="bot de inteligencia artificial discord, chatgpt discord bot gratis, transcribir audios discord bot, ocr discord bot, automod ia discord, buscar mensajes ia discord, redbot ia">
-  <meta name="theme-color" content="#ff383d">
+  <meta name="theme-color" content="#dc3733">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://redbot.me/ia">
 
@@ -48,7 +48,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
     .ia-comp-table { width: 100%; border-collapse: collapse; }
@@ -77,15 +77,46 @@
       color: var(--signal-text);
       border-bottom-color: var(--signal-text);
     }
-    .ia-comp-link-arrow {
-      font-size: 0.85em;
-      color: var(--signal-text);
-      transition: transform 150ms var(--ease-out);
+    .ia-cap-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 48px;
+      border-top: 1px solid var(--line-strong);
+      margin: 24px 0 12px;
     }
-    .ia-comp-link:hover .ia-comp-link-arrow {
-      transform: translateX(2px);
+    .ia-cap-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ia-cap-item h3 {
+      font-size: 1.08rem;
+      letter-spacing: 0em;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .ia-cap-item p {
+      font-size: var(--text-body);
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .ia-cap-item code {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+      background: transparent;
+      padding: 0;
+      align-self: flex-start;
     }
     @media (max-width: 680px) {
+      .ia-cap-list {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
       .ia-comp-table th,
       .ia-comp-table td {
         padding: 12px;
@@ -121,8 +152,8 @@
     <div class="cl">
       <h2 data-i18n="s1Title">Qué incluye la IA de RedBot</h2>
 
-      <div class="alt-grid">
-        <div class="alt-card">
+      <div class="ia-cap-list">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c1Title">Chat contextual</h3>
             <p data-i18n="c1Desc">Responde texto o imágenes manteniendo hasta 10 turnos por hilo y usa las preguntas frecuentes de tu servidor.</p>
@@ -130,7 +161,7 @@
           <code data-i18n="c1Code">/ai ask · .ask &lt;pregunta&gt;</code>
         </div>
 
-        <div class="alt-card">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c2Title">Buscador del servidor</h3>
             <p data-i18n="c2Desc">Encuentra mensajes antiguos por significado con filtros por orden y antigüedad (orden, desde) y reenvía el original intacto.</p>
@@ -138,7 +169,7 @@
           <code data-i18n="c2Code">/ai search · .aisearch &lt;consulta&gt;</code>
         </div>
 
-        <div class="alt-card">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c3Title">AutoMod en lenguaje natural</h3>
             <p data-i18n="c3Desc">Describe qué deseas bloquear y RedBot genera reglas nativas de Discord AutoMod listas para activar.</p>
@@ -146,7 +177,7 @@
           <code data-i18n="c3Code">/mod automod-ai · .automodai &lt;regla&gt;</code>
         </div>
 
-        <div class="alt-card">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c4Title">Transcripción de voz y video</h3>
             <p data-i18n="c4Desc">Convierte notas de voz, audios o clips a texto al instante con Groq Whisper y respaldo de Gemini.</p>
@@ -154,7 +185,7 @@
           <code data-i18n="c4Code">/ai transcribe · .transcribe &lt;url | adjunto&gt;</code>
         </div>
 
-        <div class="alt-card">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c5Title">Análisis visual y OCR</h3>
             <p data-i18n="c5Desc">Describe imágenes o memes y extrae texto exacto de capturas de pantalla y documentos adjuntos.</p>
@@ -162,7 +193,7 @@
           <code data-i18n="c5Code">/ai describe · /ai ocr</code>
         </div>
 
-        <div class="alt-card">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c6Title">Resúmenes de canal y traducción</h3>
             <p data-i18n="c6Desc">Resume cientos de mensajes recientes, condensa textos largos o traduce conversaciones al vuelo.</p>
@@ -170,7 +201,7 @@
           <code data-i18n="c6Code">/channel recap · /ai resume · /util translate</code>
         </div>
 
-        <div class="alt-card">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c7Title">Modos creativos</h3>
             <p data-i18n="c7Desc">Genera opiniones directas, críticas, excusas, teorías conspirativas y roasts manteniendo el tono de RedBot.</p>
@@ -178,7 +209,7 @@
           <code data-i18n="c7Code">/ai opinion · critica · excusa · teoria · roast</code>
         </div>
 
-        <div class="alt-card">
+        <div class="ia-cap-item">
           <div>
             <h3 data-i18n="c8Title">User App y menús contextuales</h3>
             <p data-i18n="c8Desc">Úsalo en DMs o cualquier servidor e invoca traducir, OCR, transcribir o resumir con clic derecho.</p>
@@ -213,22 +244,22 @@
             </tr>
             <tr>
               <td><strong data-i18n="r3Name">Memoria por hilo y contexto del servidor</strong></td>
-              <td class="highlight-col" data-i18n-html="r3Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=ask"><span class="check-icon">✔</span> <span>Hasta 10 turnos y FAQ del servidor</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
+              <td class="highlight-col" data-i18n-html="r3Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=ask"><span class="check-icon">✔</span> <span>Hasta 10 turnos y FAQ del servidor</span> </a></td>
               <td data-i18n-html="r3Other"><span class="cross-icon">✗</span> Respuestas aisladas</td>
             </tr>
             <tr>
               <td><strong data-i18n="r4Name">Transcripción de voz y OCR</strong></td>
-              <td class="highlight-col" data-i18n-html="r4Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=transcribe"><span class="check-icon">✔</span> <span>Audio, video y lectura de imágenes</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
+              <td class="highlight-col" data-i18n-html="r4Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=transcribe"><span class="check-icon">✔</span> <span>Audio, video y lectura de imágenes</span> </a></td>
               <td data-i18n-html="r4Other"><span class="cross-icon">✗</span> Muy pocos lo ofrecen</td>
             </tr>
             <tr>
               <td><strong data-i18n="r5Name">Búsqueda semántica en mensajes</strong></td>
-              <td class="highlight-col" data-i18n-html="r5Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=search"><span class="check-icon">✔</span> <span>Búsqueda nativa por significado</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
+              <td class="highlight-col" data-i18n-html="r5Red"><a class="ia-comp-link" href="/commands?cat=ai&amp;q=search"><span class="check-icon">✔</span> <span>Búsqueda nativa por significado</span> </a></td>
               <td data-i18n-html="r5Other"><span class="cross-icon">✗</span> No disponible</td>
             </tr>
             <tr>
               <td><strong data-i18n="r6Name">Discord AutoMod desde lenguaje natural</strong></td>
-              <td class="highlight-col" data-i18n-html="r6Red"><a class="ia-comp-link" href="/commands?cat=moderacion&amp;q=automod-ai"><span class="check-icon">✔</span> <span>Reglas nativas desde texto</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a></td>
+              <td class="highlight-col" data-i18n-html="r6Red"><a class="ia-comp-link" href="/commands?cat=moderacion&amp;q=automod-ai"><span class="check-icon">✔</span> <span>Reglas nativas desde texto</span> </a></td>
               <td data-i18n-html="r6Other"><span class="cross-icon">✗</span> Configuración manual</td>
             </tr>
             <tr>
@@ -270,7 +301,7 @@
 
     <div class="cta-actions">
       <a class="btn btn-primary" href="https://redbot.me/invite" data-i18n="btnInvite">Autorizar en servidor</a>
-      <a class="text-link" href="/commands?cat=ai" data-i18n="btnAiCommands">Ver comandos de IA →</a>
+      <a class="text-link" href="/commands?cat=ai" data-i18n="btnAiCommands">Ver comandos de IA</a>
     </div>
     </div>
   </main>
@@ -343,16 +374,16 @@
         r2Red: '<span class="check-icon">✔</span> No, Gemini & Groq built in',
         r2Other: '<span class="cross-icon">✗</span> Often yes',
         r3Name: "Thread memory & server context",
-        r3Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=ask"><span class="check-icon">✔</span> <span>Up to 10 turns &amp; server FAQ</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
+        r3Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=ask"><span class="check-icon">✔</span> <span>Up to 10 turns &amp; server FAQ</span> </a>',
         r3Other: '<span class="cross-icon">✗</span> Isolated replies',
         r4Name: "Voice transcription & OCR",
-        r4Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=transcribe"><span class="check-icon">✔</span> <span>Audio, video &amp; image OCR</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
+        r4Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=transcribe"><span class="check-icon">✔</span> <span>Audio, video &amp; image OCR</span> </a>',
         r4Other: '<span class="cross-icon">✗</span> Very rare',
         r5Name: "Semantic message search",
-        r5Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=search"><span class="check-icon">✔</span> <span>Native search by meaning</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
+        r5Red: '<a class="ia-comp-link" href="/commands?cat=ai&q=search"><span class="check-icon">✔</span> <span>Native search by meaning</span> </a>',
         r5Other: '<span class="cross-icon">✗</span> Not available',
         r6Name: "Natural-language Discord AutoMod",
-        r6Red: '<a class="ia-comp-link" href="/commands?cat=moderacion&q=automod-ai"><span class="check-icon">✔</span> <span>Native rules from plain text</span> <span class="ia-comp-link-arrow" aria-hidden="true">→</span></a>',
+        r6Red: '<a class="ia-comp-link" href="/commands?cat=moderacion&q=automod-ai"><span class="check-icon">✔</span> <span>Native rules from plain text</span> </a>',
         r6Other: '<span class="cross-icon">✗</span> Manual setup',
         r7Name: "User App & context menus",
         r7Red: '<span class="check-icon">✔</span> Available in servers & DMs',
@@ -370,7 +401,7 @@
         q4: "Are my data and conversations private?",
         a4: 'Yes. Conversational sessions expire after 10 minutes, temporary media files uploaded for transcription are deleted right after processing, and RedBot never sells your content or trains its own models. See our <a href="/privacy">privacy policy</a> for full details.',
         btnInvite: "Add to server",
-        btnAiCommands: "View AI commands →"
+        btnAiCommands: "View AI commands"
       }
     };
   </script>

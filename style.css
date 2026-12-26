@@ -1,21 +1,22 @@
 :root {
-  --ink: #0d0e11;
-  --surface: #14161b;
-  --surface-2: #1b1e25;
-  --surface-3: #232730;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --text: #f3f4f6;
-  --text-dim: #a1a7b3;
-  --text-mute: #8b93a5;
-  --signal: #d93834;
-  --signal-deep: #b82c28;
-  --signal-text: #ff7a75;
-  --signal-wash: rgba(217, 56, 52, 0.1);
-  --signal-border: rgba(255, 122, 117, 0.28);
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --text-heading: clamp(1.5rem, 2.3vw, 1.95rem);
+  --ink: #0e0c0c;
+  --surface: #171414;
+  --surface-2: #211d1d;
+  --surface-3: #2b2525;
+  --line: rgba(255, 244, 240, 0.09);
+  --line-strong: rgba(255, 244, 240, 0.18);
+  --text: #faf6f3;
+  --text-dim: #d2c8c3;
+  --text-mute: #aba09a;
+  --signal: #dc3733;
+  --signal-deep: #b82925;
+  --signal-text: #ff827c;
+  --signal-wash: rgba(220, 55, 51, 0.12);
+  --signal-border: rgba(255, 130, 124, 0.32);
+  --font-display: 'Familjen Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-heading: clamp(1.55rem, 2.35vw, 2rem);
   --text-body: 0.96875rem;
   --text-sm: 0.84375rem;
   --radius-sm: 6px;
@@ -50,8 +51,10 @@ body {
 }
 
 h1, h2, h3, h4 {
+  font-family: var(--font-display);
   font-weight: 700;
   color: var(--text);
+  letter-spacing: 0em;
 }
 
 h1, h2, h3 {
@@ -158,7 +161,7 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 14px 48px;
-  background: rgba(13, 14, 17, 0.86);
+  background: rgba(14, 12, 12, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -174,7 +177,7 @@ body.page-home nav {
 
 body.page-home nav.is-scrolled,
 body.page-home nav:has(.nav-links.is-open) {
-  background: rgba(13, 14, 17, 0.86);
+  background: rgba(14, 12, 12, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
@@ -184,9 +187,10 @@ body.page-home nav:has(.nav-links.is-open) {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.22rem;
-  letter-spacing: -0.03em;
+  font-size: 1.28rem;
+  letter-spacing: 0em;
   color: var(--text);
   text-decoration: none;
 }
@@ -686,8 +690,8 @@ footer {
 }
 
 .page-title {
-  font-size: clamp(2.1rem, 4vw, 2.9rem);
-  letter-spacing: -0.035em;
+  font-size: clamp(2.15rem, 4.1vw, 2.95rem);
+  letter-spacing: -0.015em;
   line-height: 1.08;
   margin-bottom: 12px;
 }
@@ -724,7 +728,7 @@ footer {
 
 .content h2 {
   font-size: var(--text-heading);
-  letter-spacing: -0.025em;
+  letter-spacing: 0em;
   margin-bottom: 16px;
   color: var(--text);
 }
@@ -889,10 +893,10 @@ footer {
   border: none;
   border-top: 1px solid var(--line);
   background:
-    linear-gradient(to right, var(--ink) 30%, rgba(13, 14, 17, 0)),
-    linear-gradient(to right, rgba(13, 14, 17, 0), var(--ink) 70%) 100% 0,
+    linear-gradient(to right, var(--ink) 30%, rgba(14, 12, 12, 0)),
+    linear-gradient(to right, rgba(14, 12, 12, 0), var(--ink) 70%) 100% 0,
     radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)),
-    radial-gradient(farthest-side at 100% 50%, rgba(255, 122, 117, 0.22), rgba(0, 0, 0, 0)) 100% 0;
+    radial-gradient(farthest-side at 100% 50%, rgba(255, 130, 124, 0.22), rgba(0, 0, 0, 0)) 100% 0;
   background-repeat: no-repeat;
   background-size: 28px 100%, 28px 100%, 14px 100%, 14px 100%;
   background-attachment: local, local, scroll, scroll;
