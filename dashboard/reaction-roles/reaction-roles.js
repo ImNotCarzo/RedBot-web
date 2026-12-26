@@ -10,6 +10,7 @@
     formatEmojiHtml,
     formatDiscordInline,
     getActiveBotColor,
+    openConfirmModal,
     setStatus,
     apiFetch,
     initStudio
@@ -205,6 +206,7 @@
       });
       added++;
     }
+    if (added > 0) $('rrBulkText').value = '';
     renderRoleRows();
     renderPreview();
     setStatus($('rrStatus'), added ? t(`Importados ${added} roles al panel.`, `Imported ${added} roles into panel.`) : t('No se encontraron roles válidos.', 'No valid roles found.'), added ? 'ok' : 'err');
@@ -256,6 +258,7 @@
     else panels.push(saved);
     currentPanel = structuredClone(saved);
     selectedPanelId = saved.panelId;
+    studioCtx.syncSnapshotCache?.();
     syncFormFromPanel();
     setStatus($('rrStatus'), res.data.published ? t('Panel guardado y publicado en Discord.', 'Panel saved and published to Discord.') : t('Panel guardado.', 'Panel saved.'), 'ok');
   }
@@ -314,9 +317,16 @@
       setStatus($('rrStatus'), t('Modo demo activo.', 'Demo mode active.'), 'ok');
       return;
     }
+    const ok = await openConfirmModal({
+      title: t(`¿Eliminar panel "${pid}"?`, `Delete panel "${pid}"?`),
+      desc: t('Se borrará la configuración del panel. El mensaje ya enviado en Discord no se eliminará.', 'This removes the panel configuration. Existing Discord messages remain.'),
+      confirmLabel: t('Eliminar', 'Delete')
+    });
+    if (!ok) return;
     const res = await apiFetch(`/api/dashboard/${encodeURIComponent(studioCtx.selectedGuildId)}/reaction-roles/${encodeURIComponent(pid)}/delete`, { method: 'POST' });
     if (res.ok) {
       studioCtx.snapshot.reactionPanels = studioCtx.snapshot.reactionPanels.filter((p) => p.panelId !== pid);
+      studioCtx.syncSnapshotCache?.();
       loadSnapshot(studioCtx.snapshot);
       setStatus($('rrStatus'), t(`Panel "${pid}" eliminado.`, `Panel "${pid}" deleted.`), 'ok');
     } else {

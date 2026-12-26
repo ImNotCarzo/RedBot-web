@@ -1,6 +1,15 @@
 (function () {
-  const { $, t, escapeHtml, initStudio } = window.RedBotDash;
-  const GUILD_STORAGE_KEY = 'redbot_dash_guild';
+  const { $, t, escapeHtml, GUILD_STORAGE_KEY, initStudio } = window.RedBotDash;
+  const LEGACY_GUILD_KEY = 'redbot_dash_guild';
+
+  // Migrar clave antigua de sesión si existe
+  try {
+    const legacy = sessionStorage.getItem(LEGACY_GUILD_KEY);
+    if (legacy && !sessionStorage.getItem(GUILD_STORAGE_KEY)) {
+      sessionStorage.setItem(GUILD_STORAGE_KEY, legacy);
+    }
+    if (legacy) sessionStorage.removeItem(LEGACY_GUILD_KEY);
+  } catch {}
 
   let latestCtx = null;
   const hadPriorSelection = (() => {

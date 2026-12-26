@@ -662,6 +662,7 @@
         studioCtx.snapshot.goodbyeConfig = res.data.goodbyeConfig;
         studioCtx.snapshot.birthdayConfig = res.data.birthdayConfig;
         studioCtx.snapshot.joinRole = res.data.joinRole;
+        studioCtx.syncSnapshotCache?.();
         draft = cloneStateFromSnapshot(studioCtx.snapshot);
         syncFormFromDraft();
         dock.setDirty(false);

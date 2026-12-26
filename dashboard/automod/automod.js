@@ -91,6 +91,7 @@
       });
       if (res.ok) {
         studioCtx.snapshot.automodConfig = res.data.automodConfig;
+        studioCtx.syncSnapshotCache?.();
         dock.setDirty(false);
         setStatus($('amStatus'), t('AutoMod actualizado.', 'AutoMod updated.'), 'ok');
       } else {

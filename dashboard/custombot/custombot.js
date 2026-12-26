@@ -249,7 +249,7 @@
     if (res.ok && res.data?.customBot) {
       studioCtx.snapshot.customBot = res.data.customBot;
       studioCtx.snapshot.general.botColor = res.data.customBot.botColor;
-      window.RedBotDash.applyAccentCssVar(studioCtx.snapshot);
+      studioCtx.syncSnapshotCache?.();
       draft = makeDraftFromSnapshot(studioCtx.snapshot);
       syncForm();
       saveDock?.setDirty(false);
@@ -283,7 +283,7 @@
       if (res.ok && res.data?.customBot) {
         studioCtx.snapshot.customBot = res.data.customBot;
         studioCtx.snapshot.general.botColor = res.data.customBot.botColor;
-        window.RedBotDash.applyAccentCssVar(studioCtx.snapshot);
+        studioCtx.syncSnapshotCache?.();
         draft = makeDraftFromSnapshot(studioCtx.snapshot);
         syncForm();
         dock.setDirty(false);

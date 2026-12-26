@@ -132,6 +132,7 @@
     else tpls.push(saved);
     currentEmbed = structuredClone(saved);
     selectedName = saved.name;
+    studioCtx.syncSnapshotCache?.();
     dirty = false;
     syncForm();
 
@@ -206,6 +207,7 @@
     const res = await apiFetch(`/api/dashboard/${encodeURIComponent(studioCtx.selectedGuildId)}/embeds/${encodeURIComponent(name)}/delete`, { method: 'POST' });
     if (res.ok) {
       studioCtx.snapshot.embedTemplates = studioCtx.snapshot.embedTemplates.filter((x) => x.name !== name);
+      studioCtx.syncSnapshotCache?.();
       loadSnapshot(studioCtx.snapshot);
       setStatus($('embStatus'), t(`Plantilla "${name}" eliminada.`, `Template "${name}" deleted.`), 'ok');
     } else {

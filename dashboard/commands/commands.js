@@ -229,6 +229,7 @@
       filtered.push(res.data.command);
       filtered.sort((a, b) => a.trigger.localeCompare(b.trigger));
       studioCtx.snapshot.customCommands = filtered;
+      studioCtx.syncSnapshotCache?.();
       currentCmd = structuredClone(res.data.command);
       originalTrigger = res.data.command.trigger;
       dirty = false;
@@ -271,6 +272,7 @@
     const res = await apiFetch(`/api/dashboard/${encodeURIComponent(studioCtx.selectedGuildId)}/commands/${encodeURIComponent(trig)}/delete`, { method: 'POST' });
     if (res.ok) {
       studioCtx.snapshot.customCommands = (studioCtx.snapshot.customCommands || []).filter((c) => c.trigger !== trig);
+      studioCtx.syncSnapshotCache?.();
       originalTrigger = null;
       dirty = false;
       loadSnapshot(studioCtx.snapshot);

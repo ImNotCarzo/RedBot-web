@@ -161,6 +161,8 @@
       supportRoleId: 'role-member',
       welcomeMessage: 'Describe tu consulta con el mayor detalle posible y un miembro del equipo te atenderá pronto.',
       panelPlaceholder: 'Abrir Tickets',
+      formEnabled: false,
+      formQuestions: [],
       categories: [
         { id: 'soporte-general', emoji: '🛠️', label: 'Soporte General', description: 'Dudas del servidor y ayuda técnica', bodyText: 'Resuelve dudas sobre comandos, errores o funcionamiento del servidor.', categoryId: '', supportRoleId: '' },
         { id: 'reportes', emoji: '⛔', label: 'Reportes', description: 'Reporta usuarios o bugs con pruebas', bodyText: 'Reporta a un usuario o incidente adjuntando capturas o clips como prueba.', categoryId: '', supportRoleId: '' },
@@ -203,6 +205,7 @@
         platform: 'youtube',
         account: '@RedBotOfficial',
         channelId: 'ch-anuncios',
+        mentionRoleId: null,
         customMessage: '📺 Nuevo video de **{author}**: {title}\n{url}',
         isLive: false,
         lastItemId: 'dQw4w9WgXcQ'
@@ -212,6 +215,7 @@
         platform: 'twitch',
         account: 'carzo_dev',
         channelId: 'ch-anuncios',
+        mentionRoleId: null,
         customMessage: '🔴 ¡**{author}** está en directo! {url}',
         isLive: true,
         lastItemId: 'live-1'
@@ -244,6 +248,8 @@
         messageId: null,
         title: 'Roles de Juegos',
         description: 'Elige tus juegos favoritos para recibir menciones cuando armemos partida.',
+        color: '#ff383d',
+        displayType: 'buttons',
         mode: 'normal',
         durationMs: null,
         entries: [
@@ -901,7 +907,7 @@
         en: 'Tickets',
         icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/><path d="M13 7v10"/></svg>',
         badge: (snap) => {
-          const cats = snap?.ticketConfig?.categories?.length || 0;
+          const cats = Number(snap?.ticketConfig?.categoriesCount ?? snap?.ticketConfig?.categories?.length ?? 0);
           return snap?.ticketConfig?.enabled && cats ? { text: String(cats) } : (snap?.ticketConfig?.enabled ? { dot: true } : null);
         }
       },
@@ -978,7 +984,11 @@
         es: 'AutoMod',
         en: 'AutoMod',
         icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>',
-        badge: (snap) => ((snap?.automod?.antiInvite?.enabled || snap?.automod?.antiSpam?.enabled || snap?.automod?.antiLinks?.enabled) ? { dot: true } : null)
+        badge: (snap) => {
+          const am = snap?.automodConfig;
+          const hasFilter = Boolean(am?.antiSpam || am?.antiLinks || am?.antiInvites || am?.antiCaps || am?.antiMentions || (am?.blockedWords?.length > 0));
+          return am?.enabled && hasFilter ? { dot: true } : null;
+        }
       }
     ]
   ];
@@ -1338,7 +1348,14 @@
       snapshot: structuredClone(DEMO_SNAPSHOT),
       loadSeq: 0,
       reloadCurrentGuild,
-      isDirty: hasAnyUnsavedChanges
+      isDirty: hasAnyUnsavedChanges,
+      syncSnapshotCache() {
+        applyAccentCssVar(ctx.snapshot);
+        sidebarCtrl.updateBadges(ctx.snapshot);
+        if (ctx.user?.id && ctx.selectedGuildId) {
+          writeCachedSnapshot(ctx.user.id, ctx.selectedGuildId, ctx.snapshot);
+        }
+      }
     };
 
     const sidebarCtrl = sidebar
@@ -1812,6 +1829,7 @@
   }
 
   window.RedBotDash = {
+    GUILD_STORAGE_KEY,
     PRESET_EMOJIS,
     EMBED_SWATCHES,
     BG_PRESETS,

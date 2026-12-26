@@ -111,6 +111,7 @@
     });
     if (res.ok && res.data?.general) {
       studioCtx.snapshot.general = res.data.general;
+      studioCtx.syncSnapshotCache?.();
       syncForm();
       saveDock?.setDirty(false);
       setStatus($('genStatus'), t('Ajustes restablecidos.', 'Settings reset.'), 'ok');
@@ -142,6 +143,7 @@
       });
       if (res.ok) {
         studioCtx.snapshot.general = res.data.general;
+        studioCtx.syncSnapshotCache?.();
         syncForm();
         dock.setDirty(false);
         setStatus($('genStatus'), t('Ajustes guardados.', 'Settings saved.'), 'ok');

@@ -184,6 +184,7 @@
       if (idx >= 0) list[idx] = res.data.timer;
       else list.push(res.data.timer);
       studioCtx.snapshot.autoTimers = list;
+      studioCtx.syncSnapshotCache?.();
       editingTimerId = res.data.timer.timerId;
       renderLists();
       setStatus($('autoStatus'), t('Temporizador guardado.', 'Timer saved.'), 'ok');
@@ -212,6 +213,7 @@
       if (idx >= 0) list[idx] = res.data.sticky;
       else list.push(res.data.sticky);
       studioCtx.snapshot.stickyMessages = list;
+      studioCtx.syncSnapshotCache?.();
       renderLists();
       setStatus($('autoStatus'), t('Sticky guardado y actualizado en el canal.', 'Sticky saved and updated in channel.'), 'ok');
     } else {
@@ -254,6 +256,7 @@
       const res = await apiFetch(`/api/dashboard/${encodeURIComponent(studioCtx.selectedGuildId)}/timers/${encodeURIComponent(tid)}/delete`, { method: 'POST' });
       if (res.ok) {
         studioCtx.snapshot.autoTimers = (studioCtx.snapshot.autoTimers || []).filter((x) => x.timerId !== tid);
+        studioCtx.syncSnapshotCache?.();
         if (editingTimerId === tid) editingTimerId = null;
         renderLists();
         setStatus($('autoStatus'), t('Temporizador eliminado.', 'Timer deleted.'), 'ok');
@@ -286,6 +289,7 @@
       const res = await apiFetch(`/api/dashboard/${encodeURIComponent(studioCtx.selectedGuildId)}/stickies/${encodeURIComponent(cid)}/delete`, { method: 'POST' });
       if (res.ok) {
         studioCtx.snapshot.stickyMessages = (studioCtx.snapshot.stickyMessages || []).filter((x) => x.channelId !== cid);
+        studioCtx.syncSnapshotCache?.();
         renderLists();
         setStatus($('autoStatus'), t('Sticky eliminado.', 'Sticky removed.'), 'ok');
       }

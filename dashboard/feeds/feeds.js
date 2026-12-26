@@ -149,6 +149,7 @@
       if (idx >= 0) list[idx] = res.data.feed;
       else list.push(res.data.feed);
       studioCtx.snapshot.socialFeeds = list;
+      studioCtx.syncSnapshotCache?.();
       syncForm();
       setStatus($('feedStatus'), t('Alerta social guardada.', 'Social alert saved.'), 'ok');
     } else {
@@ -198,6 +199,7 @@
       const res = await apiFetch(`/api/dashboard/${encodeURIComponent(studioCtx.selectedGuildId)}/feeds/${encodeURIComponent(id)}/delete`, { method: 'POST' });
       if (res.ok) {
         studioCtx.snapshot.socialFeeds = (studioCtx.snapshot.socialFeeds || []).filter((x) => x.id !== id);
+        studioCtx.syncSnapshotCache?.();
         syncForm();
         setStatus($('feedStatus'), t('Alerta eliminada.', 'Alert removed.'), 'ok');
       } else {
