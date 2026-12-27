@@ -6,6 +6,9 @@ const FORWARDED_HEADERS = [
   "content-type",
   "cookie",
   "user-agent",
+  "origin",
+  "referer",
+  "x-request-id",
 ];
 
 const SECURITY_HEADERS = {
