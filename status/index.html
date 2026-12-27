@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estado del servicio - RedBot</title>
+  <meta name="description" content="Telemetría en vivo de RedBot: estado del gateway de Discord, MongoDB, API HTTP, schedulers en segundo plano y uso de memoria.">
+  <meta name="theme-color" content="#dc3733">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://redbot.me/status">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:title" content="Estado del servicio - RedBot">
+  <meta property="og:description" content="Telemetría en vivo de RedBot: gateway de Discord, MongoDB, API HTTP, schedulers y memoria.">
+  <meta property="og:image" content="https://redbot.me/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://redbot.me/status">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Estado del servicio - RedBot">
+  <meta name="twitter:description" content="Telemetría en vivo de RedBot: gateway de Discord, MongoDB, API HTTP, schedulers y memoria.">
+  <meta name="twitter:image" content="https://redbot.me/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .status-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 48px 104px;
+    }
+
+    .status-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line-strong);
+      flex-wrap: wrap;
+    }
+
+    .status-head-copy {
+      min-width: 0;
+      flex: 1 1 380px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-mute);
+      flex-shrink: 0;
+    }
+
+    .status-pill.is-ok .status-dot {
+      background: #23a55a;
+      box-shadow: 0 0 0 3px rgba(35, 165, 90, 0.2);
+    }
+
+    .status-pill.is-warn .status-dot {
+      background: #f0b132;
+      box-shadow: 0 0 0 3px rgba(240, 177, 50, 0.2);
+    }
+
+    .status-pill.is-down .status-dot {
+      background: var(--signal);
+      box-shadow: 0 0 0 3px rgba(220, 55, 51, 0.22);
+    }
+
+    .status-head h1 {
+      font-size: clamp(2.15rem, 4.1vw, 3rem);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .status-meta {
+      font-size: var(--text-sm);
+      color: var(--text-dim);
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      align-items: center;
+    }
+
+    .status-meta code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-mute);
+      background: transparent;
+      padding: 0;
+    }
+
+    .status-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-countdown {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn-refresh {
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: var(--text-sm);
+    }
+
+    .btn-refresh[disabled] {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .offline-banner {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--signal-wash);
+      border: 1px solid var(--signal-border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #f8d2cf;
+      font-size: var(--text-body);
+    }
+
+    /* 4 cifras principales */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .telemetry-cell {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .telemetry-label {
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+      font-weight: 500;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .telemetry-sub {
+      font-size: var(--text-sm);
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bandas editoriales */
+    .status-band {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .status-band:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-band h2 {
+      font-size: var(--text-heading);
+      letter-spacing: 0em;
+      margin-bottom: 8px;
+    }
+
+    .status-band-lead {
+      color: var(--text-dim);
+      font-size: var(--text-body);
+      margin-bottom: 24px;
+      max-width: 60ch;
+    }
+
+    /* Filas de infraestructura */
+    .sub-list {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .sub-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
+      gap: 16px 24px;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sub-name {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .sub-detail {
+      font-size: var(--text-sm);
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      word-break: break-word;
+    }
+
+    .sub-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .sub-state-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-mute);
+      flex-shrink: 0;
+    }
+
+    .sub-state.is-ok { color: #5ec286; }
+    .sub-state.is-ok .sub-state-dot { background: #23a55a; }
+    .sub-state.is-warn { color: #f6c967; }
+    .sub-state.is-warn .sub-state-dot { background: #f0b132; }
+    .sub-state.is-down { color: var(--signal-text); }
+    .sub-state.is-down .sub-state-dot { background: var(--signal); }
+
+    /* Índice de schedulers */
+    .sched-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 48px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .sched-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .sched-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .sched-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: var(--text-body);
+    }
+
+    .sched-key {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-mute);
+    }
+
+    .sched-counts {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Banda de memoria y runtime */
+    .runtime-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 36px 56px;
+      align-items: start;
+      border-top: 1px solid var(--line-strong);
+      padding-top: 28px;
+    }
+
+    .mem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mem-title {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mem-figure {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mem-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .mem-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--signal);
+      border-radius: 999px;
+      transition: width 260ms var(--ease-out);
+    }
+
+    .mem-sub {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .runtime-kv {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    .kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kv-label {
+      font-size: var(--text-sm);
+      color: var(--text-mute);
+    }
+
+    .kv-val {
+      font-family: var(--font-mono);
+      font-size: var(--text-body);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 960px) {
+      .status-shell { padding: 44px 32px 84px; }
+      .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .runtime-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 720px) {
+      .status-shell { padding: 36px 20px 72px; }
+      .sub-row { grid-template-columns: 1fr auto; }
+      .sub-detail { grid-column: 1 / -1; order: 3; }
+      .sched-list { grid-template-columns: 1fr; gap: 0; }
+      .telemetry-strip { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <nav data-nosnippet>
+    <a class="nav-logo" href="/" aria-label="Ir al inicio de RedBot">
+      <img src="/android-chrome-192x192.png" alt="" width="34" height="34" aria-hidden="true">
+      <span class="nav-brand">RedBot</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menú</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/commands">Comandos</a></li>
+      <li><a href="/ia">IA</a></li>
+      <li><a href="/download">Descargas</a></li>
+      <li><a href="https://redbot.me/invite" class="nav-cta">Autorizar</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="status-shell">
+    <header class="status-head">
+      <div class="status-head-copy">
+        <div class="status-pill" id="statusPill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusPillText" data-i18n="pillChecking">Comprobando estado...</span>
+        </div>
+        <h1 data-i18n="title">Estado del servicio</h1>
+        <div class="status-meta">
+          <span id="lastChecked" data-i18n="lastCheckedLoading">Última comprobación: pendiente</span>
+          <span id="reqIdWrap" hidden>Trace: <code id="reqIdVal">-</code></span>
+        </div>
+      </div>
+      <div class="status-controls">
+        <span class="status-countdown" id="countdownText" aria-live="off">30s</span>
+        <button type="button" class="btn btn-secondary btn-refresh" id="refreshBtn" data-i18n="refreshBtn">Actualizar</button>
+      </div>
+    </header>
+
+    <div class="offline-banner" id="offlineBanner" role="alert" hidden>
+      <span id="offlineText" data-i18n="offlineMsg">Sin conexión temporal con la API de RedBot. Vuelve a intentarlo en unos segundos.</span>
+      <button type="button" class="btn btn-primary btn-refresh" id="retryBtn" data-i18n="retryBtn">Reintentar</button>
+    </div>
+
+    <section class="telemetry-strip" aria-label="Métricas en tiempo real" data-i18n-aria="metricsAria">
+      <div class="telemetry-cell">
+        <span class="telemetry-label" data-i18n="lblPing">Latencia Discord</span>
+        <span class="telemetry-value" id="mPing">-</span>
+        <span class="telemetry-sub" id="mPingSub" data-i18n="subPing">WebSocket gateway</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label" data-i18n="lblUptime">Tiempo activo</span>
+        <span class="telemetry-value" id="mUptime">-</span>
+        <span class="telemetry-sub" id="mProcUptime">-</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label" data-i18n="lblGuilds">Servidores activos</span>
+        <span class="telemetry-value" id="mGuilds">-</span>
+        <span class="telemetry-sub" id="mUsers">-</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-label" data-i18n="lblWorkers">Schedulers activos</span>
+        <span class="telemetry-value" id="mWorkers">-</span>
+        <span class="telemetry-sub" id="mWorkersSub">-</span>
+      </div>
+    </section>
+
+    <section class="status-band">
+      <h2 data-i18n="infraTitle">Componentes principales</h2>
+      <p class="status-band-lead" data-i18n="infraLead">Verificación directa contra los servicios que sostienen el bot y el panel web.</p>
+      <div class="sub-list">
+        <div class="sub-row">
+          <div class="sub-name">Discord Gateway</div>
+          <div class="sub-detail" id="infraGatewayDetail">-</div>
+          <div class="sub-state" id="infraGatewayState"><span class="sub-state-dot" aria-hidden="true"></span><span>-</span></div>
+        </div>
+        <div class="sub-row">
+          <div class="sub-name">MongoDB</div>
+          <div class="sub-detail" id="infraDbDetail">-</div>
+          <div class="sub-state" id="infraDbState"><span class="sub-state-dot" aria-hidden="true"></span><span>-</span></div>
+        </div>
+        <div class="sub-row">
+          <div class="sub-name" data-i18n="infraApiName">API HTTP y Dashboard</div>
+          <div class="sub-detail" id="infraApiDetail">-</div>
+          <div class="sub-state" id="infraApiState"><span class="sub-state-dot" aria-hidden="true"></span><span>-</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-band">
+      <h2 data-i18n="schedTitle">Servicios en segundo plano</h2>
+      <p class="status-band-lead" data-i18n="schedLead">Estado e instancias programadas de cada worker idempotente en RedBot.</p>
+      <div class="sched-list" id="schedList">
+        <div class="sched-item">
+          <div class="sched-title-wrap"><span class="sched-title">-</span></div>
+          <span class="sched-counts">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-band">
+      <h2 data-i18n="runtimeTitle">Entorno y memoria</h2>
+      <p class="status-band-lead" data-i18n="runtimeLead">Consumo del proceso Node.js en producción y versiones activas.</p>
+      <div class="runtime-grid">
+        <div>
+          <div class="mem-header">
+            <span class="mem-title" data-i18n="memHeapLabel">Heap de Node.js</span>
+            <span class="mem-figure" id="memHeapText">-</span>
+          </div>
+          <div class="mem-track" role="progressbar" id="memBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Uso de memoria heap" data-i18n-aria="memBarAria">
+            <div class="mem-fill" id="memFill"></div>
+          </div>
+          <div class="mem-sub">
+            <span id="memRssText">RSS: -</span>
+            <span id="memPctText">0%</span>
+          </div>
+        </div>
+        <div class="runtime-kv">
+          <div class="kv-item">
+            <span class="kv-label" data-i18n="kvBot">Versión de RedBot</span>
+            <span class="kv-val" id="kvBotVal">-</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Node.js</span>
+            <span class="kv-val" id="kvNodeVal">-</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label" data-i18n="kvPlatform">Plataforma</span>
+            <span class="kv-val" id="kvPlatformVal">-</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label" data-i18n="kvReady">Inicio del bot</span>
+            <span class="kv-val" id="kvReadyVal">-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><img src="/android-chrome-192x192.png" alt="RedBot" width="44" height="44"></div>
+          <p class="footer-desc">© 2026 RedBot.</p>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Proyecto</div>
+          <a href="/download">Descargador web</a>
+          <a href="/vs">Comparativas</a>
+          <a href="/gralonium">Gralonium Docs</a>
+          <a href="/staff">Equipo</a>
+          <a href="https://github.com/ImNotCarzo/RedBot" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Soporte</div>
+          <a href="https://discord.gg/sYdyS8Ez3s">Servidor de soporte</a>
+          <a href="/status" aria-current="page">Estado del servicio</a>
+        </div>
+        <div class="footer-section">
+          <div class="footer-title">Legal</div>
+          <a href="/tos">Términos de Servicio</a>
+          <a href="/privacy">Política de Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.REDBOT_I18N = {
+      titleEn: "Service Status - RedBot",
+      en: {
+        pillChecking: "Checking status...",
+        title: "Service status",
+        lastCheckedLoading: "Last check: pending",
+        refreshBtn: "Refresh",
+        offlineMsg: "Temporarily unable to reach the RedBot API. Try again in a few seconds.",
+        retryBtn: "Retry",
+        metricsAria: "Real-time telemetry",
+        lblPing: "Discord latency",
+        subPing: "WebSocket gateway",
+        lblUptime: "Uptime",
+        lblGuilds: "Active servers",
+        lblWorkers: "Active schedulers",
+        infraTitle: "Core components",
+        infraLead: "Direct health checks across the services backing the bot and web dashboard.",
+        infraApiName: "HTTP API & Dashboard",
+        schedTitle: "Background services",
+        schedLead: "Live state and scheduled instances for each idempotent worker in RedBot.",
+        runtimeTitle: "Runtime & memory",
+        runtimeLead: "Production Node.js process footprint and active versions.",
+        memHeapLabel: "Node.js Heap",
+        memBarAria: "Heap memory usage",
+        kvBot: "RedBot version",
+        kvPlatform: "Platform",
+        kvReady: "Bot started"
+      }
+    };
+  </script>
+  <script src="/main.js"></script>
+  <script>
+    (function () {
+      const { escapeHtml } = window.RedBotUtils;
+      const REFRESH_SECONDS = 30;
+      let countdown = REFRESH_SECONDS;
+      let tickTimer = null;
+      let loading = false;
+      let lastHealth = null;
+      let lastStats = null;
+      let lastLatencyMs = null;
+      let lastReqId = null;
+      let lastFailed = false;
+      let lastCheckTime = null;
+
+      const SCHEDULER_META = {
+        channelsExtra: { es: "Canales temporales y autopurge", en: "Temp channels & autopurge" },
+        feeds: { es: "Alertas sociales", en: "Social feeds" },
+        automation: { es: "Timers y reglas automáticas", en: "Timers & automation rules" },
+        reminders: { es: "Recordatorios", en: "Reminders" },
+        moderation: { es: "Tempbans programados", en: "Scheduled tempbans" },
+        reactionRoles: { es: "Roles temporales", en: "Temporary roles" },
+        community: { es: "Cumpleaños e invitaciones", en: "Birthdays & invites" }
+      };
+
+      const DB_STATE_LABELS = {
+        es: {
+          connected: "Conectada",
+          connecting: "Conectando",
+          disconnecting: "Desconectando",
+          disconnected: "Desconectada",
+          unknown: "Desconocida"
+        },
+        en: {
+          connected: "Connected",
+          connecting: "Connecting",
+          disconnecting: "Disconnecting",
+          disconnected: "Disconnected",
+          unknown: "Unknown"
+        }
+      };
+
+      function getLang() {
+        return window.RedBotI18n && window.RedBotI18n.getLang() === "en" ? "en" : "es";
+      }
+
+      function setStateEl(el, level, text) {
+        if (!el) return;
+        el.className = "sub-state" + (level ? " is-" + level : "");
+        const span = el.querySelector("span:last-child");
+        if (span) span.textContent = text;
+      }
+
+      function formatClock(date, lang) {
+        try {
+          return date.toLocaleTimeString(lang === "en" ? "en-US" : "es-ES", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          });
+        } catch {
+          return date.toISOString().slice(11, 19);
+        }
+      }
+
+      function formatCompactDate(iso, lang) {
+        if (!iso) return "-";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "-";
+        try {
+          return d.toLocaleString(lang === "en" ? "en-US" : "es-ES", {
+            day: "2-digit",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch {
+          return iso.slice(0, 16).replace("T", " ");
+        }
+      }
+
+      function formatCompactCount(n, lang) {
+        const num = Number(n);
+        if (!Number.isFinite(num)) return "-";
+        try {
+          return num.toLocaleString(lang === "en" ? "en-US" : "es-ES");
+        } catch {
+          return String(num);
+        }
+      }
+
+      async function fetchWithMeta(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        const start = performance.now();
+        try {
+          const res = await fetch(url, {
+            signal: controller.signal,
+            cache: "no-store",
+            headers: { Accept: "application/json" }
+          });
+          const latencyMs = Math.max(1, Math.round(performance.now() - start));
+          const reqId = res.headers.get("x-request-id") || null;
+          if (!res.ok) return { ok: false, status: res.status, latencyMs, reqId, data: null };
+          const data = await res.json();
+          return { ok: true, status: res.status, latencyMs, reqId: reqId || data?.requestId || null, data };
+        } catch {
+          return { ok: false, status: 0, latencyMs: null, reqId: null, data: null };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function render() {
+        const lang = getLang();
+        const isEn = lang === "en";
+        const pill = document.getElementById("statusPill");
+        const pillText = document.getElementById("statusPillText");
+        const lastCheckedEl = document.getElementById("lastChecked");
+        const reqIdWrap = document.getElementById("reqIdWrap");
+        const reqIdVal = document.getElementById("reqIdVal");
+        const offlineBanner = document.getElementById("offlineBanner");
+
+        if (lastCheckTime && lastCheckedEl) {
+          lastCheckedEl.textContent = (isEn ? "Last check: " : "Última comprobación: ") + formatClock(lastCheckTime, lang);
+        }
+
+        if (lastReqId && reqIdWrap && reqIdVal) {
+          reqIdVal.textContent = lastReqId;
+          reqIdWrap.hidden = false;
+        } else if (reqIdWrap) {
+          reqIdWrap.hidden = true;
+        }
+
+        if (lastFailed || !lastHealth) {
+          if (pill) pill.className = "status-pill is-down";
+          if (pillText) pillText.textContent = isEn ? "API unreachable" : "Sin conexión con la API";
+          if (offlineBanner) offlineBanner.hidden = false;
+          setStateEl(document.getElementById("infraGatewayState"), "down", isEn ? "Unavailable" : "No disponible");
+          setStateEl(document.getElementById("infraDbState"), "down", isEn ? "Unavailable" : "No disponible");
+          setStateEl(document.getElementById("infraApiState"), "down", isEn ? "Unreachable" : "Sin respuesta");
+          return;
+        }
+
+        if (offlineBanner) offlineBanner.hidden = true;
+
+        const okAll = Boolean(lastHealth.ok && lastHealth.status === "operational");
+        if (pill) pill.className = "status-pill " + (okAll ? "is-ok" : "is-warn");
+        if (pillText) {
+          pillText.textContent = okAll
+            ? (isEn ? "All systems operational" : "Todos los sistemas operativos")
+            : (isEn ? "Degraded performance" : "Servicio degradado");
+        }
+
+        // 4 KPIs
+        const ping = Number(lastHealth.checks?.gateway?.ping ?? lastHealth.websocket?.ping ?? -1);
+        document.getElementById("mPing").textContent = ping >= 0 ? `${ping} ms` : "-";
+        document.getElementById("mUptime").textContent = lastHealth.uptimeFormatted || "-";
+        document.getElementById("mProcUptime").textContent = lastHealth.processUptimeFormatted
+          ? (isEn ? `Process: ${lastHealth.processUptimeFormatted}` : `Proceso: ${lastHealth.processUptimeFormatted}`)
+          : "-";
+
+        if (lastStats && typeof lastStats.guilds === "number") {
+          document.getElementById("mGuilds").textContent = formatCompactCount(lastStats.guilds, lang);
+          document.getElementById("mUsers").textContent = typeof lastStats.users === "number"
+            ? `${formatCompactCount(lastStats.users, lang)} ${isEn ? "users" : "usuarios"}`
+            : "-";
+        } else {
+          document.getElementById("mGuilds").textContent = "-";
+          document.getElementById("mUsers").textContent = isEn ? "Live stats pending" : "Estadísticas pendientes";
+        }
+
+        const sched = lastHealth.checks?.schedulers || {};
+        const services = sched.services || {};
+        const serviceKeys = Object.keys(services);
+        const startedCount = serviceKeys.filter((k) => services[k]?.started).length;
+        const intervalCount = Number(sched.intervalCount) || 0;
+        const timerCount = Number(sched.timerCount) || 0;
+
+        document.getElementById("mWorkers").textContent = serviceKeys.length > 0
+          ? `${startedCount}/${serviceKeys.length}`
+          : "-";
+        document.getElementById("mWorkersSub").textContent = isEn
+          ? `${intervalCount} intervals · ${timerCount} timers`
+          : `${intervalCount} intervalos · ${timerCount} timers`;
+
+        // Infra rows
+        const gwConnected = Boolean(lastHealth.checks?.gateway?.connected ?? lastHealth.websocket?.gateway === "connected");
+        document.getElementById("infraGatewayDetail").textContent =
+          `ws.ping=${ping >= 0 ? ping + "ms" : "n/a"} · readyAt=${formatCompactDate(lastHealth.readyAt, lang)}`;
+        setStateEl(
+          document.getElementById("infraGatewayState"),
+          gwConnected ? "ok" : "down",
+          gwConnected ? (isEn ? "Connected" : "Conectado") : (isEn ? "Disconnected" : "Desconectado")
+        );
+
+        const dbStateRaw = String(lastHealth.checks?.database?.state || lastHealth.database || "unknown");
+        const dbOk = Boolean(lastHealth.checks?.database?.ok ?? dbStateRaw === "connected");
+        const dbLabel = (DB_STATE_LABELS[lang] && DB_STATE_LABELS[lang][dbStateRaw]) || dbStateRaw;
+        document.getElementById("infraDbDetail").textContent = `mongoose.state=${dbStateRaw}`;
+        setStateEl(
+          document.getElementById("infraDbState"),
+          dbOk ? "ok" : (dbStateRaw === "connecting" ? "warn" : "down"),
+          dbLabel
+        );
+
+        document.getElementById("infraApiDetail").textContent =
+          `rtt=${lastLatencyMs ? lastLatencyMs + "ms" : "-"} · requestId=${lastReqId || "-"}`;
+        setStateEl(
+          document.getElementById("infraApiState"),
+          "ok",
+          isEn ? "Operational" : "Operativa"
+        );
+
+        // Schedulers breakdown
+        const schedList = document.getElementById("schedList");
+        const orderedKeys = Object.keys(SCHEDULER_META).filter((k) => k in services)
+          .concat(serviceKeys.filter((k) => !(k in SCHEDULER_META)));
+
+        if (orderedKeys.length === 0) {
+          schedList.innerHTML = `<div class="sched-item"><div class="sched-title-wrap"><span class="sched-title">${escapeHtml(isEn ? "No scheduler telemetry available" : "Sin datos de schedulers")}</span></div><span class="sched-counts">-</span></div>`;
+        } else {
+          schedList.innerHTML = orderedKeys.map((key) => {
+            const s = services[key] || {};
+            const meta = SCHEDULER_META[key];
+            const label = meta ? meta[lang] : key;
+            const dotColor = s.started ? "#23a55a" : "#aba09a";
+            const iv = Number(s.intervalCount) || 0;
+            const tm = Number(s.timerCount) || 0;
+            const countText = isEn
+              ? `${iv} int · ${tm} tmr`
+              : `${iv} int · ${tm} tmr`;
+            return (
+              `<div class="sched-item">` +
+                `<div class="sched-title-wrap">` +
+                  `<span class="sched-title"><span class="sub-state-dot" style="background:${dotColor}" aria-hidden="true"></span>${escapeHtml(label)}</span>` +
+                  `<span class="sched-key">${escapeHtml(key)}</span>` +
+                `</div>` +
+                `<span class="sched-counts">${escapeHtml(countText)}</span>` +
+              `</div>`
+            );
+          }).join("");
+        }
+
+        // Memory & runtime
+        const mem = lastHealth.memory || {};
+        const heapUsed = Number(mem.heapUsedMB) || 0;
+        const heapTotal = Number(mem.heapTotalMB) || 0;
+        const rss = Number(mem.rssMB) || 0;
+        const pct = heapTotal > 0 ? Math.min(100, Math.round((heapUsed / heapTotal) * 100)) : 0;
+
+        document.getElementById("memHeapText").textContent = `${heapUsed} MB / ${heapTotal} MB`;
+        document.getElementById("memFill").style.width = `${pct}%`;
+        document.getElementById("memBar").setAttribute("aria-valuenow", String(pct));
+        document.getElementById("memRssText").textContent = `RSS: ${rss} MB`;
+        document.getElementById("memPctText").textContent = `${pct}%`;
+
+        const ver = lastHealth.versions || {};
+        document.getElementById("kvBotVal").textContent = ver.bot ? `v${ver.bot}` : "-";
+        document.getElementById("kvNodeVal").textContent = ver.node || "-";
+        document.getElementById("kvPlatformVal").textContent =
+          ver.platform ? `${ver.platform} / ${ver.arch || "?"}` : "-";
+        document.getElementById("kvReadyVal").textContent = formatCompactDate(lastHealth.readyAt, lang);
+      }
+
+      function updateCountdownText() {
+        const el = document.getElementById("countdownText");
+        if (!el) return;
+        const isEn = getLang() === "en";
+        el.textContent = isEn ? `Next ${countdown}s` : `Próxima ${countdown}s`;
+      }
+
+      async function loadStatus() {
+        if (loading) return;
+        loading = true;
+        const btn = document.getElementById("refreshBtn");
+        if (btn) btn.disabled = true;
+
+        const [healthRes, statsRes] = await Promise.all([
+          fetchWithMeta("/api/health", 7000),
+          fetchWithMeta("/api/stats", 7000)
+        ]);
+
+        lastCheckTime = new Date();
+        lastLatencyMs = healthRes.latencyMs;
+        lastReqId = healthRes.reqId || statsRes.reqId || null;
+
+        if (healthRes.ok && healthRes.data) {
+          lastHealth = healthRes.data;
+          lastFailed = false;
+        } else {
+          lastFailed = true;
+        }
+
+        if (statsRes.ok && statsRes.data && typeof statsRes.data.guilds === "number") {
+          lastStats = statsRes.data;
+        }
+
+        loading = false;
+        countdown = REFRESH_SECONDS;
+        if (btn) btn.disabled = false;
+        render();
+        updateCountdownText();
+      }
+
+      function startPolling() {
+        if (tickTimer) clearInterval(tickTimer);
+        tickTimer = setInterval(() => {
+          if (document.hidden) return;
+          countdown -= 1;
+          if (countdown <= 0) {
+            loadStatus();
+          } else {
+            updateCountdownText();
+          }
+        }, 1000);
+      }
+
+      document.getElementById("refreshBtn")?.addEventListener("click", loadStatus);
+      document.getElementById("retryBtn")?.addEventListener("click", loadStatus);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && countdown <= 2) loadStatus();
+      });
+      document.addEventListener("redbot:langchange", () => {
+        render();
+        updateCountdownText();
+      });
+
+      updateCountdownText();
+      loadStatus();
+      startPolling();
+    })();
+  </script>
+</body>
+</html>

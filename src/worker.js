@@ -1,4 +1,4 @@
-const PUBLIC_KEY_ROUTES = new Set(["/api/stats", "/api/commands"]);
+const PUBLIC_KEY_ROUTES = new Set(["/api/stats", "/api/commands", "/api/health"]);
 const FORWARDED_HEADERS = [
   "accept",
   "accept-language",
@@ -87,7 +87,12 @@ export default {
 
         const resHeaders = new Headers(res.headers);
         if (isPublicCacheable && res.status === 200) {
-          resHeaders.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+          resHeaders.set(
+            "Cache-Control",
+            normalizedPath === "/api/health"
+              ? "public, max-age=15, stale-while-revalidate=30"
+              : "public, max-age=60, stale-while-revalidate=300"
+          );
         }
         return new Response(res.body, {
           status: res.status,

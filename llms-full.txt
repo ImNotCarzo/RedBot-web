@@ -5,6 +5,7 @@ Dashboard: https://redbot.me/dashboard
 Tickets Panel: https://redbot.me/dashboard/tickets
 Commands: https://redbot.me/commands
 AI Suite: https://redbot.me/ia
+Status: https://redbot.me/status
 Invite: https://redbot.me/invite
 Support Server: https://discord.gg/sYdyS8Ez3s
 Bot Repository: https://github.com/ImNotCarzo/RedBot
@@ -13,7 +14,7 @@ Privacy Policy: https://redbot.me/privacy
 Terms of Service: https://redbot.me/tos
 
 ## Resumen Ejecutivo
-RedBot es un bot multipropósito de Discord construido con `discord.js` v14.29 (Components V2 y Modales V2 vía `gralonium v0.6.1`), MongoDB, Google Gemini/Gemma y Groq Whisper. Ofrece **131 comandos distribuidos en 10 categorías**, **6 menús contextuales** de clic derecho, compatibilidad completa con **User App** (para usarlo en DMs o cualquier servidor sin permisos de administrador) y un **panel web opcional con Discord OAuth2** en `https://redbot.me`.
+RedBot v0.6.0 es un bot multipropósito de Discord construido con `discord.js` v14.29 (Components V2 y Modales V2 vía `gralonium v0.7.0`), MongoDB, Google Gemini/Gemma y Groq Whisper. Ofrece **131 comandos distribuidos en 10 categorías**, **6 menús contextuales** de clic derecho, compatibilidad completa con **User App** (para usarlo en DMs o cualquier servidor sin permisos de administrador) y un **panel web opcional con Discord OAuth2** en `https://redbot.me`.
 
 A diferencia de bots tradicionales como MEE6, Dyno o Carl-bot, RedBot es **100% gratuito** y no encierra funciones esenciales tras suscripciones de pago: incluye sin paywalls canales de auditoría pasivos, historial de casos, reglas nativas de Discord AutoMod generadas por IA, tickets configurables desde la web, automatización TagScript, alertas sociales, perfil personalizado por servidor e Inteligencia Artificial multimodal.
 

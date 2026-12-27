@@ -1,6 +1,6 @@
-# Gralonium v0.6.1 — Modular Discord.js Bot Framework & Components V2 Suite
+# Gralonium v0.7.0 — Modular Discord.js Bot Framework & Components V2 Suite
 
-> `gralonium` (`npm install gralonium`, MIT, Node.js >=18, peerDependency `discord.js ^14.0.0`) is a lightweight, structured Discord bot framework featuring a unified Slash + Prefix command pipeline (`CommandBuilder`, `GroupBuilder`, `ParamsBuilder`, `Context`), file-based `Loader`, permission/cooldown `Plugins`, global `frameworkError` handling, and a complete Discord Components V2 toolkit (`ComponentsV2Builder`, `V2Text`, `V2View`, `V2Paginator`, `V2PersistentRouter`, `OverflowMenuBuilder`, `V2Adaptive`, `lintComponents`).
+> `gralonium` (`npm install gralonium`, MIT, Node.js >=18, peerDependency `discord.js ^14.0.0`) is a lightweight, structured Discord bot framework featuring a unified Slash + Prefix command pipeline (`CommandBuilder`, `GroupBuilder`, `ParamsBuilder`, `Context`), file-based `Loader`, permission/cooldown `Plugins`, injectable cooldown stores, global `frameworkError` handling, strict TypeScript sources (`src/` → `lib/` with `.js.map` source maps, zero `tslib`), and a complete Discord Components V2 toolkit (`ComponentsV2Builder`, `V2Text`, `V2View`, `V2Paginator`, `V2PersistentRouter`, `V2OverflowMenuBuilder`, `V2Adaptive`, `lintComponents`).
 
 ## Installation
 
@@ -13,7 +13,7 @@ Required client options in `new Gralonium(options)`: `intents` (from `discord.js
 ## Main Exports (`gralonium`)
 
 - **Discord.js re-exports:** All exports from `discord.js` (`GatewayIntentBits`, `Partials`, `PermissionFlagsBits`, `MessageFlags`, `ChannelType`, etc.).
-- **Core:** `Gralonium`, `Loader`, `Context`, `HelpCommand`, `Cooldowns`, `Bucket`, `Errors`, `Plugins`, `GraloniumUtils`.
+- **Core:** `Gralonium`, `Loader`, `Context`, `HelpCommand`, `Cooldowns`, `MemoryCooldownStore`, `Bucket`, `Errors`, `Plugins`, `GraloniumUtils` (`GraloniumUtils.Utils`).
 - **Builders:** `CommandBuilder`, `GroupBuilder`, `ParamsBuilder`, `EventBuilder`, `InteractionBuilder`, `Interactions`.
 - **Components V2:** `ComponentsV2Builder`, `V2Text`, `SelectMenuProxy`, `OverflowMenuBuilder`, `OverflowMenuGroupBuilder`, `MenuActionItemBuilder`, `OverflowMenuProxy`, `MenuActionItemStyle`, `OVERFLOW_MENU_TYPE` (`25`), `MENU_ACTION_ITEM_TYPE` (`26`), `OVERFLOW_FALLBACK_SELECT_PREFIX` (`"__ovf_sel:"`), `mapMenuActionItemStyle`, `lintComponents`.
 - **Interactive Views & Routers:** `V2View`, `V2Paginator`, `V2Adaptive`, `OverflowMenuInteraction`, `unwrapOverflowFallbackInteraction`, `ensureOverflowInteractionBridge`, `V2PersistentRouter`.
@@ -34,6 +34,8 @@ const client = new Gralonium({
   partials: [Partials.Channel],
   prefix: ".",
   autoSync: true,
+  syncGuildIDs: [],
+  cooldownSweepThreshold: 500,
   replyOnPrefix: true,
   bindProcessHandlers: true,
   retryOnRateLimit: true,
@@ -52,7 +54,7 @@ client.on("frameworkError", (err, ctx) => {
 })();
 ```
 
-`client.load(dir)` recursively loads `.js` files exporting `{ data, params?, plugins?, code? }` (or `V2PersistentRouter` instances directly). Each module may export a single object or use `data: [ ... ]` where supported by the loader.
+`client.load(dir)` recursively loads `.js`, `.cjs`, and `.mjs` files (ignoring `.ts`/`.mts` at runtime) exporting `{ data, params?, plugins?, code? }` (or `V2PersistentRouter` instances directly). Loading an already-loaded directory without `reload: true` throws; calling `client.load(dir, true)` selectively reloads only the modules owned by that directory. Duplicate deterministic module signatures fail fast during `load()`.
 
 ## Unified Commands (`CommandBuilder`, `GroupBuilder`, `ParamsBuilder`, `Context`)
 
@@ -73,7 +75,7 @@ client.on("frameworkError", (err, ctx) => {
 - **`Plugins` helpers:** `isGuild`, `isInChannelType(...types)`, `isNSFW`, `isOwner`, `hasBotPerms(...perms)`, `hasAnyBotPerms(...perms)`, `hasPerms(...perms)`, `hasAnyPerms(...perms)`, `cooldown(seconds, bucket)`, `check(predicate)`.
 - **`Bucket` enum:** `Bucket.Member`, `Bucket.User`, `Bucket.Guild`, `Bucket.Channel`.
 
-## Components V2 Suite (`v0.6.1`)
+## Components V2 Suite (`v0.7.0`)
 
 - **`ComponentsV2Builder`:** Creates a root `ContainerBuilder` (`color` / `accentColor`, `spoiler`, `safeMentions`) by default.
   - Sections & Text: `addText(...)`, `addFields(rows, opts)`, `addSectionBlock(heading, rows, opts)`, `addQuote(text, opts)`, `addSmartText(text, opts)`, `addSection(texts, { thumbnail, thumbnailSize | button | overflow, fallbackToText })`, `addOverflowSection(texts, opts)`, `addCollapsible((c) => c.addItem(label, content, { expanded }))` (Discord Type `24`, `MAX_COLLAPSIBLE_ITEMS`). (Discord rule: a `Section` accepts at most 1 accessory.)
@@ -90,3 +92,12 @@ client.on("frameworkError", (err, ctx) => {
 - **`V2View<S>`:** Stateful interactive V2 message wrapper with `state`, `setState`, `id(action, ...extra)`, `actions`, `thirdPartyMode` (`"reject" | "allow" | "ephemeral-view"`), `onEnd` (`"disable" | "static" | "delete" | "none"`), `timeout`, and `view.send(ctx)`.
 - **`V2Paginator<T>`:** Declarative paginated V2 card built on `V2View` (`items`, `perPage`, `pages`, `renderItem`, `renderPage`, `closeButton`, `outsideControls`).
 - **`V2PersistentRouter`:** Stateless restart-safe component router for persistent buttons/selects/overflow menus (`router.id(action, ...args)`, `schema` arg typing `snowflake|int|bool|string|rest`, declarative `userPermissions`, `botPermissions`, `hierarchy`, `guildOnly`, `inFlight` lock deduplication, and `ctx.reply` / `ctx.replyEphemeral`). Automatically registered by `client.load()`.
+
+## What's New in `v0.7.0`
+
+- **Injectable Cooldown Stores:** Pass `cooldownStore` (sync/async `{ get, set, delete, sweep? }`) and `cooldownSweepThreshold` (default `500`) to `new Gralonium(...)`; `MemoryCooldownStore` is exported.
+- **Working `autoSync` + Parallel `syncGuildIDs`:** `autoSync: true` executes `this.sync(this.ops.syncGuildIDs)` once on `clientReady` (forwarding errors to `frameworkError`); `Loader#sync(guildIDs)` syncs guilds in parallel with `Promise.all`.
+- **Safe Snowflake/Mention Parsing (`GraloniumUtils.Utils`):** `getMember`, `getChannel`, `getRole`, and `getUser` only extract valid snowflakes (`/^\d{15,25}$/`) or real mentions, prioritize exact name matches, and skip bogus fetches on empty/invalid input.
+- **Real `Errors.*` Class Names:** Every error class assigns `this.name` to its class name (`GuildOnly`, `CommandInCooldown`, `MissingPermission`, etc.) instead of `"Error"`.
+- **Localized `HelpCommand`:** `labels` accepts a flat map, a locale map (`{ en, es, ... }`), or `(locale) => labels`, plus `defaultLocale`, `labelsFor(ctx)`, `resolveLocale(ctx)`, `options.color` in `doEmbed()`, and group names in `hiddenCommands`.
+- **Strict TypeScript Build:** Sources live under `src/` and compile to `lib/` with `.d.ts` + `.js.map` source maps; `tslib` was removed from production dependencies.

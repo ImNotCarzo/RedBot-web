@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gralonium Docs (v0.6.1) - RedBot</title>
+  <title>Gralonium Docs (v0.7.0) - RedBot</title>
   <meta name="description" content="Documentación oficial de Gralonium, el framework modular de Discord.js v14 con comandos Slash + Prefijo y Components V2.">
   <meta name="theme-color" content="#dc3733">
   <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <meta property="og:title" content="Gralonium Docs (v0.6.1) - Framework Discord.js v14">
+  <meta property="og:title" content="Gralonium Docs (v0.7.0) - Framework Discord.js v14">
   <meta property="og:description" content="Documentación oficial de Gralonium, el framework modular de Discord.js v14 con comandos Slash + Prefijo y Components V2.">
   <meta property="og:image" content="https://redbot.me/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <meta property="og:locale" content="es_ES">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Gralonium Docs (v0.6.1) - Framework Discord.js v14">
+  <meta name="twitter:title" content="Gralonium Docs (v0.7.0) - Framework Discord.js v14">
   <meta name="twitter:description" content="Documentación oficial de Gralonium, el framework modular de Discord.js v14 con comandos Slash + Prefijo y Components V2.">
   <meta name="twitter:image" content="https://redbot.me/og-image.png">
 
@@ -34,7 +34,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "Gralonium",
-    "version": "0.6.1",
+    "version": "0.7.0",
     "programmingLanguage": "JavaScript / TypeScript",
     "runtimePlatform": "Node.js >= 18",
     "license": "https://opensource.org/licenses/MIT",
@@ -507,7 +507,7 @@
             <code class="install-cmd" id="installCmd">npm install gralonium discord.js</code>
             <button type="button" class="btn btn-secondary install-copy" id="installCopyBtn" data-i18n="copyBtn">Copiar</button>
           </div>
-          <span class="docs-meta-version">v0.6.1</span>
+          <span class="docs-meta-version">v0.7.0</span>
           <a href="https://www.npmjs.com/package/gralonium" target="_blank" rel="noopener noreferrer" class="text-link">npm</a>
           <a href="/gralonium/llms.txt" class="text-link">llms.txt</a>
         </div>
@@ -615,7 +615,7 @@
 └── events/
     └── ready.js           # EventBuilder</div>
 
-          <p data-i18n="pStructureTip">Los archivos pueden exportar un único objeto <code>{ data, params, plugins, code }</code> o bien agrupar varios usando <code>data: [ ... ]</code> (útil para catálogos grandes de comandos con prefijo o listeners de eventos).</p>
+          <p data-i18n="pStructureTip">Los archivos pueden exportar un único objeto <code>{ data, params, plugins, code }</code> o agrupar varios usando <code>data: [ ... ]</code> (útil para catálogos grandes de comandos con prefijo o listeners de eventos). Desde <code>v0.7.0</code>, <code>Loader</code> carga <code>.js</code>, <code>.cjs</code> y <code>.mjs</code>, detecta duplicados de forma determinista y permite recarga selectiva con <code>client.load(dir, true)</code>.</p>
         </section>
 
         <!-- 3. PRIMER BOT -->
@@ -702,7 +702,22 @@ module.exports = {
                 <tr>
                   <td><code>autoSync</code></td>
                   <td><code>boolean</code></td>
-                  <td data-i18n="optSync">Sincroniza automáticamente Slash Commands y Context Menus con Discord al iniciar.</td>
+                  <td data-i18n="optSync">Ejecuta <code>sync(syncGuildIDs)</code> automáticamente al iniciar (<code>clientReady</code>) y canaliza errores a <code>frameworkError</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>syncGuildIDs</code></td>
+                  <td><code>string[]</code></td>
+                  <td data-i18n="optSyncGuilds">Opcional. IDs de servidor para sincronizar en paralelo con <code>Promise.all</code> (útil en staging).</td>
+                </tr>
+                <tr>
+                  <td><code>cooldownStore</code></td>
+                  <td><code>CooldownStore</code></td>
+                  <td data-i18n="optCdStore">Opcional. Store síncrono o async (<code>get</code>, <code>set</code>, <code>delete</code>, <code>sweep?</code>) para persistir cooldowns fuera de RAM.</td>
+                </tr>
+                <tr>
+                  <td><code>cooldownSweepThreshold</code></td>
+                  <td><code>number</code></td>
+                  <td data-i18n="optCdSweep">Opcional. Umbral de limpieza del <code>MemoryCooldownStore</code> (por defecto <code>500</code>).</td>
                 </tr>
                 <tr>
                   <td><code>replyOnPrefix</code></td>
@@ -1014,7 +1029,7 @@ await ctx.send(card);</code></pre>
         <!-- 13. OVERFLOW MENU & V2ADAPTIVE -->
         <section class="doc-section" id="v2-overflow" data-keywords="OverflowMenuBuilder MenuActionItemStyle V2Adaptive type 25 26 fallback __ovf_sel">
           <h2 data-i18n="hOverflow">OverflowMenuBuilder &amp; V2Adaptive</h2>
-          <p data-i18n="pOverflow">Gralonium <code>v0.6.1</code> incluye soporte completo para <strong>Overflow Menu</strong> (componentes tipo <code>25</code> y <code>26</code> con grupos, descripciones, estilo <code>danger</code> y enlaces URL) más <code>V2Adaptive</code>, que degrada automáticamente a un <code>StringSelectMenu</code> si Discord aún no habilita el tipo <code>25</code> en tu aplicación.</p>
+          <p data-i18n="pOverflow">Gralonium incluye soporte completo para <strong>Overflow Menu</strong> (componentes tipo <code>25</code> y <code>26</code> con grupos, descripciones, estilo <code>danger</code> y enlaces URL) más <code>V2Adaptive</code>, que degrada automáticamente a un <code>StringSelectMenu</code> si Discord aún no habilita el tipo <code>25</code> en tu aplicación.</p>
 
           <div class="code-card" data-lang="js" data-title="Overflow Menu con fallback automático">
             <pre><code>const { ComponentsV2Builder, V2Adaptive } = require("gralonium");
@@ -1044,7 +1059,7 @@ await V2Adaptive.send(ctx, builder);</code></pre>
         <!-- 13b. V2MODALBUILDER, COLLAPSIBLE & THUMBNAILSIZE -->
         <section class="doc-section" id="v2-modals" data-keywords="V2ModalBuilder ColorPicker Checkbox CheckboxGroup RadioGroup FileUpload extractFields Collapsible type 24 ThumbnailSize file_types">
           <h2 data-i18n="hModals">V2ModalBuilder, Collapsible &amp; ThumbnailSize</h2>
-          <p data-i18n="pModals">Gralonium <code>v0.6.1</code> incorpora los nuevos componentes de Discord.js v14.29: modales con <code>Label</code> (tipo <code>18</code>), <code>ColorPicker</code> (<code>28</code>), <code>Checkbox</code> (<code>23</code>), <code>CheckboxGroup</code> (<code>22</code>), <code>RadioGroup</code> (<code>21</code>), <code>FileUpload</code> (<code>19</code>), acordeones <code>Collapsible</code> (<code>24</code>), <code>ThumbnailSize</code> y filtro <code>file_types</code> en adjuntos.</p>
+          <p data-i18n="pModals">Gralonium incorpora los nuevos componentes de Discord.js v14.29: modales con <code>Label</code> (tipo <code>18</code>), <code>ColorPicker</code> (<code>28</code>), <code>Checkbox</code> (<code>23</code>), <code>CheckboxGroup</code> (<code>22</code>), <code>RadioGroup</code> (<code>21</code>), <code>FileUpload</code> (<code>19</code>), acordeones <code>Collapsible</code> (<code>24</code>), <code>ThumbnailSize</code> y filtro <code>file_types</code> en adjuntos.</p>
 
           <div class="code-card" data-lang="js" data-title="V2ModalBuilder con ColorPicker y Checkbox">
             <pre><code>const { V2ModalBuilder } = require("gralonium");
@@ -1174,9 +1189,9 @@ module.exports = router;</code></pre>
         </section>
 
         <!-- 16. EXPORTS Y MIGRACION -->
-        <section class="doc-section" id="exports" data-keywords="exports migration v0.6.1 changelog experiments">
+        <section class="doc-section" id="exports" data-keywords="exports migration v0.7.0 changelog experiments MemoryCooldownStore cooldownStore">
           <h2 data-i18n="hExports">Referencia de exports y migración</h2>
-          <p data-i18n="pExports">Resumen de los módulos exportados en <code>gralonium@0.6.1</code> y cambios importantes respecto a versiones anteriores:</p>
+          <p data-i18n="pExports">Resumen de los módulos exportados en <code>gralonium@0.7.0</code> y cambios importantes respecto a versiones anteriores:</p>
 
           <div class="table-responsive">
             <table class="comp-table">
@@ -1200,8 +1215,8 @@ module.exports = router;</code></pre>
                   <td data-i18n="expEv">Listeners y enrutado por tipo/patrón de interacciones.</td>
                 </tr>
                 <tr>
-                  <td><code>Plugins</code>, <code>Cooldowns</code>, <code>Bucket</code>, <code>Errors</code></td>
-                  <td data-i18n="expSec">Permisos, cooldowns por usuario/miembro/canal/servidor y errores.</td>
+                  <td><code>Plugins</code>, <code>Cooldowns</code>, <code>MemoryCooldownStore</code>, <code>Bucket</code>, <code>Errors</code></td>
+                  <td data-i18n="expSec">Permisos, cooldowns inyectables por ámbito y errores tipados con <code>this.name</code> real.</td>
                 </tr>
                 <tr>
                   <td><code>ComponentsV2Builder</code>, <code>V2Text</code>, <code>OverflowMenuBuilder</code></td>
@@ -1223,6 +1238,7 @@ module.exports = router;</code></pre>
             <li data-i18n-html="mig1"><strong>Prefijo requerido:</strong> Siempre pasa <code>intents</code> y <code>prefix</code> en <code>new Gralonium({ ... })</code>.</li>
             <li data-i18n-html="mig2"><strong>Utilidades legacy (<code>Paginator</code>, <code>Confirmator</code>):</strong> Llama a <code>.setMessage(sentMessage)</code> antes de <code>.start()</code>, o migra a <code>V2Paginator</code> / <code>ComponentsV2Builder.confirm()</code>.</li>
             <li data-i18n-html="mig3"><strong>Overflow Menu (<code>type: 25/26</code>):</strong> Envuelve envíos en <code>V2Adaptive.send(ctx, builder)</code> para garantizar compatibilidad antes y después de que Discord active el componente de forma pública.</li>
+            <li data-i18n-html="mig4"><strong>Novedades <code>v0.7.0</code>:</strong> <code>GraloniumUtils.Utils</code> exige snowflakes/menciones reales (cero fetches falsos), todas las clases de <code>Errors</code> conservan su <code>.name</code> real, <code>HelpCommand</code> soporta <code>labels</code> localizados y <code>defaultLocale</code>, <code>lib/</code> se compila desde <code>src/</code> en TypeScript estricto con <code>.js.map</code> (sin <code>tslib</code>) y <code>Loader</code> rechaza recargar un directorio existente sin <code>reload: true</code>.</li>
           </ul>
         </section>
       </div>
@@ -1247,6 +1263,7 @@ module.exports = router;</code></pre>
         <div class="footer-section">
           <div class="footer-title">Soporte</div>
           <a href="https://discord.gg/sYdyS8Ez3s">Servidor de soporte</a>
+          <a href="/status">Estado del servicio</a>
         </div>
         <div class="footer-section">
           <div class="footer-title">Legal</div>
@@ -1259,7 +1276,7 @@ module.exports = router;</code></pre>
 
   <script>
     window.REDBOT_I18N = {
-      titleEn: "Gralonium Docs (v0.6.1) - RedBot",
+      titleEn: "Gralonium Docs (v0.7.0) - RedBot",
       en: {
         heroLead: "Modular framework built on discord.js for unified Slash + Prefix commands, events, permission plugins, and Components V2 UIs.",
         copyBtn: "Copy",
@@ -1287,7 +1304,7 @@ module.exports = router;</code></pre>
         noteRequired: "<strong>Important since v0.4+:</strong> <code>new Gralonium(options)</code> always requires <code>intents</code> and <code>prefix</code>. For guild prefix commands, enable <code>GatewayIntentBits.MessageContent</code> both in code and in the Discord Developer Portal.",
         hStructure: "Folder structure & Loader",
         pStructure: "Calling await client.load(dir) recursively discovers commands (CommandBuilder), subcommand groups (GroupBuilder), events (EventBuilder), interaction handlers (InteractionBuilder), and persistent routers (V2PersistentRouter).",
-        pStructureTip: "Files may export a single { data, params, plugins, code } object or group multiple definitions with data: [ ... ] where supported.",
+        pStructureTip: "Files may export a single { data, params, plugins, code } object or group definitions with data: [ ... ]. Starting in v0.7.0, Loader supports .js, .cjs, and .mjs modules, deterministic duplicate detection, and selective reload via client.load(dir, true).",
         hFirstBot: "Your first complete bot",
         pFirstBot: "With just two files you get a bot listening to both Slash and Prefix commands simultaneously with centralized error reporting.",
         hClient: "Gralonium Client",
@@ -1297,7 +1314,10 @@ module.exports = router;</code></pre>
         thDesc: "Description",
         optIntents: "Required. Gateway intents for your bot.",
         optPrefix: "Required. Static prefix, array, or async function (ctx) => string for per-guild prefixes.",
-        optSync: "Automatically syncs Slash Commands and Context Menus on startup.",
+        optSync: "Automatically runs sync(syncGuildIDs) once on clientReady and forwards errors to frameworkError.",
+        optSyncGuilds: "Optional. Guild IDs to sync in parallel with Promise.all (handy for staging bots).",
+        optCdStore: "Optional. Sync or async store (get, set, delete, sweep?) to persist cooldowns outside RAM.",
+        optCdSweep: "Optional. Sweep threshold for MemoryCooldownStore (defaults to 500).",
         optReply: "Makes ctx.send() reply to the triggering message on prefix commands.",
         optRetry: "Enables bounded retries on HTTP 429 rate limits when sending messages.",
         optBind: "Forwards unhandledRejection and uncaughtException to frameworkError.",
@@ -1330,26 +1350,27 @@ module.exports = router;</code></pre>
         pV2: "Build Discord Components V2 containers with automatic IsComponentsV2 flag, safe V2Text clipping, media galleries, button rows, and static presets (card, imageView, list, confirm).",
         v2Rule: "<strong>Discord Section rule:</strong> Each <code>Section</code> supports only <strong>one</strong> accessory (<code>thumbnail</code>, <code>button</code>, or <code>overflow</code>). If you already have a thumbnail header, place the overflow menu in a separate section with <code>.addOverflowSection(...)</code>.",
         hOverflow: "OverflowMenuBuilder & V2Adaptive",
-        pOverflow: "Gralonium v0.6.1 includes full support for Overflow Menus (types 25 & 26 with groups, descriptions, danger style, and URL links) plus V2Adaptive, which falls back cleanly to a StringSelectMenu if Discord has not enabled type 25 yet.",
+        pOverflow: "Gralonium includes full support for Overflow Menus (types 25 & 26 with groups, descriptions, danger style, and URL links) plus V2Adaptive, which falls back cleanly to a StringSelectMenu if Discord has not enabled type 25 yet.",
         hModals: "V2ModalBuilder, Collapsible & ThumbnailSize",
-        pModals: "Gralonium v0.6.1 ships the new Discord.js v14.29 components: modals with Labels (type 18), ColorPicker (28), Checkbox (23), CheckboxGroup (22), RadioGroup (21), FileUpload (19), client-side Collapsible accordions (24), ThumbnailSize, and attachment file_types filtering.",
+        pModals: "Gralonium ships the new Discord.js v14.29 components: modals with Labels (type 18), ColorPicker (28), Checkbox (23), CheckboxGroup (22), RadioGroup (21), FileUpload (19), client-side Collapsible accordions (24), ThumbnailSize, and attachment file_types filtering.",
         pViews: "Skip manual collectors, third-party click guards, and timeout cleanup: V2View manages reactive state and V2Paginator paginates lists in five lines.",
         pRouter: "For panels that survive bot restarts (tickets, role menus, mod alerts), use V2PersistentRouter with typed argument schemas, declarative permissions/hierarchy checks, and inFlight double-click locking.",
         pLint: "Run card.lint() or lintComponents(payload) before shipping complex cards to catch component limits, >4000-char text, duplicate customIds, or empty overflow menus.",
         hExports: "Exports reference & migration",
-        pExports: "Overview of gralonium@0.6.1 exports and key migration notes from earlier versions:",
+        pExports: "Overview of gralonium@0.7.0 exports and key migration notes from earlier versions:",
         thModule: "Import / Export",
         thPurpose: "Purpose",
         expCore: "Main client, module loader, and unified command context.",
         expCmds: "Unified Slash + Prefix commands, groups, and parameters.",
         expEv: "Event listeners and interaction pattern routing.",
-        expSec: "Permission guards, scoped cooldowns, and typed framework errors.",
+        expSec: "Permission guards, injectable scoped cooldowns, and typed framework errors with real .name values.",
         expV2: "Fluent Discord Components V2 builders and templates.",
         expViews: "Stateful views, paginator, persistent router, adaptive fallback, and linter.",
         expSub: "Subpath export with legacy Paginator, Confirmator, and V2 helpers.",
         mig1: "<strong>Required prefix:</strong> Always pass both <code>intents</code> and <code>prefix</code> in <code>new Gralonium({ ... })</code>.",
         mig2: "<strong>Legacy utilities (<code>Paginator</code>, <code>Confirmator</code>):</strong> Call <code>.setMessage(sentMessage)</code> before <code>.start()</code>, or upgrade to <code>V2Paginator</code> / <code>ComponentsV2Builder.confirm()</code>.",
-        mig3: "<strong>Overflow Menu (<code>type: 25/26</code>):</strong> Send cards through <code>V2Adaptive.send(ctx, builder)</code> so they work automatically both before and after Discord enables type 25 globally."
+        mig3: "<strong>Overflow Menu (<code>type: 25/26</code>):</strong> Send cards through <code>V2Adaptive.send(ctx, builder)</code> so they work automatically both before and after Discord enables type 25 globally.",
+        mig4: "<strong>What's new in <code>v0.7.0</code>:</strong> <code>GraloniumUtils.Utils</code> requires real snowflakes/mentions (zero bogus fetches), every <code>Errors</code> class keeps its real <code>.name</code>, <code>HelpCommand</code> supports localized <code>labels</code> and <code>defaultLocale</code>, <code>lib/</code> builds from strict TypeScript <code>src/</code> with <code>.js.map</code> source maps (zero <code>tslib</code>), and <code>Loader</code> rejects reloading an already-loaded directory without <code>reload: true</code>."
       }
     };
   </script>

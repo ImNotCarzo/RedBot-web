@@ -1136,6 +1136,7 @@
       if (demoPill) demoPill.hidden = Boolean(ctx.authenticated);
       if (reloadBtn) reloadBtn.hidden = !ctx.authenticated;
       if (combo) combo.hidden = !ctx.authenticated;
+      if (existingGuildSel) existingGuildSel.hidden = !ctx.authenticated;
       if (legacyGuildControls) legacyGuildControls.hidden = true;
     }
 

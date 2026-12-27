@@ -37,6 +37,7 @@
         '/gralonium': 'Gralonium Docs',
         '/staff': 'Team',
         'https://discord.gg/sYdyS8Ez3s': 'Support Server',
+        '/status': 'Service Status',
         '/privacy': 'Privacy Policy',
         '/tos': 'Terms of Service'
       }
